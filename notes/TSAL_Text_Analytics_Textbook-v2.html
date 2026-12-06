@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en" class="mh-themed" data-mh-tone="mint">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text & Social Media Analytics (CIA2E01) — Comprehensive Textbook</title>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]']],
+      processEscapes: false
+    }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --primary: #0f4c81;
+    --primary-light: #e0f2fe;
+    --accent: #0d9488;
+    --accent-light: #ccfbf1;
+    --amber: #b45309;
+    --amber-light: #fef3c7;
+    --rose: #be123c;
+    --rose-light: #ffe4e6;
+    --border: #e2e8f0;
+    --code-bg: #1e293b;
+    --code-text: #f8fafc;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar Navigation */
+  nav {
+    width: 295px;
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    padding: 1.5rem 1.25rem;
+    z-index: 100;
+  }
+
+  nav .brand {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+
+  nav .subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav ul {
+    list-style: none;
+  }
+
+  nav li {
+    margin-bottom: 0.35rem;
+  }
+
+  nav a {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.87rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+  }
+
+  nav a:hover, nav a.active {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  nav .nav-part {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-top: 1.25rem;
+    margin-bottom: 0.4rem;
+    padding-left: 0.75rem;
+  }
+
+  /* Main Content */
+  main {
+    margin-left: 295px;
+    flex: 1;
+    max-width: 980px;
+    padding: 2.5rem 3.5rem 5rem;
+  }
+
+  header.hero {
+    background: linear-gradient(135deg, #0f4c81 0%, #0d9488 100%);
+    color: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 4px 15px rgba(15, 76, 129, 0.15);
+  }
+
+  header.hero h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  header.hero p {
+    font-size: 1.05rem;
+    opacity: 0.94;
+    max-width: 750px;
+  }
+
+  section.chapter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.25rem;
+    margin-bottom: 2.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .chapter-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.6rem;
+  }
+
+  h2 {
+    font-size: 1.55rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.5rem;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    color: #0f172a;
+    margin-top: 1.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  h4 {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-top: 1.25rem;
+    margin-bottom: 0.4rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+  }
+
+  ul, ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  li {
+    margin-bottom: 0.45rem;
+  }
+
+  /* Callout Boxes */
+  .callout {
+    border-left: 4px solid var(--primary);
+    background-color: #f1f5f9;
+    padding: 1.1rem 1.35rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.25rem 0;
+  }
+
+  .callout.intuition {
+    border-left-color: var(--accent);
+    background-color: var(--accent-light);
+    color: #134e4a;
+  }
+
+  .callout.warning {
+    border-left-color: var(--amber);
+    background-color: var(--amber-light);
+    color: #78350f;
+  }
+
+  .callout.pitfall {
+    border-left-color: var(--rose);
+    background-color: var(--rose-light);
+    color: #881337;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  /* Flow Diagrams */
+  .pipeline-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    border-radius: 8px;
+    margin: 1.25rem 0;
+  }
+
+  .pipeline-node {
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid var(--primary);
+    padding: 0.65rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+
+  .pipeline-node.accent-top {
+    border-top-color: var(--accent);
+  }
+
+  .pipeline-node span {
+    display: block;
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+  }
+
+  .arrow {
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.7rem 0.85rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: var(--primary);
+    color: white;
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  /* Code Blocks & Inline Code */
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 0.15rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.86em;
+  }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 1.15rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 1.25rem 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+
+  /* Interactive Widgets */
+  .interactive-box {
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 1.35rem;
+    margin: 1.5rem 0;
+  }
+
+  .interactive-box h4 {
+    margin-top: 0;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
+    transition: background 0.15s;
+  }
+
+  .btn:hover {
+    background: #0a365c;
+  }
+
+  .btn.secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+
+  .btn.secondary:hover {
+    background: #cbd5e1;
+  }
+
+  .output-panel {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  /* Formula Box */
+  .formula {
+    background: #f1f5f9;
+    border: 1px dashed #94a3b8;
+    padding: 0.9rem 1.2rem;
+    border-radius: 6px;
+    text-align: center;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+  }
+
+  /* Token pills */
+  .token-pill {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #bae6fd;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.82rem;
+    margin: 0.15rem;
+  }
+
+  .token-pill.removed {
+    background: var(--rose-light);
+    color: var(--rose);
+    border-color: #fecdd3;
+    text-decoration: line-through;
+    opacity: 0.75;
+  }
+
+  .token-pill.lemma {
+    background: var(--accent-light);
+    color: #0f766e;
+    border-color: #99f6e4;
+    font-weight: 700;
+  }
+
+  /* Quiz styles */
+  .quiz-option {
+    display: block;
+    padding: 0.65rem 0.95rem;
+    margin: 0.45rem 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.15s;
+  }
+
+  .quiz-option:hover {
+    border-color: var(--primary);
+    background: #f0f9ff;
+  }
+
+  @media (max-width: 900px) {
+    nav {
+      position: static;
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    main {
+      margin-left: 0;
+      padding: 1.5rem;
+    }
+    body {
+      flex-direction: column;
+    }
+  }
+</style>
+<!-- megahub-theme:head:start -->
+<link rel="stylesheet" href="../note-theme.css">
+<script>(function(){try{var t=localStorage.getItem('megahub-board-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}document.documentElement.classList.add('mh-themed');document.documentElement.dataset.mhTone='mint';}catch(e){}})();</script>
+<script defer src="../note-chrome.js"></script>
+<!-- megahub-theme:head:end -->
+</head>
+<body>
+<!-- megahub-theme:bar:start -->
+<header class="mh-topbar" aria-label="Megahub navigation">
+  <div class="mh-topbar__inner">
+    <div class="mh-topbar__left">
+      <a class="mh-back" href="../index.html">&larr; Back to Megahub</a>
+      <span class="mh-topbar__badge"><span class="mh-topbar__dot" aria-hidden="true"></span>CIA2E01 · Text &amp; Viz</span>
+    </div>
+    <button type="button" class="mh-theme-btn" id="mhThemeToggle" aria-label="Switch board theme" aria-pressed="false">
+      <span class="mh-theme-btn__dot" aria-hidden="true"></span>
+      <span id="mhThemeLabel">Slate Board</span>
+    </button>
+  </div>
+</header>
+<!-- megahub-theme:bar:end -->
+
+<nav>
+  <div class="brand">Text &amp; Social Media Analytics</div>
+  <div class="subtitle">CIA2E01 &bull; Complete Study Textbook</div>
+  <ul>
+    <li><a href="#ch1">1. Why Text Analytics &amp; NLP Challenges</a></li>
+    <div class="nav-part">Stage I: Cleaning &amp; Representation</div>
+    <li><a href="#ch2">2. Text Preprocessing Pipeline (Prac 2)</a></li>
+    <li><a href="#ch3">3. Vectorization: OHE to Embeddings (Prac 3A)</a></li>
+    <li><a href="#ch4">4. TF-IDF Mathematics &amp; Weighting (Prac 6)</a></li>
+    <div class="nav-part">Stage II: Sentiment, Topics &amp; Entities</div>
+    <li><a href="#ch5">5. Sentiment Analysis: Python &amp; Alteryx (Prac 3B &amp; 4)</a></li>
+    <li><a href="#ch6">6. Topic Modeling: KeyBERT &amp; BERTopic (Prac 5)</a></li>
+    <li><a href="#ch7">7. Zero-Shot Classification &amp; Actionability (Prac 6)</a></li>
+    <li><a href="#ch8">8. Named Entity Recognition &amp; Hybrid Flows (Prac 7A)</a></li>
+    <div class="nav-part">Stage III: Governance &amp; Mastery</div>
+    <li><a href="#ch9">9. Ethics, Bias &amp; Case Studies (Week 5 SDL)</a></li>
+  </ul>
+</nav>
+
+<main>
+  <header class="hero" id="top">
+    <h1>Text &amp; Social Media Analytics (CIA2E01)</h1>
+    <p>An end-to-end study textbook connecting <strong>Text Preprocessing</strong>, <strong>Vectorization (OHE, BoW, N-Grams, TF-IDF, Embeddings)</strong>, <strong>Sentiment Analysis</strong>, <strong>Topic Modeling</strong>, <strong>Named Entity Recognition</strong>, and <strong>NLP Ethics</strong> across both Python and Alteryx Designer.</p>
+  </header>
+
+  <!-- CHAPTER 1 -->
+  <section class="chapter" id="ch1">
+    <span class="chapter-tag">Chapter 1 &bull; Practical 1 Foundation</span>
+    <h2>1. The End-to-End Text Analytics Pipeline</h2>
+    <p>Organizations accumulate massive quantities of unstructured text—customer reviews, social media threads, survey responses, and market intelligence reports. Unlike structured tables (numbers and fixed categories), raw text has no predefined schema. Yet combining unstructured text features with structured data consistently improves downstream predictive models.</p>
+
+    <h3>Why Is Human Language Hard for Machines?</h3>
+    <ul>
+      <li><strong>Ambiguity &amp; Polysemy:</strong> The same word carries different meanings depending on context (e.g., <em>"eating an <strong>apple</strong>"</em> vs. <em>"<strong>Apple</strong> launched a new chip"</em>, or <em>"bank"</em> of a river vs. financial institution).</li>
+      <li><strong>Sarcasm, Negation &amp; Mixed Polarity:</strong> A review saying <em>"First time viewing is good, but I won't look back at it"</em> mixes positive words with negative intent.</li>
+      <li><strong>Inflection &amp; Morphology:</strong> Humans know <em>"run", "runs", "running", "ran"</em> share one core concept; a naive computer treats them as four completely unrelated strings.</li>
+      <li><strong>Informal Language, Slang &amp; Noise:</strong> Social media contains typos, emojis, HTML/Excel artifacts (like <code>_x000D_</code>), abbreviations, and local dialects (such as Singlish).</li>
+    </ul>
+
+    <h3>The Complete CIA2E01 Module Architecture</h3>
+    <p>Every practical in this module builds sequentially upon the previous stage:</p>
+
+    <div class="pipeline-flow">
+      <div class="pipeline-node">1. Raw Text<span>Unstructured Corpus</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="pipeline-node">2. Preprocessing (Prac 2)<span>Tokenize, Stop, Lemmatize</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="pipeline-node">3. Vectorization (Prac 3A)<span>OHE, BoW, N-Grams, TF-IDF</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="pipeline-node accent-top">4. Sentiment (Prac 3B &amp; 4)<span>VADER Polarity Scoring</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="pipeline-node accent-top">5. Topics &amp; NER (Prac 5–7)<span>KeyBERT, BERTopic, Zero-Shot, spaCy</span></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section class="chapter" id="ch2">
+    <span class="chapter-tag">Chapter 2 &bull; Practical 2</span>
+    <h2>2. Text Preprocessing Pipeline</h2>
+    <p>Before converting text into numbers, we standardize the raw text so that noise does not corrupt our mathematical representations. Practical 2 covers three foundational transformations:</p>
+
+    <h3>2.1 Text Tokenization</h3>
+    <p><strong>Tokenization</strong> is the process of breaking a continuous stream of text into discrete, meaningful elements called <strong>tokens</strong> (words, phrases, numbers, or punctuation symbols). Tokenizers rely on heuristics such as whitespace boundaries, punctuation marks, and line breaks (e.g., NLTK's <code>word_tokenize</code>, <code>TreebankWordTokenizer</code>, or <code>WordPunctTokenizer</code>).</p>
+    <ul>
+      <li><strong>Output:</strong> A list (or bag) of tokens and their occurrence counts, which serves as input for downstream parsing or vectorization.</li>
+    </ul>
+
+    <div class="callout pitfall">
+      <span class="callout-title">Critical Weakness of Basic Word Tokenization</span>
+      Consider these two sentences:<br>
+      &bull; Sentence A: <code>"This is a good example"</code> &rarr; Tokens: <code>['This', 'is', 'a', 'good', 'example']</code><br>
+      &bull; Sentence B: <code>"Is this a good example"</code> &rarr; Tokens: <code>['Is', 'this', 'a', 'good', 'example']</code><br>
+      After lowercasing, <strong>both sentences produce the exact same bag of words</strong>. Because token order is discarded, syntactic structure and semantic distinction (a statement vs. a question) are lost.
+    </div>
+
+    <h3>2.2 Text Stopping (Stop-Word Removal)</h3>
+    <p><strong>Stop words</strong> are high-frequency grammatical filler words (such as <em>"the", "and", "is", "in", "a"</em>) that appear across nearly every document and carry minimal topical signal. Removing them delivers four concrete engineering benefits:</p>
+    <ol>
+      <li><strong>Improving Computational Efficiency:</strong> Fewer tokens per document means faster <!-- auto-links:start --><a class="concept-link" href="cmaths_cma1c03_vectors_matrices_quick_cheatsheet.html" data-target-title="CMATHS (CMA1C03) — Vectors &amp; Matrices Quick Cheatsheet" data-target-domain="Mathematics" data-summary="Plain-English CMA1C03 reference for vectors, dot products, matrix multiplication, determinants, inverses, linear systems, exam templates, and top exam traps.">matrix</a><!-- auto-links:end --> operations and lower memory usage.</li>
+      <li><strong>Enhancing Model Performance:</strong> Forces classifiers and clustering models to focus on discriminative content words rather than grammatical noise.</li>
+      <li><strong>Reducing Dimensionality:</strong> Shrinks vocabulary size (\(|V|\)), making feature <!-- auto-links:start --><a class="concept-link" href="vectors_matrices_the_intuition_guide.html" data-target-title="Vectors &amp; Matrices: The Intuition Guide" data-target-domain="Mathematics" data-summary="You already know how to crunch the numbers—add cells, multiply rows by columns, and compute determinants. This guide answers the question textbooks often skip: Why are we…">matrices</a><!-- auto-links:end --> more compact and lowering <!-- auto-links:start --><a class="concept-link" href="dmba_pattern_discovery_and_predictive_modelling_notes-v2.html" data-target-title="DMBA Textbook: Foundations, Pattern Discovery, Predictive Modelling &amp; Evaluation (CDA2C02)" data-target-domain="Data &amp; ML" data-summary="A Unified Conceptual &amp; Mathematical Textbook Connecting Data Exploration, Algorithms, and Business Decisions">overfitting</a><!-- auto-links:end --> risk.</li>
+      <li><strong>Improving Interpretability:</strong> Extracted keywords, word clouds, and topic labels become immediately meaningful to human analysts.</li>
+    </ol>
+    <div class="callout intuition">
+      <span class="callout-title">Domain-Specific Custom Stop Words (Link to Practical 5)</span>
+      Beyond standard English stop words, analysts add <strong>domain stop words</strong>. In Practical 5 (analyzing hotel reviews), words like <code>'room'</code>, <code>'hotel'</code>, <code>'stayed'</code>, and <code>'stay'</code> appear in almost every review—so removing them prevents every discovered topic from being dominated by the word <em>"hotel"</em>.
+    </div>
+
+    <h3>2.3 Stemming vs. Lemmatization (Normalization)</h3>
+    <p>To prevent <em>"connect", "connected", "connecting",</em> and <em>"connection"</em> from being treated as four separate vocabulary dimensions, we normalize words to a common base form:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Stemming</th>
+          <th>Lemmatization</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mechanism</strong></td>
+          <td>Heuristically chops off prefixes/suffixes using rule sets (e.g., Porter Stemmer).</td>
+          <td>Uses vocabulary dictionaries and morphological/POS analysis (e.g., WordNet Lemmatizer, spaCy) to find the true dictionary root (<strong>lemma</strong>).</td>
+        </tr>
+        <tr>
+          <td><strong>Examples</strong></td>
+          <td><code>"studies" &rarr; "studi"</code><br><code>"better" &rarr; "better"</code><br><code>"caring" &rarr; "care"</code></td>
+          <td><code>"studies" &rarr; "study"</code><br><code>"better" &rarr; "good"</code><br><code>"caring" &rarr; "care"</code></td>
+        </tr>
+        <tr>
+          <td><strong>Speed vs. Accuracy</strong></td>
+          <td>Very fast, but can produce non-words (<em>over-stemming</em>) or fail to merge irregular forms (<em>under-stemming</em>).</td>
+          <td>Slower due to dictionary lookup, but produces real, interpretable words—ideal when presenting keywords/topics to stakeholders.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Interactive Preprocessing Sandbox -->
+    <div class="interactive-box">
+      <h4>Interactive Sandbox: Step-by-Step Text Preprocessing</h4>
+      <p style="font-size:0.85rem; margin-bottom:0.6rem;">Type or edit a sentence below to watch how Case Folding, Tokenization, Stop-word Removal, and Lemmatization transform it:</p>
+      <input type="text" id="prep-input" value="The guests were complaining about broken aircons and dirty rooms!" style="width:100%; padding:0.55rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.9rem; margin-bottom:0.6rem;">
+      <button class="btn" onclick="runPreprocessing()">Run Preprocessing Pipeline</button>
+      <div class="output-panel" id="prep-output"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section class="chapter" id="ch3">
+    <span class="chapter-tag">Chapter 3 &bull; Practical 3A</span>
+    <h2>3. Text Representation &amp; Vectorization</h2>
+    <p><strong>Vectorization</strong> is the process of converting preprocessed text documents into numerical feature <!-- auto-links:start --><a class="concept-link" href="cmaths_cma1c03_vectors_matrices_quick_cheatsheet.html" data-target-title="CMATHS (CMA1C03) — Vectors &amp; Matrices Quick Cheatsheet" data-target-domain="Mathematics" data-summary="Plain-English CMA1C03 reference for vectors, dot products, matrix multiplication, determinants, inverses, linear systems, exam templates, and top exam traps.">vectors</a><!-- auto-links:end --> so machine learning algorithms can compute distances, similarities, and predictions. Practical 3A traces a clear progression of methods using a 4-document corpus:</p>
+
+    <div class="callout">
+      <span class="callout-title">Practical 3A Reference Corpus</span>
+      <code>D1: "dog bites man"</code> &nbsp;|&nbsp; <code>D2: "man bites dog"</code> &nbsp;|&nbsp; <code>D3: "dog eats meat"</code> &nbsp;|&nbsp; <code>D4: "man eats food"</code><br>
+      <strong>Corpus Vocabulary (\(|V| = 6\)):</strong> <code>{1: dog, 2: bites, 3: man, 4: eats, 5: meat, 6: food}</code>
+    </div>
+
+    <h3>3.1 One-Hot Encoding (OHE)</h3>
+    <p>Every unique word in the corpus receives an integer ID from \(1\) to \(|V|\). Each word is represented as a binary <!-- auto-links:start --><a class="concept-link" href="cmaths_cma1c03_vectors_matrices_quick_cheatsheet.html" data-target-title="CMATHS (CMA1C03) — Vectors &amp; Matrices Quick Cheatsheet" data-target-domain="Mathematics" data-summary="Plain-English CMA1C03 reference for vectors, dot products, matrix multiplication, determinants, inverses, linear systems, exam templates, and top exam traps.">vector</a><!-- auto-links:end --> of length \(|V|\) with a <code>1</code> at its own ID position and <code>0</code> everywhere else:</p>
+    <ul>
+      <li><code>dog</code> &rarr; <code>[1, 0, 0, 0, 0, 0]</code> &nbsp;|&nbsp; <code>bites</code> &rarr; <code>[0, 1, 0, 0, 0, 0]</code> &nbsp;|&nbsp; <code>man</code> &rarr; <code>[0, 0, 1, 0, 0, 0]</code></li>
+      <li>Therefore, <code>D1 ("dog bites man")</code> becomes a 2D matrix of word vectors: <code>[[1,0,0,0,0,0], [0,1,0,0,0,0], [0,0,1,0,0,0]]</code>.</li>
+    </ul>
+    <p><strong>Five Limitations of OHE:</strong></p>
+    <ol>
+      <li><strong>Huge Vector Dimensions:</strong> Real-world vocabularies contain 50,000+ words, creating massive vectors.</li>
+      <li><strong>Extreme Sparsity:</strong> Vectors are 99.99% zeros, wasting memory and compute.</li>
+      <li><strong>Variable Document Length:</strong> A 10-word sentence produces a \(10 \times |V|\) matrix while a 5-word sentence produces \(5 \times |V|\), violating standard ML fixed-length feature requirements.</li>
+      <li><strong>Zero Semantic Similarity:</strong> Every word is orthogonal (equidistant) to every other word; the <!-- auto-links:start --><a class="concept-link" href="cmaths_cma1c03_vectors_matrices_quick_cheatsheet.html" data-target-title="CMATHS (CMA1C03) — Vectors &amp; Matrices Quick Cheatsheet" data-target-domain="Mathematics" data-summary="Plain-English CMA1C03 reference for vectors, dot products, matrix multiplication, determinants, inverses, linear systems, exam templates, and top exam traps.">dot product</a><!-- auto-links:end --> between <em>"dog"</em> and <em>"puppy"</em> is zero.</li>
+      <li><strong>Out-of-Vocabulary (OOV) Failure:</strong> Encountering a new unseen word at test time forces you to rebuild the vocabulary ID table and retrain the model.</li>
+    </ol>
+
+    <h3>3.2 Bag of Words (BoW) / Term-Document Matrix (TDM)</h3>
+    <p>Instead of one vector per word, <strong>Bag of Words</strong> collapses an entire document into a <strong>single fixed-length vector</strong> of size \(|V|\), marking <code>1</code> if a vocabulary word is present in the document and <code>0</code> if absent:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Document</th>
+          <th>dog</th>
+          <th>bites</th>
+          <th>man</th>
+          <th>eats</th>
+          <th>meat</th>
+          <th>food</th>
+          <th>Observation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>D1: "dog bites man"</strong></td>
+          <td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td>
+          <td rowspan="2" style="background:#ffe4e6; color:#881337; vertical-align:middle;"><strong>Identical vectors!</strong> Word order is completely lost.</td>
+        </tr>
+        <tr>
+          <td><strong>D2: "man bites dog"</strong></td>
+          <td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td>
+        </tr>
+        <tr>
+          <td><strong>D3: "dog eats meat"</strong></td>
+          <td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td>
+          <td>Fixed length = 6 across all documents.</td>
+        </tr>
+        <tr>
+          <td><strong>D4: "man eats food"</strong></td>
+          <td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td>
+          <td>Easy to implement for small corpora.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Remaining Limitations of Binary BoW:</strong> Still sparse, still no semantic meaning, still suffers from OOV, <strong>word order is lost</strong> (<code>D1</code> and <code>D2</code> look identical), and <strong>term relevance is ignored</strong> (a word appearing once gets the same <code>1</code> as a word appearing 1,000 times).</p>
+
+    <h3>3.3 N-Grams (Capturing Local Word Order)</h3>
+    <p>To solve the word-order problem, <strong>N-Grams</strong> slice text into contiguous sequences of \(n\) tokens before counting:</p>
+    <ul>
+      <li><strong>Unigrams (\(n=1\)):</strong> Individual words (equivalent to BoW).</li>
+      <li><strong>Bigrams (\(n=2\)):</strong> Pairs of consecutive words. Across our 4-document corpus, the bigram vocabulary has 8 features: <code>{dog bites, bites man, man bites, bites dog, dog eats, eats meat, man eats, eats food}</code>.</li>
+      <li>Now <code>D1 ("dog bites man")</code> activates <code>dog bites</code> and <code>bites man</code>, whereas <code>D2 ("man bites dog")</code> activates <code>man bites</code> and <code>bites dog</code>—<strong>successfully distinguishing their meanings!</strong></li>
+      <li><strong>Trade-off:</strong> As \(n\) increases (trigrams \(n=3\), 4-grams), vocabulary size explodes combinatorially and matrix sparsity worsens. OOV also persists.</li>
+    </ul>
+
+    <h3>3.4 Term Frequency (TF) &amp; Word/Sentence Embeddings</h3>
+    <ul>
+      <li><strong>Term Frequency (TF):</strong> Replaces binary <code>0/1</code> presence with the raw count of how many times each word appears in the document. This captures relevance to a degree, though relevance does <strong>not scale linearly</strong> (a document mentioning a term 10&times; more is rarely 10&times; more relevant).</li>
+      <li><strong>Word &amp; Sentence Embeddings (Modern Dense Vectors):</strong> Pre-trained neural language models (like Word2Vec, GloVe, or transformer encoders such as <code>all-MiniLM-L6-v2</code>) map words or whole sentences into low-dimensional, dense continuous vectors (e.g., 384 numbers). Words/sentences with similar meanings occupy nearby coordinates in vector space, enabling semantic search and clustering.</li>
+    </ul>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section class="chapter" id="ch4">
+    <span class="chapter-tag">Chapter 4 &bull; Practical 6 Foundation</span>
+    <h2>4. TF-IDF Mathematics &amp; Document Relevance Weighting</h2>
+    <p>Practical 6 introduces two essential statistical adjustments needed when comparing documents of varying lengths and vocabularies: <strong>Normalised Term Frequency (TF)</strong> and <strong>Inverse Document Frequency (IDF)</strong>.</p>
+
+    <h3>4.1 Why Normalise Term Frequency?</h3>
+    <p>Suppose three documents contain a target keyword, and we want to know which document is <em>most focused</em> on that topic:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Document</th>
+          <th>Total Terms in Doc</th>
+          <th>Raw Term Count</th>
+          <th>Normalised TF = Count / Total Terms</th>
+          <th>Interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Doc 1</strong></td>
+          <td>100</td>
+          <td>10</td>
+          <td>\(10 / 100 = \mathbf{0.10}\) (10%)</td>
+          <td><strong>Most focused</strong> on the topic despite lowest raw count!</td>
+        </tr>
+        <tr>
+          <td><strong>Doc 2</strong></td>
+          <td>500</td>
+          <td>20</td>
+          <td>\(20 / 500 = \mathbf{0.04}\) (4%)</td>
+          <td>Lowest topical concentration.</td>
+        </tr>
+        <tr>
+          <td><strong>Doc 3</strong></td>
+          <td>1,000</td>
+          <td>50</td>
+          <td>\(50 / 1,000 = \mathbf{0.05}\) (5%)</td>
+          <td>High raw count is just an artifact of document length.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 Inverse Document Frequency (IDF): Suppressing Noise, Elevating Rare Signals</h3>
+    <p>While TF treats all words within a document equally, words like <em>"is"</em>, <em>"the"</em>, or <em>"hotel"</em> appear across almost every document and carry little discriminative power. <strong>IDF</strong> scales down common words and amplifies rare, topic-specific terms:</p>
+
+    <div class="formula">
+      \[\text{Normalised TF}(t, d) = \frac{f_{t,d}}{\sum_{k \in d} f_{k,d}} \qquad\qquad \text{IDF}(t) = \log_{10}\left(\frac{N}{df_t}\right)\]
+      \[\text{TF-IDF}(t, d) = \text{Normalised TF}(t, d) \times \text{IDF}(t)\]
+    </div>
+    <p style="font-size:0.88rem; color:var(--text-muted);">Where \(f_{t,d}\) = frequency of term \(t\) in document \(d\), \(N\) = total documents in the corpus, and \(df_t\) = number of documents containing term \(t\).</p>
+
+    <p><strong>Worked Example from Practical 6 (\(N = 1,000\) documents):</strong></p>
+    <ul>
+      <li><strong><code>"the"</code></strong> appears in \(1,000 / 1,000\) docs &rarr; \(\text{IDF} = \log_{10}(1000/1000) = \log_{10}(1) = \mathbf{0}\) (completely filtered out).</li>
+      <li><strong><code>"good"</code></strong> appears in \(100 / 1,000\) docs &rarr; \(\text{IDF} = \log_{10}(1000/100) = \log_{10}(10) = \mathbf{1}\).</li>
+      <li><strong><code>"durian"</code></strong> appears in \(10 / 1,000\) docs &rarr; \(\text{IDF} = \log_{10}(1000/10) = \log_{10}(100) = \mathbf{2}\) (strong topical signature).</li>
+    </ul>
+
+    <!-- Interactive TF-IDF Calculator -->
+    <div class="interactive-box">
+      <h4>Interactive Calculator: Compute Normalised TF, IDF &amp; TF-IDF</h4>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center; margin-bottom:0.5rem;">
+        <label style="font-size:0.85rem; font-weight:600;">Term count in doc (\(f_{t,d}\)): <input type="number" id="tf-count" value="10" min="0" style="width:65px; padding:0.3rem;" onchange="calcTfIdf()"></label>
+        <label style="font-size:0.85rem; font-weight:600;">Doc length (words): <input type="number" id="tf-len" value="100" min="1" style="width:75px; padding:0.3rem;" onchange="calcTfIdf()"></label>
+        <label style="font-size:0.85rem; font-weight:600;">Docs with term (\(df_t\)): <input type="number" id="idf-df" value="10" min="1" style="width:75px; padding:0.3rem;" onchange="calcTfIdf()"></label>
+        <label style="font-size:0.85rem; font-weight:600;">Total corpus docs (\(N\)): <input type="number" id="idf-n" value="1000" min="1" style="width:80px; padding:0.3rem;" onchange="calcTfIdf()"></label>
+      </div>
+      <div class="output-panel" id="tfidf-output"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5 -->
+  <section class="chapter" id="ch5">
+    <span class="chapter-tag">Chapter 5 &bull; Practicals 3B &amp; 4</span>
+    <h2>5. Sentiment Analysis: Python &amp; Alteryx Designer</h2>
+    <p><strong>Sentiment Analysis</strong> (opinion mining) classifies whether a piece of text expresses <strong>positive</strong>, <strong>negative</strong>, or <strong>neutral</strong> emotional polarity. In Practicals 3B and 4, we apply sentiment analysis to <strong>Modern Banquet (MB) Hotel</strong> guest reviews (<code>Hotel-Review-v1.xlsx</code>, 5,069 reviews) and <code>Movie_Reviews.txt</code>.</p>
+
+    <h3>5.1 How the VADER Algorithm Scores Text</h3>
+    <p>Both the Alteryx Sentiment Analysis node and Python's <code>vaderSentiment</code> / <code>nltk.sentiment.vader</code> use <strong>VADER</strong> (<em>Valence Aware Dictionary and sEntiment Reasoner</em>). Unlike simple word-counting lexicons, VADER incorporates five grammatical and syntactic heuristics:</p>
+    <ul>
+      <li><strong>Punctuation amplification:</strong> <code>"The food was good!!!"</code> scores higher than <code>"The food was good."</code></li>
+      <li><strong>Capitalization emphasis:</strong> <code>"VERY strong smell of dogs"</code> amplifies negative intensity.</li>
+      <li><strong>Degree modifiers (intensifiers/dampeners):</strong> <code>"extremely clean"</code> vs. <code>"kind of clean"</code>.</li>
+      <li><strong>Negation flipping:</strong> <code>"not good"</code> flips positive valence to negative.</li>
+      <li><strong>Contrastive conjunctions (<code>"but"</code>):</strong> Clauses after <em>"but"</em> carry heavier sentiment weight than clauses before it.</li>
+    </ul>
+    <p>VADER returns three proportional scores (<code>negative_sentiment</code>, <code>neutral_sentiment</code>, <code>positive_sentiment</code>, summing to 1.0) and a normalized <strong><code>compound_sentiment_score</code></strong> between <code>-1.0</code> (extreme negative) and <code>+1.0</code> (extreme positive).</p>
+
+    <h3>5.2 Alteryx Designer Workflow (Practical 4)</h3>
+    <div class="pipeline-flow">
+      <div class="pipeline-node">Input Data (1)<span>Hotel-Review-v1.xlsx (5,069 rows)</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="pipeline-node">Sentiment Analysis (2)<span>VADER &bull; Sentence Level</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="pipeline-node">Summarize (4)<span>Group By &amp; Count</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="pipeline-node">Interactive Chart (6)<span>Bar Chart Visualization</span></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sentiment Category</th>
+          <th>Alteryx Compound Threshold</th>
+          <th>MB Hotel Review Count</th>
+          <th>Share of Corpus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Neutral</strong></td>
+          <td><code>-0.1</code> to <code>0.5</code></td>
+          <td>3,871</td>
+          <td><strong>76.4%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Positive</strong></td>
+          <td><code>&gt; 0.5</code> (Min Positive = 0.5)</td>
+          <td>930</td>
+          <td><strong>18.3%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Negative</strong></td>
+          <td><code>&lt; -0.1</code> (Max Negative = -0.1)</td>
+          <td>268</td>
+          <td><strong>5.3%</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout warning">
+      <span class="callout-title">Key Discussion Insight: Document Length &amp; Mixed-Sentiment Dilution</span>
+      <strong>1. Shorter vs. Longer Text:</strong> Shorter texts (tweets, one-line comments) generally yield higher polarity accuracy because they express one focused reaction. Longer hotel reviews often combine praise and criticism in the same paragraph (e.g., <em>"The room was kind of clean but had a VERY strong smell of dogs. Generally below average..."</em> &rarr; compound score <code>0.4959</code>, classified as <strong>neutral</strong>!).<br>
+      <strong>2. Recommended Follow-Up for MB Hotel:</strong> Filter the <strong>268 negative reviews</strong> (plus sentence-level negative segments inside neutral reviews) and run <strong>Topic Modeling</strong> to uncover specific operational root causes. Also note that detecting granular emotions (<em>joy, anger, sadness, anticipation</em>) requires specialized emotion models rather than a single polarity node.
+    </div>
+
+    <h3>5.3 Python Implementation (Practical 3B Counterpart)</h3>
+    <pre><code>import pandas as pd
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+
+df = pd.read_excel("Hotel-Review-v1.xlsx")
+df['Description'] = df['Description'].astype(str).str.replace('_x000D_', ' ', regex=False)
+
+analyzer = SentimentIntensityAnalyzer()
+
+def get_vader_results(text):
+    scores = analyzer.polarity_scores(text)
+    c = scores['compound']
+    if c &lt; -0.1:
+        cat = "negative"
+    elif c &gt; 0.5:
+        cat = "positive"
+    else:
+        cat = "neutral"
+    return pd.Series([scores['neg'], scores['neu'], scores['pos'], c, cat])
+
+df[['neg', 'neu', 'pos', 'compound', 'sentiment_category']] = df['Description'].apply(get_vader_results)
+print(df['sentiment_category'].value_counts())</code></pre>
+  </section>
+
+  <!-- CHAPTER 6 -->
+  <section class="chapter" id="ch6">
+    <span class="chapter-tag">Chapter 6 &bull; Practical 5</span>
+    <h2>6. Unsupervised Topic Modeling in Python (KeyBERT vs. BERTopic)</h2>
+    <p><strong>Topic Modeling</strong> is an unsupervised NLP technique that automatically discovers latent themes across unstructured documents without manual labeling. Practical 5 uses a local pre-trained sentence embedding model (<code>SentenceTransformer('all-MiniLM-L6-v2')</code>) to compare two complementary workflows on <code>Hotel-Review-v2.xlsx</code>.</p>
+
+    <h3>6.1 Key Concepts: MMR &amp; Cosine Similarity Alignment</h3>
+    <ul>
+      <li><strong>Maximal Marginal Relevance (MMR):</strong> When extracting top keywords from a document, MMR balances <em>relevance to the text</em> with <em>diversity among selected keywords</em> (controlled by <code>diversity=0.7</code>). Without MMR, a model might return redundant variants like <code>["car", "cars", "auto", "automobile"]</code>.</li>
+      <li><strong><!-- auto-links:start --><a class="concept-link" href="vectors_matrices_the_intuition_guide.html" data-target-title="Vectors &amp; Matrices: The Intuition Guide" data-target-domain="Mathematics" data-summary="You already know how to crunch the numbers—add cells, multiply rows by columns, and compute determinants. This guide answers the question textbooks often skip: Why are we…">Cosine Similarity</a><!-- auto-links:end --> for Semantic Alignment:</strong> By embedding two columns of extracted keywords (e.g., Column 1: <em>stated operational challenges</em> vs. Column 2: <em>proposed mitigation actions</em>), we can compute their cosine similarity to audit alignment:
+        <ul>
+          <li><code>&gt; 0.70</code>: <strong>Good alignment</strong> (mitigation directly addresses the challenge)</li>
+          <li><code>0.40 – 0.69</code>: <strong>Moderate alignment</strong></li>
+          <li><code>&lt; 0.40</code>: <strong>Weak / no alignment</strong></li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>6.2 Comparing KeyBERT (+ K-Means) vs. BERTopic</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Approach 1: KeyBERT + K-Means</th>
+          <th>Approach 2: BERTopic</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Processing Scope</strong></td>
+          <td><strong>Row-by-Row (Local):</strong> Extracts top 5 keyphrases (1–2 n-grams) for each individual review independently.</td>
+          <td><strong>Corpus-Wide (Global):</strong> Processes the entire <code>Description</code> column simultaneously to uncover overarching themes.</td>
+        </tr>
+        <tr>
+          <td><strong>Pipeline Mechanics</strong></td>
+          <td>1. Extract diverse keywords per row via <code>kw_model.extract_keywords(..., use_mmr=True, diversity=0.7)</code>.<br>2. Encode extracted keyword strings into embeddings and group reviews via <code>KMeans(n_clusters=5)</code>.</td>
+          <td>1. Filter domain noise words (<code>'room'</code>, <code>'hotel'</code>, <code>'stayed'</code>, <code>'stay'</code>, <code>'just'</code>) via <code>CountVectorizer</code>.<br>2. Run <code>BERTopic.fit_transform(docs)</code> (Embeddings &rarr; UMAP dimensionality reduction &rarr; HDBSCAN clustering &rarr; <strong>c-TF-IDF</strong> keyword scoring).</td>
+        </tr>
+        <tr>
+          <td><strong>Outlier Handling</strong></td>
+          <td>K-Means forces <strong>every single review</strong> into one of the 5 clusters, even if a review is off-topic or noisy.</td>
+          <td>Assigns noisy, ambiguous, or unique reviews that do not fit any dense cluster to <strong>Topic <code>-1</code> (Outliers)</strong>, keeping real topics cleaner.</td>
+        </tr>
+        <tr>
+          <td><strong>Small Dataset Behavior (&lt;100 rows)</strong></td>
+          <td>Works reliably on small datasets because each review is analyzed individually.</td>
+          <td>Built for thousands of documents; on small datasets (&lt;100 rows), HDBSCAN breaks down unless you manually lower <code>min_topic_size</code> (e.g., to <code>3</code> or <code>5</code>) and set <code>nr_topics</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout intuition">
+      <span class="callout-title">What Is c-TF-IDF in BERTopic?</span>
+      Standard TF-IDF measures how important a word is to a <em>single document</em>. <strong>Class-based TF-IDF (c-TF-IDF)</strong> treats all documents inside a discovered cluster as one giant merged document, calculating which words uniquely distinguish <em>Cluster A</em> from all other clusters.
+    </div>
+  </section>
+
+  <!-- CHAPTER 7 -->
+  <section class="chapter" id="ch7">
+    <span class="chapter-tag">Chapter 7 &bull; Practical 6</span>
+    <h2>7. Supervised-Style Topic Assignment Without Labels: Zero-Shot Classification</h2>
+    <p>While BERTopic discovers topics from scratch (unsupervised), businesses often already know the exact department buckets they care about. Traditional supervised classification requires manually labeling hundreds of training examples per category. <strong>Zero-Shot Text Classification</strong> skips training data entirely.</p>
+
+    <h3>How Zero-Shot Classification Works</h3>
+    <p>It leverages a pre-trained transformer language model (such as BERT or RoBERTa trained on Natural Language Inference) that already understands semantic entailment. Given a review and a list of candidate labels, the model evaluates the probability that the review entails each category label.</p>
+
+    <h3>Alteryx Designer Workflow (Practical 6)</h3>
+    <div class="pipeline-flow">
+      <div class="pipeline-node">Input Data (1)<span>hotel_reviews.xlsx (100 rows) &rarr; Anchor D</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="pipeline-node accent-top">Zero-shot Text Classification (3)<span>Outputs scores + predicted_label</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="pipeline-node">Summarize (5)<span>Group By &amp; Count</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="pipeline-node">Interactive Chart (7)<span>Category Distribution</span></div>
+    </div>
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-top:-0.5rem;"><em>Note: A second Input Data node (<code>reviews_category.xlsx</code>) connects into the <code>L</code> (Labels) input anchor of the Zero-shot tool.</em></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Predefined Hotel Category</th>
+          <th>Example Guest Keywords</th>
+          <th>Practical 6 Count (100 Reviews)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hotel Facilities</strong></td>
+          <td>Pool, gym, spa, restaurant</td>
+          <td><strong>60</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Location &amp; Accessibility</strong></td>
+          <td>Transit, neighborhood, walkability</td>
+          <td><strong>23</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Room Amenities</strong></td>
+          <td>Wi-Fi, bedding, coffee machine</td>
+          <td><strong>11</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Cleanliness &amp; Housekeeping</strong></td>
+          <td>Linens, bathrooms, dust</td>
+          <td><strong>4</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Staff Professionalism</strong></td>
+          <td>Front desk, concierge, maintenance</td>
+          <td><strong>2</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout intuition">
+      <span class="callout-title">Holistic Synthesis: Combining Practical 4 (Sentiment) + Practical 6 (Topic Classification)</span>
+      When MB Hotel joins the Sentiment table (Practical 4) with the Zero-Shot Topic table (Practical 6) on <code>User_ID</code>, management moves from raw counts to <strong>prioritized operational action</strong>:<br>
+      1. <strong>Automated Ticket Routing:</strong> Negative reviews tagged as <em>Cleanliness &amp; Housekeeping</em> are routed immediately to Housekeeping Supervisors, while <em>Room Amenities</em> issues go to Engineering/IT.<br>
+      2. <strong>Root-Cause Impact Matrix:</strong> Even if <em>Hotel Facilities</em> has the highest volume (60 reviews), if 85% are positive while <em>Cleanliness</em> has 75% negative sentiment, management knows exactly where guest satisfaction is bleeding.<br>
+      3. <strong>Targeted Marketing:</strong> High-volume positive categories (like <em>Location &amp; Accessibility</em>) become verified selling points for booking campaigns.
+    </div>
+  </section>
+
+  <!-- CHAPTER 8 -->
+  <section class="chapter" id="ch8">
+    <span class="chapter-tag">Chapter 8 &bull; Practical 7A</span>
+    <h2>8. Named Entity Recognition (NER) &amp; Hybrid Alteryx–Python Workflows</h2>
+    <p><strong>Named Entity Recognition (NER)</strong> scans unstructured sentences to identify and classify specific real-world entities into semantic categories—such as organizations (<code>ORG</code>), products (<code>PRODUCT</code>), dates (<code>DATE</code>), geopolitical locations (<code>GPE</code>), or custom domain entities (<code>BRAND</code>, <code>SHOPPING MALL</code>).</p>
+
+    <h3>8.1 NER vs. Keyword Search: Strategic Comparison</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Keyword Search</th>
+          <th>Named Entity Recognition (NER)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Contextual Disambiguation</strong></td>
+          <td>Blind string matching; cannot tell whether <em>"apple"</em> in <em>"An apple a day keeps the doctor away"</em> is a fruit or a tech company.</td>
+          <td>Uses surrounding sentence grammar and context to recognize <em>"apple"</em> as a fruit, while tagging <em>"<strong>Apple</strong> announced the new <strong>iPhone</strong>"</em> as <code>Apple (ORG), iPhone (ORG)</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Speed &amp; Text Requirements</strong></td>
+          <td>Extremely fast; works on short tags or messy fragments.</td>
+          <td>Slower; requires complete, well-structured sentences and can miss entities in heavily garbled text.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>8.2 Implementing NER in Alteryx Designer (Two Approaches)</h3>
+    <ol>
+      <li><strong>Approach A — Hybrid Alteryx + Python Node (<code>spaCy</code>):</strong>
+        <ul>
+          <li>Use native Alteryx nodes for data ingestion, cleaning, and joining, then insert a <strong>Python Node</strong> (Developer palette) to run open-source NLP libraries like <code>spacy</code> (<code>en_core_web_sm</code>).</li>
+          <li><strong>Critical Workflow Rule:</strong> After connecting an input wire to the Python node, you <strong>must click Run once</strong> before writing code so Alteryx pushes incoming metadata into the embedded Jupyter environment (otherwise <code>Alteryx.read("#1")</code> fails).</li>
+          <li><strong>Project Constraint Tip:</strong> Under CIA2E01 project specifications, you are limited to a <strong>maximum of two (2) Python nodes</strong>—reserve them strictly for tasks native Alteryx cannot perform, and justify why custom code was required.</li>
+        </ul>
+      </li>
+      <li><strong>Approach B — Native Alteryx NER Node + Custom Entity Training:</strong>
+        <ul>
+          <li>Connect your text corpus to input anchor <code>D</code>, and connect a 2-column lookup table (<code>Names</code>, <code>Labels</code>—e.g., <code>Tesla &rarr; Brand</code>, <code>BYD &rarr; Brand</code>, <code>Takashimaya &rarr; Shopping Mall</code>, <code>PLQ &rarr; Shopping Mall</code>) to input anchor <code>E</code>.</li>
+          <li>Enable <strong>Train with New Entities</strong>. If your corpus contains <strong>at least 20 occurrences</strong> of each new entity type, Alteryx outputs a trained model on anchor <code>M</code> that can connect to a <strong>Predict</strong> node to recognize unseen brands (e.g., predicting <em>"Geely"</em> is a <code>Brand</code>) from context!</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <!-- CHAPTER 9 -->
+  <section class="chapter" id="ch9">
+    <span class="chapter-tag">Chapter 9 &bull; Week 5 SDL &amp; Case Studies</span>
+    <h2>9. Ethics, Algorithmic Bias &amp; Real-World Case Studies</h2>
+
+    <h3>9.1 Algorithmic Blind Spots in NLP (Week 5 Self-Directed Learning)</h3>
+    <p>Automated NLP models (including VADER, toxicity evaluators, and transformer classifiers) are trained on historical human conversations—which are messy, culturally specific, and often prejudiced. As an analyst, you must audit model outputs for two common failure modes:</p>
+    <ul>
+      <li><strong>Identity Term Bias:</strong> Toxicity classifiers frequently assign high toxicity scores to completely benign statements simply because they mention protected demographic, racial, religious, or gender identity words (because those tokens co-occurred with toxic abuse in training data).</li>
+      <li><strong>Dialect, Cultural &amp; Gen-Z Slang Blind Spots:</strong> Local dialects (e.g., Singlish expressions) and Gen-Z slang (e.g., using <em>"sick"</em>, <em>"dead"</em>, or <em>"ate"</em> as high praise) are routinely misclassified as toxic or negative by models trained predominantly on standard Western corpora.</li>
+    </ul>
+
+    <div class="callout warning">
+      <span class="callout-title">Analyst Best Practice for Project Proposals</span>
+      Always stress-test your NLP pipeline with edge-case counter-examples (local slang, neutral identity mentions, sarcasm), document known model limitations transparently, and pair automated scoring with human validation on borderline cases.
+    </div>
+
+    <h3>9.2 Applied Industry &amp; Academic Case Studies (Week 3)</h3>
+    <ul>
+      <li><strong>Coca-Cola's Social Media Marketing Funnel:</strong> Demonstrates how global brands map social media metrics across the consumer journey—from paid ad reach/awareness to mid-funnel engagement (shares, positive sentiment) and bottom-funnel conversion ROI.</li>
+      <li><strong>Singapore General Election Social Media Study (SMU):</strong> Demonstrates an end-to-end academic/political text analytics pipeline—collecting public posts, cleaning local Singaporean political discourse, measuring voter sentiment and issue salience, and upholding strict ethical standards around privacy and public data.</li>
+    </ul>
+
+    <!-- Interactive Mastery Quiz -->
+    <div class="interactive-box">
+      <h4>Chapter Mastery Check (Test Your Understanding)</h4>
+      
+      <p style="font-size:0.9rem; font-weight:600;">1. Why do "This is a good example" and "Is this a good example" produce identical vectors in a Bag-of-Words (BoW) representation?</p>
+      <div class="quiz-option" onclick="checkQuiz(1, false, this)">A) Because stop-word removal deletes the word "is".</div>
+      <div class="quiz-option" onclick="checkQuiz(1, true, this)">B) Because BoW discards word order and records only token presence/counts across the vocabulary.</div>
+      <div class="quiz-option" onclick="checkQuiz(1, false, this)">C) Because lemmatization converts questions into statements.</div>
+      <div id="q1-feedback" style="font-size:0.85rem; font-weight:600; margin-top:0.35rem;"></div>
+
+      <p style="font-size:0.9rem; font-weight:600; margin-top:1rem;">2. In Alteryx Practical 4, why were 3,871 out of 5,069 hotel reviews classified as "Neutral" by VADER?</p>
+      <div class="quiz-option" onclick="checkQuiz(2, false, this)">A) VADER cannot process Excel spreadsheets properly.</div>
+      <div class="quiz-option" onclick="checkQuiz(2, true, this)">B) Longer hotel reviews contain mixed positive and negative clauses whose scores average out into the neutral threshold (-0.1 to 0.5).</div>
+      <div class="quiz-option" onclick="checkQuiz(2, false, this)">C) The Summarize node grouped positive and negative reviews together.</div>
+      <div id="q2-feedback" style="font-size:0.85rem; font-weight:600; margin-top:0.35rem;"></div>
+
+      <p style="font-size:0.9rem; font-weight:600; margin-top:1rem;">3. What is the key advantage of BERTopic over KeyBERT + K-Means when clustering noisy review corpora?</p>
+      <div class="quiz-option" onclick="checkQuiz(3, true, this)">A) BERTopic assigns noisy/unrelated documents to Topic -1 (Outliers) instead of forcing every document into a cluster.</div>
+      <div class="quiz-option" onclick="checkQuiz(3, false, this)">B) BERTopic works without sentence embeddings.</div>
+      <div class="quiz-option" onclick="checkQuiz(3, false, this)">C) BERTopic never requires parameter tuning on datasets under 100 rows.</div>
+      <div id="q3-feedback" style="font-size:0.85rem; font-weight:600; margin-top:0.35rem;"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Interactive Preprocessing Sandbox
+  const stopWords = new Set(['the', 'were', 'was', 'is', 'are', 'a', 'an', 'and', 'or', 'about', 'to', 'of', 'in', 'on', 'for', 'with']);
+  const lemmaMap = {
+    'guests': 'guest',
+    'complaining': 'complain',
+    'complained': 'complain',
+    'broken': 'break',
+    'aircons': 'aircon',
+    'rooms': 'room',
+    'running': 'run',
+    'dogs': 'dog',
+    'bites': 'bite',
+    'eats': 'eat',
+    'studies': 'study',
+    'better': 'good',
+    'stayed': 'stay'
+  };
+
+  function runPreprocessing() {
+    const raw = document.getElementById('prep-input').value;
+    const out = document.getElementById('prep-output');
+    if (!raw.trim()) {
+      out.innerHTML = "Please enter a sentence above.";
+      return;
+    }
+
+    // 1. Tokenize (lowercase + split punctuation)
+    const tokens = raw.toLowerCase().match(/[a-z0-9]+|[.,!?;]/g) || [];
+    
+    // 2. Stop-word & punctuation removal
+    const filtered = [];
+    const tokenHtml = tokens.map(t => {
+      const isPunct = /^[.,!?;]$/.test(t);
+      if (stopWords.has(t) || isPunct) {
+        return `<span class="token-pill removed" title="Removed stop-word/punctuation">${t}</span>`;
+      }
+      filtered.push(t);
+      return `<span class="token-pill">${t}</span>`;
+    }).join(' ');
+
+    // 3. Lemmatization
+    const lemmas = filtered.map(t => {
+      const lem = lemmaMap[t] || (t.endsWith('s') && t.length > 3 ? t.slice(0, -1) : t);
+      return `<span class="token-pill lemma">${lem}</span>`;
+    }).join(' ');
+
+    out.innerHTML = `
+      <div style="margin-bottom:0.6rem;"><strong>Step 1 &amp; 2 (Tokenization + Stop-Word/Punctuation Filtering):</strong><br>${tokenHtml}</div>
+      <div><strong>Step 3 (Lemmatized Output Tokens Ready for Vectorization):</strong><br>${lemmas}</div>
+    `;
+  }
+
+  // Interactive TF-IDF Calculator
+  function calcTfIdf() {
+    const count = parseFloat(document.getElementById('tf-count').value) || 0;
+    const len = parseFloat(document.getElementById('tf-len').value) || 1;
+    const df = parseFloat(document.getElementById('idf-df').value) || 1;
+    const N = parseFloat(document.getElementById('idf-n').value) || 1;
+    const out = document.getElementById('tfidf-output');
+
+    if (df > N) {
+      out.innerHTML = "<span style='color:#be123c; font-weight:600;'>Documents with term (df) cannot exceed total corpus documents (N).</span>";
+      return;
+    }
+
+    const tf = count / len;
+    const idf = Math.log10(N / df);
+    const tfidf = tf * idf;
+
+    out.innerHTML = `
+      <strong>Normalised TF:</strong> <code>${tf.toFixed(4)}</code> (${count} / ${len}) &nbsp;|&nbsp;
+      <strong>IDF:</strong> <code>${idf.toFixed(4)}</code> (log<sub>10</sub>(${N}/${df})) &nbsp;|&nbsp;
+      <strong>TF-IDF Score:</strong> <code style="background:#ccfbf1; color:#0f766e; font-weight:700;">${tfidf.toFixed(4)}</code>
+    `;
+  }
+
+  // Interactive Quiz
+  function checkQuiz(qNum, isCorrect, el) {
+    const fb = document.getElementById('q' + qNum + '-feedback');
+    if (isCorrect) {
+      el.style.borderColor = '#0d9488';
+      el.style.backgroundColor = '#ccfbf1';
+      fb.style.color = '#0f766e';
+      fb.textContent = 'Correct! Well reasoned.';
+    } else {
+      el.style.borderColor = '#be123c';
+      el.style.backgroundColor = '#ffe4e6';
+      fb.style.color = '#be123c';
+      fb.textContent = 'Not quite — review the section above and try again.';
+    }
+  }
+
+  // Initialize widgets on load
+  runPreprocessing();
+  calcTfIdf();
+</script>
+
+<!-- auto-links:footer:start -->
+<section class="mh-related" aria-label="Related notes and backlinks">
+  <div class="mh-related__head">
+    <h2 class="mh-related__title">Related &amp; Referenced In</h2>
+    <span class="mh-related__sub">auto-linked study graph</span>
+  </div>
+  <div class="mh-related__grid">
+    <div class="mh-related__col">
+      <h3>Concepts Covered Here</h3>
+      <div class="mh-related__chips"><span class="mh-related__chip">Social Media Analytics</span><span class="mh-related__chip">Text &amp; Social Media Analytics</span><span class="mh-related__chip">The End-to-End Text Analytics Pipeline</span><span class="mh-related__chip">Text Preprocessing Pipeline</span><span class="mh-related__chip">Text Representation &amp; Vectorization</span><span class="mh-related__chip">Text Representation</span><span class="mh-related__chip">Vectorization</span><span class="mh-related__chip">TF-IDF Mathematics</span><span class="mh-related__chip">Document Relevance Weighting</span><span class="mh-related__chip">Sentiment Analysis</span></div>
+      <h3>References Other Guides</h3>
+      <ul class="mh-related__list"><li class="mh-related__item"><a href="cmaths_cma1c03_vectors_matrices_quick_cheatsheet.html"><span class="mh-related__item-title">CMATHS (CMA1C03) — Vectors &amp; Matrices Quick Cheatsheet</span><span class="mh-related__item-terms">Linked via: matrix, Vectors, Vector, Dot Product</span></a></li><li class="mh-related__item"><a href="vectors_matrices_the_intuition_guide.html"><span class="mh-related__item-title">Vectors &amp; Matrices: The Intuition Guide</span><span class="mh-related__item-terms">Linked via: Matrices, Cosine Similarity</span></a></li><li class="mh-related__item"><a href="dmba_pattern_discovery_and_predictive_modelling_notes-v2.html"><span class="mh-related__item-title">DMBA Textbook: Foundations, Pattern Discovery, Predictive Modelling &amp; Evaluation (CDA2C02)</span><span class="mh-related__item-terms">Linked via: Overfitting</span></a></li></ul>
+    </div>
+    <div class="mh-related__col">
+      <h3>Referenced In (Backlinks)</h3>
+      <ul class="mh-related__list"><li class="mh-related__item"><a href="cmaths_cma1c03_vectors_matrices_quick_cheatsheet.html"><span class="mh-related__item-title">CMATHS (CMA1C03) — Vectors &amp; Matrices Quick Cheatsheet</span><span class="mh-related__item-terms">Mentions: Text Representation</span></a></li><li class="mh-related__item"><a href="dmba_lab_test_master_notes-v2.html"><span class="mh-related__item-title">DMBA Lab Test Textbook: An Intuitive Guide (E01–E05 &amp; P01–P05)</span><span class="mh-related__item-terms">Mentions: One-Hot Encoding</span></a></li><li class="mh-related__item"><a href="dmba_pattern_discovery_and_predictive_modelling_notes-v2.html"><span class="mh-related__item-title">DMBA Textbook: Foundations, Pattern Discovery, Predictive Modelling &amp; Evaluation (CDA2C02)</span><span class="mh-related__item-terms">Mentions: Term Frequency, One-Hot Encoding</span></a></li></ul>
+    </div>
+  </div>
+</section>
+<!-- auto-links:footer:end -->
+</body>
+</html>

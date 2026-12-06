@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vectors &amp; Matrices: The Intuition Guide</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            surface: '#F8FAFC',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Crisp HTML/CSS Bracketed Matrix & Vector Components */
+    .math-inline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      background: #F1F5F9;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.35rem;
+      color: #1E293B;
+      font-weight: 500;
+    }
+
+    .mat-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: #0F172A;
+      margin: 0 0.25rem;
+    }
+
+    .mat-bracket {
+      display: inline-grid;
+      position: relative;
+      padding: 0.35rem 0.65rem;
+      gap: 0.25rem 0.85rem;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* Crisp square brackets using pseudo-elements */
+    .mat-bracket::before,
+    .mat-bracket::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 7px;
+      border: 2px solid #334155;
+      pointer-events: none;
+    }
+    .mat-bracket::before {
+      left: 0;
+      border-right: none;
+      border-radius: 3px 0 0 3px;
+    }
+    .mat-bracket::after {
+      right: 0;
+      border-left: none;
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* Round parenthesis style for column vectors */
+    .vec-bracket::before {
+      border-radius: 8px 0 0 8px;
+      width: 8px;
+    }
+    .vec-bracket::after {
+      border-radius: 0 8px 8px 0;
+      width: 8px;
+    }
+
+    .mat-cols-1 { grid-template-columns: repeat(1, minmax(1.5rem, auto)); }
+    .mat-cols-2 { grid-template-columns: repeat(2, minmax(1.75rem, auto)); }
+    .mat-cols-3 { grid-template-columns: repeat(3, minmax(1.75rem, auto)); }
+    .mat-cols-4 { grid-template-columns: repeat(4, minmax(1.75rem, auto)); }
+
+    /* Unit vector hat styling */
+    .hat {
+      position: relative;
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+    .hat::after {
+      content: "^";
+      position: absolute;
+      top: -0.58em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.78em;
+      font-weight: 700;
+    }
+
+    /* Vector arrow styling */
+    .vec-arrow {
+      position: relative;
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+    .vec-arrow::after {
+      content: "→";
+      position: absolute;
+      top: -0.68em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65em;
+      font-weight: 700;
+    }
+
+    /* Custom range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4F46E5;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Active TOC link */
+    .toc-link.active {
+      background-color: #EEF2FF;
+      color: #4338CA;
+      font-weight: 600;
+      border-left-color: #4F46E5;
+    }
+
+    /* Interactive Matrix Cell Highlights */
+    .mm-cell {
+      transition: all 0.15s ease;
+      border-radius: 0.375rem;
+      padding: 0.35rem 0.5rem;
+    }
+    .mm-row-active {
+      background-color: #DBEAFE !important;
+      color: #1D4ED8 !important;
+      font-weight: 700;
+    }
+    .mm-col-active {
+      background-color: #CCFBF1 !important;
+      color: #0F766E !important;
+      font-weight: 700;
+    }
+    .mm-res-active {
+      background-color: #FEF3C7 !important;
+      color: #B45309 !important;
+      box-shadow: 0 0 0 2px #F59E0B;
+      font-weight: 800;
+    }
+
+    /* Canvas container crispness */
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1.5 bg-slate-200 z-50">
+    <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-600 via-teal-500 to-amber-500 w-0 transition-all duration-150"></div>
+  </div>
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-1.5 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-mono font-bold text-sm shadow-sm">
+        VM
+      </div>
+      <div>
+        <div class="font-bold text-slate-900 text-sm leading-tight">Vectors &amp; Matrices</div>
+        <div class="text-xs text-slate-500">The Intuition Guide</div>
+      </div>
+    </div>
+    <button id="mobile-menu-btn" type="button" class="p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-medium flex items-center gap-1.5">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <span>Contents</span>
+    </button>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-overlay" class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden"></div>
+
+  <!-- Main Wrapper -->
+  <div class="max-w-7xl mx-auto flex min-h-screen pt-1.5">
+
+    <!-- Fixed Left Sidebar Table of Contents -->
+    <aside id="sidebar" class="fixed lg:sticky top-1.5 left-0 z-50 lg:z-30 h-[calc(100vh-0.375rem)] w-72 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shrink-0">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white flex items-center justify-center font-mono font-bold text-base shadow-sm">
+            [v]
+          </div>
+          <div>
+            <h1 class="font-extrabold text-slate-900 text-sm tracking-tight leading-tight">Vectors &amp; Matrices</h1>
+            <p class="text-xs text-indigo-600 font-medium">The Intuition Guide</p>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-sm" aria-label="Table of Contents">
+        <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Foundations</div>
+        <a href="#sec-1" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
+          1. Scalars, Vectors &amp; Matrices
+        </a>
+
+        <div class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Vectors</div>
+        <a href="#sec-2" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
+          2. Movement, Scaling &amp; Collinearity
+        </a>
+        <a href="#sec-3" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
+          3. Magnitude, Dot Product &amp; Angles
+        </a>
+
+        <div class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Matrices</div>
+        <a href="#sec-4" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
+          4. Tables, Addition &amp; Identity
+        </a>
+        <a href="#sec-5" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
+          5. Multiplication &amp; Transpose
+        </a>
+        <a href="#sec-6" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
+          6. Determinants &amp; Inverses
+        </a>
+        <a href="#sec-7" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
+          7. Solving Systems (AX = B)
+        </a>
+
+        <div class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Reference &amp; Check</div>
+        <a href="#sec-8" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
+          8. Glossary &amp; Intuition Quiz
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-slate-100 bg-slate-50/70">
+        <a href="#sec-8" class="w-full py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm">
+          <span>Jump to Glossary &amp; Quiz</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-8 lg:py-10 space-y-14 max-w-4xl mx-auto">
+
+      <!-- Hero Banner -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-indigo-50 via-teal-50/50 to-transparent rounded-bl-full pointer-events-none"></div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          Computing Mathematics &bull; Interactive Concept Guide
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+          Vectors &amp; Matrices: <span class="text-indigo-600">The Intuition Guide</span>
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+          You already know how to crunch the numbers—add cells, multiply rows by columns, and compute determinants. This guide answers the question textbooks often skip: <strong class="text-slate-900">Why are we doing this, and what is actually happening?</strong>
+        </p>
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <div class="font-bold text-indigo-600 mb-0.5">1. Plain-English Why</div>
+            <div class="text-slate-600">Every concept starts with the intuition before any formula.</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <div class="font-bold text-teal-600 mb-0.5">2. Interactive Sandboxes</div>
+            <div class="text-slate-600">Drag points, tweak sliders, and watch geometry respond live.</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <div class="font-bold text-amber-600 mb-0.5">3. Real-World Bridge</div>
+            <div class="text-slate-600">Connects directly to drones, Spotify ratings, sales tables &amp; pricing.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 1: THE BIG PICTURE -->
+      <!-- ===================================================================== -->
+      <section id="sec-1" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-mono font-bold flex items-center justify-center text-sm shrink-0">01</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Foundations</p>
+            <h3 class="text-2xl font-extrabold text-slate-900">The Big Picture: Scalars, Vectors &amp; Matrices</h3>
+          </div>
+        </div>
+
+        <!-- Big Picture Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">
+            The Big Picture (Why does this exist?)
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            In real life and computing, a single number is rarely enough to describe something interesting. A drone's position needs 3 numbers (East, North, Altitude). A Spotify song needs a list of scores (Energy, Danceability, Acousticness). A whole playlist of songs needs a <em>table</em> of those lists.
+          </p>
+          <p class="text-slate-700 leading-relaxed">
+            Linear algebra is simply the language for organizing and manipulating bundles of numbers all at once—following a simple 3-step ladder:
+          </p>
+
+          <!-- 3-Step Ladder -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <!-- Scalar -->
+            <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">Step 1: Scalar</div>
+                <div class="text-lg font-bold text-slate-900 mb-2">1 Single Number</div>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                  Has <strong>size only</strong>, no direction. It can also "scale" (stretch or shrink) a vector or matrix.
+                </p>
+              </div>
+              <div class="bg-white rounded-lg p-2.5 border border-amber-100 text-center font-mono text-sm text-amber-800 font-bold">
+                31°C &nbsp;|&nbsp; $4.50 &nbsp;|&nbsp; k = 3
+              </div>
+            </div>
+
+            <!-- Vector -->
+            <div class="rounded-xl border border-teal-200 bg-teal-50/50 p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">Step 2: Vector</div>
+                <div class="text-lg font-bold text-slate-900 mb-2">A List of Numbers</div>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                  <strong>Geometry view:</strong> An arrow with length &amp; direction.<br/>
+                  <strong>Data view:</strong> A profile of features for one item.
+                </p>
+              </div>
+              <div class="bg-white rounded-lg p-2 border border-teal-100 flex items-center justify-center">
+                <span class="mat-wrap text-sm">
+                  v =&nbsp;
+                  <span class="mat-bracket vec-bracket mat-cols-1 text-teal-800">
+                    <span>8</span><span>7</span><span>2</span>
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Matrix -->
+            <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">Step 3: Matrix</div>
+                <div class="text-lg font-bold text-slate-900 mb-2">A Grid / Machine</div>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                  <strong>Data view:</strong> A structured table of rows &amp; columns.<br/>
+                  <strong>Geometry view:</strong> A machine that transforms vectors.
+                </p>
+              </div>
+              <div class="bg-white rounded-lg p-2 border border-indigo-100 flex items-center justify-center">
+                <span class="mat-wrap text-sm">
+                  A =&nbsp;
+                  <span class="mat-bracket mat-cols-2 text-indigo-800">
+                    <span>2</span><span>5</span>
+                    <span>1</span><span>3</span>
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Terms Decoded: Unit Vectors -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md">
+            Key Terms Decoded: Column Form vs. i-j-k Form
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            In your exercises, vectors appear in two different outfits: <strong>Column Form</strong> and <strong>Unit Vector (<span class="hat">i</span>, <span class="hat">j</span>, <span class="hat">k</span>) Form</strong>. They mean the <em>exact same thing</em>.
+          </p>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row items-center justify-around gap-4">
+            <div class="text-center">
+              <div class="text-xs font-semibold text-slate-500 mb-1">Column Form</div>
+              <div class="mat-wrap text-lg">
+                <span class="vec-arrow">u</span>&nbsp;=&nbsp;
+                <span class="mat-bracket vec-bracket mat-cols-1">
+                  <span class="text-rose-600">5</span>
+                  <span class="text-teal-600">3</span>
+                  <span class="text-indigo-600">1</span>
+                </span>
+              </div>
+            </div>
+            <div class="text-2xl font-bold text-slate-400">=</div>
+            <div class="text-center">
+              <div class="text-xs font-semibold text-slate-500 mb-1">Unit Vector Form</div>
+              <div class="font-mono text-lg font-bold">
+                <span class="text-rose-600">5<span class="hat">i</span></span> +
+                <span class="text-teal-600">3<span class="hat">j</span></span> +
+                <span class="text-indigo-600">1<span class="hat">k</span></span>
+              </div>
+            </div>
+          </div>
+          <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <li class="p-3 rounded-xl bg-rose-50/70 border border-rose-100">
+              <strong class="text-rose-700 font-mono"><span class="hat">i</span> = (1, 0, 0)</strong><br/>
+              <span class="text-slate-600 text-xs">1 step along the <strong>x-axis</strong> (East / Right)</span>
+            </li>
+            <li class="p-3 rounded-xl bg-teal-50/70 border border-teal-100">
+              <strong class="text-teal-700 font-mono"><span class="hat">j</span> = (0, 1, 0)</strong><br/>
+              <span class="text-slate-600 text-xs">1 step along the <strong>y-axis</strong> (North / Forward)</span>
+            </li>
+            <li class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
+              <strong class="text-indigo-700 font-mono"><span class="hat">k</span> = (0, 0, 1)</strong><br/>
+              <span class="text-slate-600 text-xs">1 step along the <strong>z-axis</strong> (Up / Altitude)</span>
+            </li>
+          </ul>
+          <p class="text-xs text-slate-500">
+            <strong>Tip:</strong> If a letter is missing—like <span class="math-inline">4i - k</span>—it simply means 0 steps in the <span class="hat">j</span> direction, so its column form is <span class="math-inline">(4, 0, -1)</span>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 2: VECTORS PART 1 -->
+      <!-- ===================================================================== -->
+      <section id="sec-2" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-teal-600 text-white font-mono font-bold flex items-center justify-center text-sm shrink-0">02</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-teal-600">Vectors &bull; Part 1</p>
+            <h3 class="text-2xl font-extrabold text-slate-900">Movement, Scaling &amp; Collinearity</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">
+            The Big Picture (Why does this exist?)
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            Think of a vector as a <strong>GPS instruction</strong>: "Go 2 steps East, 1 step North."
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-indigo-700 mb-1">Addition (u + v)</div>
+              <p class="text-slate-600 text-xs leading-relaxed">
+                <strong>Chaining movements tip-to-tail.</strong> Walk along <strong>u</strong>, then from where you land, walk along <strong>v</strong>. The sum is the shortcut straight from start to finish.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-rose-700 mb-1">Subtraction (B &minus; A)</div>
+              <p class="text-slate-600 text-xs leading-relaxed">
+                <strong>Building a bridge from A to B.</strong> Always remember: <em>Destination minus Start</em>. If you are at <span class="math-inline">A(1,2)</span> and want to reach <span class="math-inline">B(4,6)</span>, you must move <span class="math-inline">B - A = (3,4)</span>.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-amber-700 mb-1">Scalar Multiply (k &middot; u)</div>
+              <p class="text-slate-600 text-xs leading-relaxed">
+                <strong>Stretch, shrink, or flip.</strong> Multiply by <span class="math-inline">2</span> = twice as long. Multiply by <span class="math-inline">0.5</span> = half as long. Multiply by <span class="math-inline">-1</span> = exact opposite direction!
+              </p>
+            </div>
+          </div>
+
+          <!-- Key Terms: Collinearity -->
+          <div class="border-t border-slate-100 pt-4">
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md mb-2">
+              Key Term Decoded: Collinearity
+            </div>
+            <p class="text-slate-700 text-sm leading-relaxed">
+              <strong>Collinear</strong> literally means <em>"co-linear"</em> = sitting on the exact same straight line. How do we prove 3 points <strong>A, B, and C</strong> are collinear?
+            </p>
+            <ol class="list-decimal list-inside text-sm text-slate-700 mt-2 space-y-1">
+              <li>Build two direction arrows from the same starting point: <span class="math-inline">AB = B - A</span> and <span class="math-inline">AC = C - A</span>.</li>
+              <li>Check if <span class="math-inline">AC = k &middot; AB</span> (every component has the exact same ratio <span class="math-inline">k</span>). That proves they point in the <strong>same (parallel) direction</strong>.</li>
+              <li>Because they also <strong>share point A</strong>, they can't be two separate parallel tracks—they must lie on the <strong>exact same straight line</strong>!</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE WIDGET 1: 2D Vector Sandbox + Collinearity Checker -->
+        <div class="bg-white rounded-2xl border-2 border-teal-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Interactive Sandbox 1</span>
+              <h4 class="text-lg font-bold text-slate-900">2D Vector &amp; Collinearity Playground</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="w1-mode-btns">
+              <button type="button" data-mode="add" class="w1-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">u + v (Tip-to-Tail)</button>
+              <button type="button" data-mode="sub" class="w1-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">v &minus; u (Bridge)</button>
+              <button type="button" data-mode="scale" class="w1-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">k &middot; u (Stretch/Flip)</button>
+              <button type="button" data-mode="collinear" class="w1-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 transition">Collinearity Checker</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Canvas -->
+            <div class="lg:col-span-7">
+              <div class="canvas-box h-72 sm:h-80">
+                <canvas id="canvas-w1"></canvas>
+              </div>
+              <p id="w1-canvas-hint" class="text-xs text-slate-500 mt-2 text-center">
+                Adjust sliders on the right to see how vectors combine geometrically.
+              </p>
+            </div>
+
+            <!-- Controls & Live Readout -->
+            <div class="lg:col-span-5 space-y-4">
+              <!-- Standard Vector Controls -->
+              <div id="w1-standard-controls" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-indigo-700 mb-1">
+                    <span>Vector u = (u<sub>x</sub>, u<sub>y</sub>)</span>
+                    <span id="w1-u-val" class="font-mono">(2, 1)</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label class="text-[11px] text-slate-500">u<sub>x</sub>: <input id="w1-ux" type="range" min="-4" max="4" step="1" value="2" class="w-full" /></label>
+                    <label class="text-[11px] text-slate-500">u<sub>y</sub>: <input id="w1-uy" type="range" min="-4" max="4" step="1" value="1" class="w-full" /></label>
+                  </div>
+                </div>
+
+                <div id="w1-v-group">
+                  <div class="flex justify-between text-xs font-semibold text-teal-700 mb-1">
+                    <span>Vector v = (v<sub>x</sub>, v<sub>y</sub>)</span>
+                    <span id="w1-v-val" class="font-mono">(1, 3)</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label class="text-[11px] text-slate-500">v<sub>x</sub>: <input id="w1-vx" type="range" min="-4" max="4" step="1" value="1" class="w-full" /></label>
+                    <label class="text-[11px] text-slate-500">v<sub>y</sub>: <input id="w1-vy" type="range" min="-4" max="4" step="1" value="3" class="w-full" /></label>
+                  </div>
+                </div>
+
+                <div id="w1-k-group" class="hidden">
+                  <div class="flex justify-between text-xs font-semibold text-amber-700 mb-1">
+                    <span>Scalar Multiplier (k)</span>
+                    <span id="w1-k-val" class="font-mono">2.0</span>
+                  </div>
+                  <input id="w1-k" type="range" min="-2.5" max="2.5" step="0.5" value="2" class="w-full" />
+                  <div class="flex justify-between text-[10px] text-slate-400 font-mono mt-0.5">
+                    <span>-2.5 (flip)</span><span>0</span><span>+2.5 (stretch)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Collinearity Controls -->
+              <div id="w1-collinear-controls" class="hidden space-y-3 bg-teal-50/50 p-4 rounded-xl border border-teal-200">
+                <div class="text-xs text-slate-700">
+                  <strong>Fixed points:</strong> <span class="font-mono text-indigo-700">A(-3, -2)</span> and <span class="font-mono text-teal-700">B(-1, -1)</span><br/>
+                  <span class="text-slate-500">So <span class="font-mono">AB = (2, 1)</span>. Drag point <strong>C</strong> on the canvas (or use sliders) to test collinearity!</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="text-[11px] font-semibold text-rose-700">C<sub>x</sub>: <span id="w1-cx-lbl" class="font-mono">3</span>
+                    <input id="w1-cx" type="range" min="-4" max="5" step="1" value="3" class="w-full" />
+                  </label>
+                  <label class="text-[11px] font-semibold text-rose-700">C<sub>y</sub>: <span id="w1-cy-lbl" class="font-mono">1</span>
+                    <input id="w1-cy" type="range" min="-4" max="4" step="1" value="1" class="w-full" />
+                  </label>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" id="w1-snap-col" class="flex-1 py-1.5 px-2 rounded-lg bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700 transition">Snap C onto Line</button>
+                  <button type="button" id="w1-break-col" class="flex-1 py-1.5 px-2 rounded-lg bg-rose-100 text-rose-700 text-xs font-semibold hover:bg-rose-200 transition">Move C off Line</button>
+                </div>
+              </div>
+
+              <!-- Live Math Output -->
+              <div id="w1-readout" class="bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-xs space-y-2 leading-relaxed">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-World Bridge -->
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-sm text-amber-950 flex gap-3 items-start">
+          <span class="text-xl leading-none">🚁</span>
+          <div>
+            <strong class="font-bold">Real-World Bridge (Drone Navigation):</strong> When a drone flies from <span class="math-inline">A(2,1,0)</span> to <span class="math-inline">B(7,5,12)</span>, its flight controller computes <span class="math-inline">AB = B - A = (5,4,12)</span>. That displacement vector tells the motors exactly how far East, North, and Up to push.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 3: VECTORS PART 2 -->
+      <!-- ===================================================================== -->
+      <section id="sec-3" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-teal-600 text-white font-mono font-bold flex items-center justify-center text-sm shrink-0">03</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-teal-600">Vectors &bull; Part 2</p>
+            <h3 class="text-2xl font-extrabold text-slate-900">Magnitude, Dot Product, Orthogonality &amp; Angles</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">
+            The Big Picture (Why does this exist?)
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            Once you have two vectors, you naturally want to ask two questions: <strong>"How long is this arrow?"</strong> (Magnitude) and <strong>"Do these two arrows point in the same direction?"</strong> (Dot Product &amp; Angle).
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-bold text-indigo-700 text-sm">Magnitude |v|</div>
+              <div class="text-xs text-slate-600 leading-relaxed">
+                Just <strong>Pythagoras' Theorem</strong> in 2D or 3D: <span class="math-inline">&radic;(x&sup2; + y&sup2; + z&sup2;)</span>. It measures the true straight-line length of an arrow (distance).
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-bold text-teal-700 text-sm">Dot Product (u &middot; v)</div>
+              <div class="text-xs text-slate-600 leading-relaxed">
+                The <strong>Alignment Score</strong>. Multiply matching components and add them up.
+                <ul class="mt-1 space-y-0.5 text-[11px]">
+                  <li>&bull; <strong class="text-emerald-700">Positive (&gt; 0):</strong> Same general direction (Acute)</li>
+                  <li>&bull; <strong class="text-indigo-700">Zero (= 0):</strong> 90° apart / <strong>Orthogonal</strong></li>
+                  <li>&bull; <strong class="text-rose-700">Negative (&lt; 0):</strong> Opposing directions (Obtuse)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-bold text-amber-700 text-sm">Angle Formula cos(&theta;)</div>
+              <div class="text-xs text-slate-600 leading-relaxed">
+                <span class="math-inline">cos(&theta;) = (u &middot; v) / (|u||v|)</span>. Dividing by the lengths strips away how <em>long</em> the arrows are, leaving pure directional similarity (between -1 and +1)!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE WIDGET 2: Dot Product & Angle Explorer -->
+        <div class="bg-white rounded-2xl border-2 border-indigo-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Interactive Sandbox 2</span>
+              <h4 class="text-lg font-bold text-slate-900">Dot Product &amp; Angle Explorer</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="w2-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100" data-u="3,0" data-v="4,0">0° (Same)</button>
+              <button type="button" class="w2-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100" data-u="2,3" data-v="3,-2">90° (Orthogonal)</button>
+              <button type="button" class="w2-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100" data-u="2,0" data-v="-3,0">180° (Opposite)</button>
+              <button type="button" class="w2-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100" data-u="4,1" data-v="3,3">Robot &rarr; Target</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7">
+              <div class="canvas-box h-72 sm:h-80">
+                <canvas id="canvas-w2"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-3">
+              <!-- Dynamic Status Badge -->
+              <div id="w2-badge" class="rounded-xl p-3 border text-center font-bold text-sm transition-colors">
+                <!-- Populated by JS -->
+              </div>
+
+              <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-indigo-700 mb-1">
+                    <span>Vector u</span>
+                    <span id="w2-u-lbl" class="font-mono">(3, 1)</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label class="text-[11px] text-slate-500">u<sub>x</sub> <input id="w2-ux" type="range" min="-4" max="4" step="1" value="3" class="w-full" /></label>
+                    <label class="text-[11px] text-slate-500">u<sub>y</sub> <input id="w2-uy" type="range" min="-4" max="4" step="1" value="1" class="w-full" /></label>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-teal-700 mb-1">
+                    <span>Vector v</span>
+                    <span id="w2-v-lbl" class="font-mono">(1, 3)</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label class="text-[11px] text-slate-500">v<sub>x</sub> <input id="w2-vx" type="range" min="-4" max="4" step="1" value="1" class="w-full" /></label>
+                    <label class="text-[11px] text-slate-500">v<sub>y</sub> <input id="w2-vy" type="range" min="-4" max="4" step="1" value="3" class="w-full" /></label>
+                  </div>
+                </div>
+              </div>
+
+              <div id="w2-readout" class="bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-xs space-y-1.5 leading-relaxed">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-sm text-amber-950 flex gap-3 items-start">
+          <span class="text-xl leading-none">🤖</span>
+          <div>
+            <strong class="font-bold">Real-World Bridge (AI &amp; Robotics):</strong> In AI recommendation engines, <span class="math-inline">cos(&theta;)</span> is called <strong>Cosine Similarity</strong>—it measures how closely a user's taste vector matches a movie or song. In robotics, it tells a robot how many degrees to turn to face its target!
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 4: MATRICES PART 1 -->
+      <!-- ===================================================================== -->
+      <section id="sec-4" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-mono font-bold flex items-center justify-center text-sm shrink-0">04</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Matrices &bull; Part 1</p>
+            <h3 class="text-2xl font-extrabold text-slate-900">Tables, Addition, Scaling &amp; the Identity Matrix</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">
+            The Big Picture (Why does this exist?)
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            At its simplest, a <strong>matrix</strong> is a structured data table where every row and column has a meaning. We describe its shape—called its <strong>dimension</strong> or <strong>order</strong>—as <span class="math-inline">Rows &times; Columns</span> (remember: <strong>R</strong>unway before <strong>C</strong>limb, or <strong>R</strong>ow &times; <strong>C</strong>olumn).
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Conformability -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="font-bold text-slate-900 text-sm">Conformability (Addition &amp; Subtraction)</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Two matrices are <strong>conformable</strong> for addition/subtraction only if they have the <strong>exact same shape</strong>. You can subtract Week 1 bookstore sales (<span class="math-inline">2&times;2</span>) from Week 2 sales (<span class="math-inline">2&times;2</span>) because Fiction Hardcover lines up with Fiction Hardcover. You <em>cannot</em> add a <span class="math-inline">2&times;3</span> table to a <span class="math-inline">2&times;2</span> table!
+              </p>
+            </div>
+
+            <!-- Identity Matrix -->
+            <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-2">
+              <div class="font-bold text-indigo-900 text-sm">The Identity Matrix (I)</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                The <strong>"number 1"</strong> of the matrix world. It is a square matrix with <span class="math-inline">1</span>s on the main diagonal and <span class="math-inline">0</span>s everywhere else. Multiplying any matrix by <span class="math-inline">I</span> leaves it completely unchanged (<span class="math-inline">A &middot; I = A</span>).
+              </p>
+              <div class="pt-1 flex items-center justify-center gap-4 text-xs">
+                <span class="mat-wrap">
+                  I<sub>2</sub> =&nbsp;
+                  <span class="mat-bracket mat-cols-2 text-indigo-700">
+                    <span>1</span><span>0</span>
+                    <span>0</span><span>1</span>
+                  </span>
+                </span>
+                <span class="mat-wrap">
+                  I<sub>3</sub> =&nbsp;
+                  <span class="mat-bracket mat-cols-3 text-indigo-700">
+                    <span>1</span><span>0</span><span>0</span>
+                    <span>0</span><span>1</span><span>0</span>
+                    <span>0</span><span>0</span><span>1</span>
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 5: MATRICES PART 2 -->
+      <!-- ===================================================================== -->
+      <section id="sec-5" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-mono font-bold flex items-center justify-center text-sm shrink-0">05</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Matrices &bull; Part 2</p>
+            <h3 class="text-2xl font-extrabold text-slate-900">Matrix Multiplication &amp; Transpose (The Engine of Data)</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">
+            The Big Picture (Why Row &times; Column instead of cell-by-cell?)
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            Here is the secret that makes everything click: <strong>Every single cell in a matrix product is just a Dot Product!</strong> Specifically, the cell in <em>Row i, Column j</em> of the answer is the dot product of <strong>Row i</strong> from the first matrix and <strong>Column j</strong> from the second matrix. That's why it's so useful for computing weighted sums (like GPAs, song ratings, and branch revenues) for dozens of items in one shot.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-indigo-700 text-sm mb-1">Conformability Rule</div>
+              <p class="text-slate-600 leading-relaxed">
+                For <span class="math-inline">(m &times; n) &middot; (n &times; p)</span>, the <strong>inner numbers must match</strong> (so the dot product has matching pairs). The <strong>outer numbers</strong> (<span class="math-inline">m &times; p</span>) give the output size.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-teal-700 text-sm mb-1">Transpose (A<sup>T</sup>)</div>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Flipping rows into columns.</strong> Why? Often your data is stored as a column (like Bakery Prices <span class="math-inline">3&times;1</span>), and you flip it into a row <span class="math-inline">P<sup>T</sup> (1&times;3)</span> so it can legally multiply a <span class="math-inline">3&times;2</span> branch table!
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-rose-700 text-sm mb-1">Non-Commutative (AB &ne; BA)</div>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Order matters!</strong> Just like putting on socks then shoes is very different from putting on shoes then socks, multiplying <span class="math-inline">AB</span> usually gives a different answer than <span class="math-inline">BA</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE WIDGET 3: Matrix Multiplier & Hover-Highlighter -->
+        <div class="bg-white rounded-2xl border-2 border-indigo-200 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Interactive Sandbox 3</span>
+              <h4 class="text-lg font-bold text-slate-900">Matrix Multiplier &amp; Dot-Product Highlighter</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="w3-presets">
+              <button type="button" data-preset="songs" class="w3-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Song Ratings</button>
+              <button type="button" data-preset="marks" class="w3-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Student Marks</button>
+              <button type="button" data-preset="bakery" class="w3-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Bakery (Pᵀ &times; Q)</button>
+              <button type="button" data-preset="order" class="w3-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">AB vs BA Tester</button>
+            </div>
+          </div>
+
+          <p id="w3-desc" class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            Hover or click any cell in the <strong class="text-amber-700">Result Matrix</strong> to highlight the exact Row &amp; Column dot product that created it!
+          </p>
+
+          <!-- Optional AB vs BA Swap Toggle -->
+          <div id="w3-swap-bar" class="hidden flex items-center justify-center gap-3">
+            <button type="button" id="w3-swap-btn" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-sm">
+              Swap Order: Currently Showing AB &rarr; Switch to BA
+            </button>
+          </div>
+
+          <!-- Matrices Display Area -->
+          <div id="w3-stage" class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 py-4 overflow-x-auto">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Dot Product Breakdown -->
+          <div id="w3-breakdown" class="bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-xs sm:text-sm text-center">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 6: MATRICES PART 3 -->
+      <!-- ===================================================================== -->
+      <section id="sec-6" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-mono font-bold flex items-center justify-center text-sm shrink-0">06</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Matrices &bull; Part 3</p>
+            <h3 class="text-2xl font-extrabold text-slate-900">Determinants, Singular Matrices &amp; Inverses</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">
+            The Big Picture (Why does this exist?)
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            Think of a <span class="math-inline">2&times;2</span> matrix as a machine that warps 2D space—stretching, rotating, or shearing a 1&times;1 square into a parallelogram.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200">
+              <div class="font-bold text-indigo-800 text-sm mb-1">Determinant: det(A)</div>
+              <p class="text-slate-700 leading-relaxed">
+                The <strong>Area Scaling Factor</strong>! If <span class="math-inline">det(A) = 6</span>, the matrix stretches areas by 6&times;. (If negative, it also flipped space inside-out like a mirror.)
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200">
+              <div class="font-bold text-rose-800 text-sm mb-1">Singular: det(A) = 0</div>
+              <p class="text-slate-700 leading-relaxed">
+                <strong>Space got crushed flat!</strong> A 2D square is squished into a 1D line (area = 0). Once you crush 2D information flat, you <strong>cannot un-crush it</strong>—so no inverse exists!
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200">
+              <div class="font-bold text-teal-800 text-sm mb-1">Inverse: A<sup>-1</sup></div>
+              <p class="text-slate-700 leading-relaxed">
+                The <strong>"Undo Button"</strong>. Just like <span class="math-inline">5 &times; (1/5) = 1</span>, applying a matrix then its inverse gets you back to neutral: <span class="math-inline">A &middot; A<sup>-1</sup> = I</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Demystifying 3x3 Inverse Terms -->
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Demystifying the 3&times;3 Inverse Recipe</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              For a <span class="math-inline">3&times;3</span> matrix, building the "Undo Button" (<span class="math-inline">A<sup>-1</sup> = (1 / det A) &middot; adj(A)</span>) uses three systematic ingredients:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs pt-1">
+              <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                <strong class="text-indigo-700">1. Minor:</strong> Cross out a cell's row &amp; column and take the <span class="math-inline">2&times;2</span> determinant of what's left.
+              </div>
+              <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                <strong class="text-teal-700">2. Cofactor:</strong> Apply the alternating <span class="math-inline">+ / &minus;</span> checkerboard sign pattern to each minor.
+              </div>
+              <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                <strong class="text-amber-700">3. Adjoint (adj):</strong> Transpose the cofactor matrix (flip rows &amp; columns), then divide by <span class="math-inline">det(A)</span>!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE WIDGET 4: 2D Grid Transformation & Determinant Visualizer -->
+        <div class="bg-white rounded-2xl border-2 border-amber-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Interactive Sandbox 4</span>
+              <h4 class="text-lg font-bold text-slate-900">2D Space Transformer &amp; Determinant Visualizer</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="w4-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-m="2,0,0,1.5">Stretch</button>
+              <button type="button" class="w4-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-m="0,-1,1,0">Rotate 90°</button>
+              <button type="button" class="w4-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-m="1,1,0,1">Shear</button>
+              <button type="button" class="w4-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100" data-m="2,1,2,1">Squish (det = 0!)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7">
+              <div class="canvas-box h-72 sm:h-80">
+                <canvas id="canvas-w4"></canvas>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-2 text-center">
+                Dashed gray = original 1&times;1 unit square. Shaded shape = transformed area <strong class="text-indigo-700">|det(A)|</strong>.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 space-y-3">
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+                <div class="text-xs font-bold text-slate-700 mb-1">Edit 2&times;2 Matrix A = [[a, b], [c, d]]</div>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="text-xs font-mono text-indigo-700">a = <span id="w4-a-lbl">2</span>
+                    <input id="w4-a" type="range" min="-2.5" max="2.5" step="0.5" value="2" class="w-full" />
+                  </label>
+                  <label class="text-xs font-mono text-teal-700">b = <span id="w4-b-lbl">0.5</span>
+                    <input id="w4-b" type="range" min="-2.5" max="2.5" step="0.5" value="0.5" class="w-full" />
+                  </label>
+                  <label class="text-xs font-mono text-indigo-700">c = <span id="w4-c-lbl">0</span>
+                    <input id="w4-c" type="range" min="-2.5" max="2.5" step="0.5" value="0" class="w-full" />
+                  </label>
+                  <label class="text-xs font-mono text-teal-700">d = <span id="w4-d-lbl">1.5</span>
+                    <input id="w4-d" type="range" min="-2.5" max="2.5" step="0.5" value="1.5" class="w-full" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Warning / Status Banner -->
+              <div id="w4-status" class="rounded-xl p-3 border text-xs font-semibold">
+                <!-- Populated by JS -->
+              </div>
+
+              <div id="w4-readout" class="bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-xs space-y-2 leading-relaxed">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 7: MATRICES PART 4 (SYSTEMS OF LINEAR EQUATIONS) -->
+      <!-- ===================================================================== -->
+      <section id="sec-7" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-mono font-bold flex items-center justify-center text-sm shrink-0">07</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Matrices &bull; Part 4</p>
+            <h3 class="text-2xl font-extrabold text-slate-900">Solving Systems of Linear Equations (AX = B)</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">
+            The Big Picture (Why write equations as AX = B?)
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            When you have multiple simultaneous equations, writing them as <span class="math-inline">AX = B</span> separates the problem into three crystal-clear pieces:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200">
+              <div class="font-bold text-indigo-800 text-sm mb-1">A = Coefficient Matrix</div>
+              <div class="text-slate-600">The <strong>"mixing rules"</strong> or recipes (e.g., 2 croissants + 3 coffees).</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-teal-50/60 border border-teal-200">
+              <div class="font-bold text-teal-800 text-sm mb-1">X = Unknown Vector</div>
+              <div class="text-slate-600">The <strong>hidden truth</strong> we want to uncover (e.g., price of 1 croissant &amp; 1 coffee).</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+              <div class="font-bold text-amber-800 text-sm mb-1">B = Constant Vector</div>
+              <div class="text-slate-600">The <strong>observed totals</strong> on the receipt (e.g., $16 and $17).</div>
+            </div>
+          </div>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            <strong>Why does <span class="math-inline">X = A<sup>-1</sup>B</span> work?</strong> Because <span class="math-inline">A<sup>-1</sup></span> is the <em>Undo Button</em>! Multiply both sides on the left by <span class="math-inline">A<sup>-1</sup></span>: <span class="math-inline">A<sup>-1</sup>AX = A<sup>-1</sup>B</span> &rarr; <span class="math-inline">IX = A<sup>-1</sup>B</span> &rarr; <span class="math-inline">X = A<sup>-1</sup>B</span>. And if <span class="math-inline">det(A) = 0</span>, the lines are either parallel (contradiction) or identical (redundant)—so there is no single unique intersection point!
+          </p>
+        </div>
+
+        <!-- INTERACTIVE WIDGET 5: AX = B Word Problem Decoder & Line Intersection Graph -->
+        <div class="bg-white rounded-2xl border-2 border-teal-200 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Interactive Sandbox 5</span>
+              <h4 class="text-lg font-bold text-slate-900">AX = B Word Problem Decoder &amp; Graph</h4>
+            </div>
+            <select id="w5-select" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="cafe">Café Breakfast: Croissants &amp; Coffee</option>
+              <option value="cinema">Cinema Tickets: Adult &amp; Student</option>
+              <option value="singular">Redundant / Parallel System (det = 0)</option>
+            </select>
+          </div>
+
+          <!-- Story Box -->
+          <div id="w5-story" class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Graph -->
+            <div class="lg:col-span-6">
+              <div class="canvas-box h-72 sm:h-80">
+                <canvas id="canvas-w5"></canvas>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-2 text-center">
+                Each equation is a straight line. Where they cross is the exact solution <span class="font-mono font-bold text-slate-800">(x, y)</span>!
+              </p>
+            </div>
+
+            <!-- Matrix Breakdown -->
+            <div class="lg:col-span-6 space-y-3">
+              <div id="w5-matrices" class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-wrap items-center justify-center gap-2 text-sm">
+                <!-- Populated by JS -->
+              </div>
+              <div id="w5-steps" class="bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-xs space-y-2 leading-relaxed">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 8: GLOSSARY & INTUITION QUIZ -->
+      <!-- ===================================================================== -->
+      <section id="sec-8" class="scroll-mt-20 space-y-8 pb-16">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-amber-500 text-white font-mono font-bold flex items-center justify-center text-sm shrink-0">08</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-600">Reference &amp; Mastery Check</p>
+            <h3 class="text-2xl font-extrabold text-slate-900">Complete Terminology Glossary &amp; Intuition Quiz</h3>
+          </div>
+        </div>
+
+        <!-- Searchable Glossary -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="text-lg font-bold text-slate-900">Complete Terminology Glossary</h4>
+              <p class="text-xs text-slate-500">Every single term from your syllabus, decoded in plain English.</p>
+            </div>
+            <input id="glossary-search" type="text" placeholder="Filter terms (e.g. orthogonal, singular)..." class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div class="overflow-x-auto max-h-96 overflow-y-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-slate-600 uppercase text-[11px] tracking-wider">
+                <tr>
+                  <th class="py-3 px-4 font-bold w-1/3">Term</th>
+                  <th class="py-3 px-4 font-bold">Plain-English Meaning</th>
+                </tr>
+              </thead>
+              <tbody id="glossary-body" class="divide-y divide-slate-100">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6-Question Conceptual Mini-Quiz -->
+        <div class="bg-white rounded-2xl border-2 border-indigo-200 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Conceptual Check</span>
+              <h4 class="text-lg font-bold text-slate-900">"Do I Really Get the <em>Why</em>?" Mini-Quiz</h4>
+            </div>
+            <div id="quiz-score" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-mono font-bold text-xs">
+              Score: 0 / 6
+            </div>
+          </div>
+
+          <div id="quiz-container" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT: INTERACTIVE WIDGETS, GLOSSARY, QUIZ & NAVIGATION -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         0. UTILITY: High-DPI Canvas Setup & Coordinate Helpers
+      ------------------------------------------------------------------- */
+      function setupCanvas(canvas) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(200, Math.floor(rect.width));
+        const h = Math.max(200, Math.floor(rect.height));
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawGrid(ctx, w, h, ox, oy, scale, maxTick = 6) {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+
+        // Minor grid lines
+        ctx.strokeStyle = '#F1F5F9';
+        ctx.lineWidth = 1;
+        for (let i = -maxTick * 2; i <= maxTick * 2; i++) {
+          const x = ox + i * scale;
+          const y = oy - i * scale;
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Axes
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
+
+        // Axis numbers
+        ctx.fillStyle = '#64748B';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        for (let i = -maxTick; i <= maxTick; i++) {
+          if (i === 0) continue;
+          const x = ox + i * scale;
+          const y = oy - i * scale;
+          if (x > 12 && x < w - 12) ctx.fillText(i, x, oy + 12);
+          if (y > 12 && y < h - 12) ctx.fillText(i, ox - 12, y + 3);
+        }
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.5, dashed = false, label = '') {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = width;
+        if (dashed) ctx.setLineDash([5, 4]);
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const head = 9;
+        if (Math.hypot(x2 - x1, y2 - y1) > 4) {
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+          ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        if (label) {
+          ctx.font = 'bold 12px "JetBrains Mono", monospace';
+          const mx = (x1 + x2) / 2;
+          const my = (y1 + y2) / 2;
+          ctx.fillText(label, mx + 8, my - 8);
+        }
+        ctx.restore();
+      }
+
+      /* -------------------------------------------------------------------
+         1. SIDEBAR, MOBILE DRAWER & SCROLL PROGRESS
+      ------------------------------------------------------------------- */
+      const sidebar = document.getElementById('sidebar');
+      const mobileOverlay = document.getElementById('mobile-overlay');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+      const progressBar = document.getElementById('progress-bar');
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        mobileOverlay.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        mobileOverlay.classList.add('hidden');
+      }
+      mobileMenuBtn.addEventListener('click', openSidebar);
+      closeSidebarBtn.addEventListener('click', closeSidebar);
+      mobileOverlay.addEventListener('click', closeSidebar);
+      tocLinks.forEach(link => link.addEventListener('click', () => {
+        if (window.innerWidth < 1024) closeSidebar();
+      }));
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+
+        // Active TOC highlight
+        let currentId = 'sec-1';
+        for (let i = 1; i <= 8; i++) {
+          const el = document.getElementById('sec-' + i);
+          if (el && el.getBoundingClientRect().top <= 140) {
+            currentId = 'sec-' + i;
+          }
+        }
+        tocLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* -------------------------------------------------------------------
+         2. WIDGET 1: 2D VECTOR SANDBOX & COLLINEARITY CHECKER
+      ------------------------------------------------------------------- */
+      const c1 = document.getElementById('canvas-w1');
+      let w1Mode = 'add';
+      const w1Btns = document.querySelectorAll('.w1-btn');
+      const w1Ux = document.getElementById('w1-ux');
+      const w1Uy = document.getElementById('w1-uy');
+      const w1Vx = document.getElementById('w1-vx');
+      const w1Vy = document.getElementById('w1-vy');
+      const w1K = document.getElementById('w1-k');
+      const w1Cx = document.getElementById('w1-cx');
+      const w1Cy = document.getElementById('w1-cy');
+      const w1Readout = document.getElementById('w1-readout');
+
+      const colA = { x: -3, y: -2 };
+      const colB = { x: -1, y: -1 }; // AB = (2, 1)
+      let draggingC = false;
+      let w1Meta = { ox: 0, oy: 0, scale: 30 };
+
+      w1Btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          w1Mode = btn.dataset.mode;
+          w1Btns.forEach(b => {
+            b.className = 'w1-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          });
+          btn.className = 'w1-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition';
+
+          const isCol = w1Mode === 'collinear';
+          document.getElementById('w1-standard-controls').classList.toggle('hidden', isCol);
+          document.getElementById('w1-collinear-controls').classList.toggle('hidden', !isCol);
+          document.getElementById('w1-v-group').classList.toggle('hidden', w1Mode === 'scale');
+          document.getElementById('w1-k-group').classList.toggle('hidden', w1Mode !== 'scale');
+          document.getElementById('w1-canvas-hint').textContent = isCol
+            ? 'Drag the red point C directly on the grid to test if A, B, and C share one straight line!'
+            : 'Adjust sliders on the right to see how vectors combine geometrically.';
+          drawW1();
+        });
+      });
+
+      [w1Ux, w1Uy, w1Vx, w1Vy, w1K, w1Cx, w1Cy].forEach(el => el.addEventListener('input', drawW1));
+      document.getElementById('w1-snap-col').addEventListener('click', () => {
+        w1Cx.value = 3; w1Cy.value = 1; drawW1();
+      });
+      document.getElementById('w1-break-col').addEventListener('click', () => {
+        w1Cx.value = 3; w1Cy.value = 3; drawW1();
+      });
+
+      function getCanvasPoint(canvas, evt) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function handleW1DragStart(evt) {
+        if (w1Mode !== 'collinear') return;
+        const pt = getCanvasPoint(c1, evt);
+        const cxPx = w1Meta.ox + Number(w1Cx.value) * w1Meta.scale;
+        const cyPx = w1Meta.oy - Number(w1Cy.value) * w1Meta.scale;
+        if (Math.hypot(pt.x - cxPx, pt.y - cyPx) < 24) {
+          draggingC = true;
+          evt.preventDefault();
+        }
+      }
+      function handleW1DragMove(evt) {
+        if (!draggingC) return;
+        evt.preventDefault();
+        const pt = getCanvasPoint(c1, evt);
+        const gx = Math.round((pt.x - w1Meta.ox) / w1Meta.scale);
+        const gy = Math.round((w1Meta.oy - pt.y) / w1Meta.scale);
+        w1Cx.value = Math.max(-4, Math.min(5, gx));
+        w1Cy.value = Math.max(-4, Math.min(4, gy));
+        drawW1();
+      }
+      function handleW1DragEnd() { draggingC = false; }
+
+      c1.addEventListener('mousedown', handleW1DragStart);
+      window.addEventListener('mousemove', handleW1DragMove);
+      window.addEventListener('mouseup', handleW1DragEnd);
+      c1.addEventListener('touchstart', handleW1DragStart, { passive: false });
+      window.addEventListener('touchmove', handleW1DragMove, { passive: false });
+      window.addEventListener('touchend', handleW1DragEnd);
+
+      function drawW1() {
+        const { ctx, w, h } = setupCanvas(c1);
+        const ox = w / 2, oy = h / 2;
+        const scale = Math.min(w, h) / 11;
+        w1Meta = { ox, oy, scale };
+        drawGrid(ctx, w, h, ox, oy, scale, 5);
+
+        const toX = x => ox + x * scale;
+        const toY = y => oy - y * scale;
+
+        if (w1Mode === 'collinear') {
+          const cx = Number(w1Cx.value), cy = Number(w1Cy.value);
+          document.getElementById('w1-cx-lbl').textContent = cx;
+          document.getElementById('w1-cy-lbl').textContent = cy;
+
+          // Reference infinite line through A and B
+          ctx.save();
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.setLineDash([6, 4]);
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(toX(colA.x - 6), toY(colA.y - 3));
+          ctx.lineTo(toX(colA.x + 12), toY(colA.y + 6));
+          ctx.stroke();
+          ctx.restore();
+
+          // Draw AB and AC
+          drawArrow(ctx, toX(colA.x), toY(colA.y), toX(colB.x), toY(colB.y), '#0D9488', 3, false, 'AB');
+          drawArrow(ctx, toX(colA.x), toY(colA.y), toX(cx), toY(cy), '#E11D48', 2.5, true, 'AC');
+
+          // Draw Points A, B, C
+          const pts = [
+            { x: colA.x, y: colA.y, lbl: 'A(-3,-2)', col: '#4F46E5' },
+            { x: colB.x, y: colB.y, lbl: 'B(-1,-1)', col: '#0D9488' },
+            { x: cx, y: cy, lbl: `C(${cx},${cy})`, col: '#E11D48' }
+          ];
+          pts.forEach(p => {
+            ctx.fillStyle = p.col;
+            ctx.beginPath();
+            ctx.arc(toX(p.x), toY(p.y), 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = 'bold 11px "JetBrains Mono", monospace';
+            ctx.fillText(p.lbl, toX(p.x) + 8, toY(p.y) - 8);
+          });
+
+          const abx = colB.x - colA.x, aby = colB.y - colA.y;
+          const acx = cx - colA.x, acy = cy - colA.y;
+          const rx = (acx / abx).toFixed(2);
+          const ry = (acy / aby).toFixed(2);
+          const isCol = Math.abs(acx * aby - acy * abx) < 1e-6;
+
+          w1Readout.innerHTML = `
+            <div class="text-teal-300">AB = B - A = (${abx}, ${aby})</div>
+            <div class="text-rose-300">AC = C - A = (${acx}, ${acy})</div>
+            <div class="border-t border-slate-700 pt-2">
+              Ratios: x-ratio = ${acx}/${abx} = <strong>${rx}</strong> | y-ratio = ${acy}/${aby} = <strong>${ry}</strong>
+            </div>
+            <div class="${isCol ? 'text-emerald-400' : 'text-amber-400'} font-bold">
+              ${isCol
+                ? `✔ COLLINEAR! AC = ${rx} · AB and they share point A.`
+                : `✘ NOT COLLINEAR! Ratios don't match, so C is off the line.`}
+            </div>`;
+          return;
+        }
+
+        const ux = Number(w1Ux.value), uy = Number(w1Uy.value);
+        const vx = Number(w1Vx.value), vy = Number(w1Vy.value);
+        const k = Number(w1K.value);
+        document.getElementById('w1-u-val').textContent = `(${ux}, ${uy})`;
+        document.getElementById('w1-v-val').textContent = `(${vx}, ${vy})`;
+        document.getElementById('w1-k-val').textContent = k.toFixed(1);
+
+        if (w1Mode === 'add') {
+          const rx = ux + vx, ry = uy + vy;
+          drawArrow(ctx, toX(0), toY(0), toX(ux), toY(uy), '#4F46E5', 3, false, 'u');
+          drawArrow(ctx, toX(ux), toY(uy), toX(rx), toY(ry), '#0D9488', 3, true, 'v');
+          drawArrow(ctx, toX(0), toY(0), toX(rx), toY(ry), '#F59E0B', 3.5, false, 'u+v');
+          w1Readout.innerHTML = `
+            <div class="text-indigo-300">u = (${ux}, ${uy})</div>
+            <div class="text-teal-300">v = (${vx}, ${vy})</div>
+            <div class="text-amber-300 font-bold border-t border-slate-700 pt-2">u + v = (${ux}+${vx}, ${uy}+${vy}) = (${rx}, ${ry})</div>
+            <div class="text-slate-400">Walk along u, then chain v tip-to-tail.</div>`;
+        } else if (w1Mode === 'sub') {
+          const dx = vx - ux, dy = vy - uy;
+          drawArrow(ctx, toX(0), toY(0), toX(ux), toY(uy), '#4F46E5', 2.5, false, 'u (Start)');
+          drawArrow(ctx, toX(0), toY(0), toX(vx), toY(vy), '#0D9488', 2.5, false, 'v (Dest)');
+          drawArrow(ctx, toX(ux), toY(uy), toX(vx), toY(vy), '#E11D48', 3.5, false, 'v - u');
+          w1Readout.innerHTML = `
+            <div class="text-indigo-300">Start u = (${ux}, ${uy})</div>
+            <div class="text-teal-300">Destination v = (${vx}, ${vy})</div>
+            <div class="text-rose-300 font-bold border-t border-slate-700 pt-2">Bridge v - u = (${vx}-${ux}, ${vy}-${uy}) = (${dx}, ${dy})</div>
+            <div class="text-slate-400">Arrow points from tip of u directly to tip of v.</div>`;
+        } else if (w1Mode === 'scale') {
+          const sx = +(k * ux).toFixed(1), sy = +(k * uy).toFixed(1);
+          drawArrow(ctx, toX(0), toY(0), toX(sx), toY(sy), '#F59E0B', 4, false, `${k}u`);
+          drawArrow(ctx, toX(0), toY(0), toX(ux), toY(uy), '#4F46E5', 2.5, true, 'u');
+          const effect = k === 0 ? 'Collapsed to zero!' : (k < 0 ? 'Flipped opposite direction!' : (k > 1 ? 'Stretched longer!' : 'Shrunk shorter!'));
+          w1Readout.innerHTML = `
+            <div class="text-indigo-300">u = (${ux}, ${uy}) &nbsp;|&nbsp; Scalar k = ${k}</div>
+            <div class="text-amber-300 font-bold border-t border-slate-700 pt-2">k · u = (${sx}, ${sy})</div>
+            <div class="text-slate-300">${effect}</div>`;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         3. WIDGET 2: DOT PRODUCT & ANGLE EXPLORER
+      ------------------------------------------------------------------- */
+      const c2 = document.getElementById('canvas-w2');
+      const w2Ux = document.getElementById('w2-ux');
+      const w2Uy = document.getElementById('w2-uy');
+      const w2Vx = document.getElementById('w2-vx');
+      const w2Vy = document.getElementById('w2-vy');
+      const w2Badge = document.getElementById('w2-badge');
+      const w2Readout = document.getElementById('w2-readout');
+
+      document.querySelectorAll('.w2-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [ux, uy] = btn.dataset.u.split(',').map(Number);
+          const [vx, vy] = btn.dataset.v.split(',').map(Number);
+          w2Ux.value = ux; w2Uy.value = uy;
+          w2Vx.value = vx; w2Vy.value = vy;
+          drawW2();
+        });
+      });
+      [w2Ux, w2Uy, w2Vx, w2Vy].forEach(el => el.addEventListener('input', drawW2));
+
+      function drawW2() {
+        const { ctx, w, h } = setupCanvas(c2);
+        const ox = w / 2, oy = h / 2;
+        const scale = Math.min(w, h) / 10;
+        drawGrid(ctx, w, h, ox, oy, scale, 4);
+
+        const ux = Number(w2Ux.value), uy = Number(w2Uy.value);
+        const vx = Number(w2Vx.value), vy = Number(w2Vy.value);
+        document.getElementById('w2-u-lbl').textContent = `(${ux}, ${uy})`;
+        document.getElementById('w2-v-lbl').textContent = `(${vx}, ${vy})`;
+
+        const toX = x => ox + x * scale;
+        const toY = y => oy - y * scale;
+
+        const dot = ux * vx + uy * vy;
+        const magU = Math.hypot(ux, uy);
+        const magV = Math.hypot(vx, vy);
+
+        // Draw angle arc if both non-zero
+        if (magU > 0 && magV > 0) {
+          const a1 = Math.atan2(-uy, ux);
+          const a2 = Math.atan2(-vy, vx);
+          let diff = a2 - a1;
+          while (diff > Math.PI) diff -= 2 * Math.PI;
+          while (diff < -Math.PI) diff += 2 * Math.PI;
+          ctx.save();
+          ctx.fillStyle = dot === 0 ? 'rgba(79, 70, 229, 0.16)' : (dot > 0 ? 'rgba(16, 185, 129, 0.16)' : 'rgba(225, 29, 72, 0.16)');
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.arc(ox, oy, scale * 1.1, a1, a1 + diff, diff < 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        drawArrow(ctx, ox, oy, toX(ux), toY(uy), '#4F46E5', 3, false, 'u');
+        drawArrow(ctx, ox, oy, toX(vx), toY(vy), '#0D9488', 3, false, 'v');
+
+        if (magU === 0 || magV === 0) {
+          w2Badge.className = 'rounded-xl p-3 border text-center font-bold text-sm bg-slate-100 border-slate-300 text-slate-600';
+          w2Badge.textContent = 'Zero Vector (Angle Undefined)';
+          w2Readout.innerHTML = `<div class="text-amber-300">Set both vectors to non-zero lengths to measure an angle.</div>`;
+          return;
+        }
+
+        const cosT = Math.max(-1, Math.min(1, dot / (magU * magV)));
+        const rad = Math.acos(cosT);
+        const deg = (rad * 180) / Math.PI;
+
+        if (Math.abs(dot) < 1e-9) {
+          w2Badge.className = 'rounded-xl p-3 border text-center font-bold text-sm bg-indigo-50 border-indigo-300 text-indigo-800';
+          w2Badge.textContent = 'Orthogonal (90° — Zero Overlap!)';
+        } else if (dot > 0) {
+          w2Badge.className = 'rounded-xl p-3 border text-center font-bold text-sm bg-emerald-50 border-emerald-300 text-emerald-800';
+          w2Badge.textContent = `Acute (${deg.toFixed(1)}° — Agreeing Direction)`;
+        } else {
+          w2Badge.className = 'rounded-xl p-3 border text-center font-bold text-sm bg-rose-50 border-rose-300 text-rose-800';
+          w2Badge.textContent = `Obtuse (${deg.toFixed(1)}° — Opposing Direction)`;
+        }
+
+        w2Readout.innerHTML = `
+          <div>u · v = (${ux})(${vx}) + (${uy})(${vy}) = <strong class="text-amber-300">${dot}</strong></div>
+          <div>|u| = √(${ux*ux}+${uy*uy}) = ${magU.toFixed(2)} &nbsp;|&nbsp; |v| = ${magV.toFixed(2)}</div>
+          <div>cos(θ) = ${dot} / (${magU.toFixed(2)} × ${magV.toFixed(2)}) = <strong class="text-teal-300">${cosT.toFixed(3)}</strong></div>
+          <div class="border-t border-slate-700 pt-1.5 text-white font-bold">θ = ${deg.toFixed(1)}° &nbsp;(${rad.toFixed(2)} rad)</div>`;
+      }
+
+      /* -------------------------------------------------------------------
+         4. WIDGET 3: MATRIX MULTIPLIER & HOVER-HIGHLIGHTER
+      ------------------------------------------------------------------- */
+      const w3Presets = {
+        songs: {
+          desc: 'Song Recommendation System: Multiply each Song\'s feature row (Energy, Danceability, Acousticness) by the Listener\'s preference weights.',
+          nameA: 'Features F (3×3)',
+          nameB: 'Weights W (3×1)',
+          nameR: 'Ratings FW (3×1)',
+          rowLabelsA: ['Song A', 'Song B', 'Song C'],
+          colLabelsB: ['Pref'],
+          A: [[8, 7, 2], [6, 9, 1], [5, 4, 8]],
+          B: [[0.5], [0.3], [0.2]]
+        },
+        marks: {
+          desc: 'Student Weighted Marks: Multiply each student\'s scores (Quiz, Assignment, Exam) by the assessment weight vector.',
+          nameA: 'Scores S (2×3)',
+          nameB: 'Weights W (3×1)',
+          nameR: 'Final SW (2×1)',
+          rowLabelsA: ['Alice', 'Ben'],
+          colLabelsB: ['Score'],
+          A: [[80, 70, 90], [60, 85, 75]],
+          B: [[0.2], [0.3], [0.5]]
+        },
+        bakery: {
+          desc: 'Bakery Revenue (Pᵀ × Q): Prices were transposed into a 1×3 row [Bread $3, Cake $12, Cookies $2] to multiply Branch A & B quantities.',
+          nameA: 'Prices Pᵀ (1×3)',
+          nameB: 'Quantities Q (3×2)',
+          nameR: 'Revenue (1×2)',
+          rowLabelsA: ['Price'],
+          colLabelsB: ['Br. A', 'Br. B'],
+          A: [[3, 12, 2]],
+          B: [[120, 90], [45, 60], [200, 150]]
+        },
+        order: {
+          desc: 'Non-Commutativity Tester: Toggle between AB and BA to see why matrix multiplication order completely changes the result!',
+          nameA: 'A (2×2)',
+          nameB: 'B (2×2)',
+          nameR: 'AB (2×2)',
+          rowLabelsA: ['Row 1', 'Row 2'],
+          colLabelsB: ['Col 1', 'Col 2'],
+          A: [[2, 1], [3, 0]],
+          B: [[1, 4], [2, 5]]
+        }
+      };
+
+      let w3Current = 'songs';
+      let w3Swapped = false;
+      let w3ActiveCell = { r: 0, c: 0 };
+
+      function multiplyMatrices(A, B) {
+        const rows = A.length, cols = B[0].length, inner = B.length;
+        const R = [];
+        for (let r = 0; r < rows; r++) {
+          const row = [];
+          for (let c = 0; c < cols; c++) {
+            let sum = 0;
+            for (let k = 0; k < inner; k++) sum += A[r][k] * B[k][c];
+            row.push(Math.round(sum * 100) / 100);
+          }
+          R.push(row);
+        }
+        return R;
+      }
+
+      function renderW3() {
+        const p = w3Presets[w3Current];
+        const isOrder = w3Current === 'order';
+        document.getElementById('w3-swap-bar').classList.toggle('hidden', !isOrder);
+        document.getElementById('w3-desc').textContent = p.desc;
+
+        const A = (isOrder && w3Swapped) ? p.B : p.A;
+        const B = (isOrder && w3Swapped) ? p.A : p.B;
+        const nameA = (isOrder && w3Swapped) ? 'B (2×2)' : p.nameA;
+        const nameB = (isOrder && w3Swapped) ? 'A (2×2)' : p.nameB;
+        const nameR = (isOrder && w3Swapped) ? 'BA (2×2)' : p.nameR;
+        const R = multiplyMatrices(A, B);
+
+        if (isOrder) {
+          document.getElementById('w3-swap-btn').textContent = w3Swapped
+            ? 'Swap Order: Currently Showing BA → Switch to AB'
+            : 'Swap Order: Currently Showing AB → Switch to BA';
+        }
+
+        const buildMatHTML = (M, title, type) => {
+          const cols = M[0].length;
+          let cells = '';
+          for (let r = 0; r < M.length; r++) {
+            for (let c = 0; c < cols; c++) {
+              let cls = 'mm-cell';
+              if (type === 'A' && r === w3ActiveCell.r) cls += ' mm-row-active';
+              if (type === 'B' && c === w3ActiveCell.c) cls += ' mm-col-active';
+              if (type === 'R' && r === w3ActiveCell.r && c === w3ActiveCell.c) cls += ' mm-res-active';
+              const interactive = type === 'R' ? `data-r="${r}" data-c="${c}" style="cursor:pointer;"` : '';
+              cells += `<span class="${cls}" ${interactive}>${M[r][c]}</span>`;
+            }
+          }
+          return `
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="text-[11px] font-bold text-slate-500">${title}</div>
+              <div class="mat-wrap text-sm sm:text-base">
+                <div class="mat-bracket mat-cols-${cols}">${cells}</div>
+              </div>
+            </div>`;
+        };
+
+        const stage = document.getElementById('w3-stage');
+        stage.innerHTML =
+          buildMatHTML(A, nameA, 'A') +
+          `<div class="text-xl font-bold text-slate-400">&times;</div>` +
+          buildMatHTML(B, nameB, 'B') +
+          `<div class="text-xl font-bold text-slate-400">=</div>` +
+          buildMatHTML(R, nameR, 'R');
+
+        stage.querySelectorAll('[data-r]').forEach(el => {
+          const activate = () => {
+            w3ActiveCell = { r: Number(el.dataset.r), c: Number(el.dataset.c) };
+            renderW3();
+          };
+          el.addEventListener('mouseenter', activate);
+          el.addEventListener('click', activate);
+        });
+
+        // Dot-product breakdown string
+        const r = w3ActiveCell.r, c = w3ActiveCell.c;
+        const terms = A[r].map((val, k) => `(<span class="text-blue-300">${val}</span> &times; <span class="text-teal-300">${B[k][c]}</span>)`);
+        document.getElementById('w3-breakdown').innerHTML =
+          `<span class="text-slate-400">Row ${r + 1} &middot; Col ${c + 1} = </span>` +
+          terms.join(' + ') +
+          ` = <strong class="text-amber-300 text-base">${R[r][c]}</strong>`;
+      }
+
+      document.querySelectorAll('.w3-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          w3Current = btn.dataset.preset;
+          w3Swapped = false;
+          w3ActiveCell = { r: 0, c: 0 };
+          document.querySelectorAll('.w3-btn').forEach(b => {
+            b.className = 'w3-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          });
+          btn.className = 'w3-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition';
+          renderW3();
+        });
+      });
+
+      document.getElementById('w3-swap-btn').addEventListener('click', () => {
+        w3Swapped = !w3Swapped;
+        renderW3();
+      });
+
+      /* -------------------------------------------------------------------
+         5. WIDGET 4: 2D GRID TRANSFORMATION & DETERMINANT VISUALIZER
+      ------------------------------------------------------------------- */
+      const c4 = document.getElementById('canvas-w4');
+      const w4A = document.getElementById('w4-a');
+      const w4B = document.getElementById('w4-b');
+      const w4C = document.getElementById('w4-c');
+      const w4D = document.getElementById('w4-d');
+
+      document.querySelectorAll('.w4-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [a, b, c, d] = btn.dataset.m.split(',').map(Number);
+          w4A.value = a; w4B.value = b; w4C.value = c; w4D.value = d;
+          drawW4();
+        });
+      });
+      [w4A, w4B, w4C, w4D].forEach(el => el.addEventListener('input', drawW4));
+
+      function drawW4() {
+        const { ctx, w, h } = setupCanvas(c4);
+        const ox = w / 2, oy = h / 2;
+        const scale = Math.min(w, h) / 9;
+        drawGrid(ctx, w, h, ox, oy, scale, 4);
+
+        const a = Number(w4A.value), b = Number(w4B.value);
+        const c = Number(w4C.value), d = Number(w4D.value);
+        document.getElementById('w4-a-lbl').textContent = a;
+        document.getElementById('w4-b-lbl').textContent = b;
+        document.getElementById('w4-c-lbl').textContent = c;
+        document.getElementById('w4-d-lbl').textContent = d;
+
+        const toX = x => ox + x * scale;
+        const toY = y => oy - y * scale;
+
+        // Original 1x1 unit square
+        ctx.save();
+        ctx.strokeStyle = '#94A3B8';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(toX(0), toY(1), scale, scale);
+        ctx.restore();
+
+        const det = +(a * d - b * c).toFixed(2);
+        const isSingular = Math.abs(det) < 1e-6;
+
+        // Transformed parallelogram: (0,0) -> (a,c) -> (a+b, c+d) -> (b,d)
+        ctx.save();
+        ctx.fillStyle = isSingular ? 'rgba(225, 29, 72, 0.25)' : (det > 0 ? 'rgba(79, 70, 229, 0.22)' : 'rgba(245, 158, 11, 0.25)');
+        ctx.strokeStyle = isSingular ? '#E11D48' : '#4F46E5';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(toX(0), toY(0));
+        ctx.lineTo(toX(a), toY(c));
+        ctx.lineTo(toX(a + b), toY(c + d));
+        ctx.lineTo(toX(b), toY(d));
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Basis vectors (columns of A)
+        drawArrow(ctx, toX(0), toY(0), toX(a), toY(c), '#4F46E5', 3, false, 'Col 1');
+        drawArrow(ctx, toX(0), toY(0), toX(b), toY(d), '#0D9488', 3, false, 'Col 2');
+
+        const statusEl = document.getElementById('w4-status');
+        const readoutEl = document.getElementById('w4-readout');
+
+        if (isSingular) {
+          statusEl.className = 'rounded-xl p-3 border text-xs font-semibold bg-rose-50 border-rose-300 text-rose-800';
+          statusEl.textContent = '⚠ SINGULAR (det = 0): Space collapsed into a 1D line — Undo (A⁻¹) is impossible!';
+          readoutEl.innerHTML = `
+            <div>det(A) = (${a})(${d}) - (${b})(${c}) = <strong class="text-rose-400">0</strong></div>
+            <div>New Area = |det(A)| = <strong>0</strong></div>
+            <div class="text-rose-300 border-t border-slate-700 pt-2">A⁻¹ does NOT exist (cannot divide by 0).</div>`;
+        } else {
+          statusEl.className = 'rounded-xl p-3 border text-xs font-semibold bg-emerald-50 border-emerald-300 text-emerald-800';
+          statusEl.textContent = `✔ INVERTIBLE: Area scaled by ${Math.abs(det)}×${det < 0 ? ' (and flipped!)' : ''}. Undo button exists!`;
+          const i11 = (d / det).toFixed(2), i12 = (-b / det).toFixed(2);
+          const i21 = (-c / det).toFixed(2), i22 = (a / det).toFixed(2);
+          readoutEl.innerHTML = `
+            <div>det(A) = (${a})(${d}) - (${b})(${c}) = <strong class="text-amber-300">${det}</strong></div>
+            <div class="border-t border-slate-700 pt-2 text-teal-300">
+              A⁻¹ = (1/${det}) · [[${d}, ${-b}], [${-c}, ${a}]]<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;= [[${i11}, ${i12}], [${i21}, ${i22}]]
+            </div>`;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         6. WIDGET 5: AX = B WORD PROBLEM DECODER & LINE INTERSECTION GRAPH
+      ------------------------------------------------------------------- */
+      const c5 = document.getElementById('canvas-w5');
+      const w5Select = document.getElementById('w5-select');
+      const w5Problems = {
+        cafe: {
+          story: '<strong>Café Breakfast:</strong> Customer 1 buys <strong>2 croissants + 3 coffees = $16</strong>. Customer 2 buys <strong>5 croissants + 1 coffee = $17</strong>. Find the price of 1 croissant (x) and 1 coffee (y).',
+          A: [[2, 3], [5, 1]],
+          B: [16, 17],
+          vars: ['x', 'y'],
+          labels: ['Croissant (x)', 'Coffee (y)'],
+          unit: '$',
+          maxCoord: 8
+        },
+        cinema: {
+          story: '<strong>Cinema Tickets:</strong> A family pays <strong>$46 for 3 adult + 2 student tickets</strong>. A group pays <strong>$34 for 1 adult + 4 student tickets</strong>. Find the price of an adult ticket (x) and student ticket (y).',
+          A: [[3, 2], [1, 4]],
+          B: [46, 34],
+          vars: ['x', 'y'],
+          labels: ['Adult Ticket (x)', 'Student Ticket (y)'],
+          unit: '$',
+          maxCoord: 16
+        },
+        singular: {
+          story: '<strong>Redundant Equations (det = 0):</strong> Equation 1: <strong>2x + 4y = 8</strong>. Equation 2: <strong>x + 2y = 4</strong>. Notice Equation 1 is just Equation 2 doubled—they draw the exact same line!',
+          A: [[2, 4], [1, 2]],
+          B: [8, 4],
+          vars: ['x', 'y'],
+          labels: ['x', 'y'],
+          unit: '',
+          maxCoord: 6
+        }
+      };
+
+      function drawW5() {
+        const p = w5Problems[w5Select.value];
+        document.getElementById('w5-story').innerHTML = p.story;
+
+        const [[a, b], [c, d]] = p.A;
+        const [b1, b2] = p.B;
+        const det = a * d - b * c;
+
+        // Render AX = B matrices
+        document.getElementById('w5-matrices').innerHTML = `
+          <span class="mat-wrap"><span class="mat-bracket mat-cols-2 text-indigo-700"><span>${a}</span><span>${b}</span><span>${c}</span><span>${d}</span></span></span>
+          <span class="mat-wrap"><span class="mat-bracket vec-bracket mat-cols-1 text-teal-700"><span>${p.vars[0]}</span><span>${p.vars[1]}</span></span></span>
+          <span class="font-bold text-slate-400">=</span>
+          <span class="mat-wrap"><span class="mat-bracket vec-bracket mat-cols-1 text-amber-700"><span>${b1}</span><span>${b2}</span></span></span>`;
+
+        // Draw Graph
+        const { ctx, w, h } = setupCanvas(c5);
+        const pad = 34;
+        const maxC = p.maxCoord;
+        const scaleX = (w - pad * 2) / maxC;
+        const scaleY = (h - pad * 2) / maxC;
+        const ox = pad, oy = h - pad;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+
+        // Grid
+        ctx.strokeStyle = '#F1F5F9';
+        ctx.lineWidth = 1;
+        const step = maxC > 10 ? 2 : 1;
+        for (let i = 0; i <= maxC; i += step) {
+          const x = ox + i * scaleX;
+          const y = oy - i * scaleY;
+          ctx.beginPath(); ctx.moveTo(x, pad); ctx.lineTo(x, oy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(w - pad, y); ctx.stroke();
+          ctx.fillStyle = '#64748B';
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(i, x, oy + 14);
+          ctx.fillText(i, ox - 14, y + 3);
+        }
+
+        // Axes
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(ox, pad); ctx.lineTo(ox, oy); ctx.lineTo(w - pad, oy); ctx.stroke();
+
+        const toX = x => ox + x * scaleX;
+        const toY = y => oy - y * scaleY;
+
+        function plotLine(ca, cb, rhs, color, dashed = false) {
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.5;
+          if (dashed) ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          const yAt0 = rhs / cb;
+          const yAtMax = (rhs - ca * maxC) / cb;
+          ctx.moveTo(toX(0), toY(yAt0));
+          ctx.lineTo(toX(maxC), toY(yAtMax));
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        plotLine(a, b, b1, '#4F46E5', false);
+        plotLine(c, d, b2, '#0D9488', det === 0);
+
+        if (det === 0) {
+          document.getElementById('w5-steps').innerHTML = `
+            <div>det(A) = (${a})(${d}) - (${b})(${c}) = <strong class="text-rose-400">0</strong></div>
+            <div class="text-rose-300 font-bold">No Inverse Exists!</div>
+            <div class="text-slate-300">Both equations represent the exact same line, so there is no single unique intersection point.</div>`;
+        } else {
+          const solX = (d * b1 - b * b2) / det;
+          const solY = (-c * b1 + a * b2) / det;
+
+          // Plot intersection dot
+          ctx.fillStyle = '#E11D48';
+          ctx.beginPath();
+          ctx.arc(toX(solX), toY(solY), 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = 'bold 11px "JetBrains Mono", monospace';
+          ctx.fillText(`(${solX.toFixed(2)}, ${solY.toFixed(2)})`, toX(solX) + 8, toY(solY) - 8);
+
+          document.getElementById('w5-steps').innerHTML = `
+            <div>1. det(A) = (${a})(${d}) - (${b})(${c}) = <strong class="text-amber-300">${det}</strong></div>
+            <div>2. Apply Undo Button: X = A⁻¹ B</div>
+            <div class="text-teal-300">X = (1/${det}) · [[${d}, ${-b}], [${-c}, ${a}]] · [${b1}, ${b2}]ᵀ</div>
+            <div class="border-t border-slate-700 pt-2 text-emerald-400 font-bold">
+              ✔ ${p.labels[0]} = ${p.unit}${solX.toFixed(2)}<br/>
+              ✔ ${p.labels[1]} = ${p.unit}${solY.toFixed(2)}
+            </div>`;
+        }
+      }
+      w5Select.addEventListener('change', drawW5);
+
+      /* -------------------------------------------------------------------
+         7. GLOSSARY DATA & FILTER
+      ------------------------------------------------------------------- */
+      const glossaryItems = [
+        ['Scalar', 'A single ordinary number (size only, no direction), e.g., 5 or -2.'],
+        ['Vector', 'An ordered list of numbers. Geometrically an arrow with length & direction; in data, a profile of features.'],
+        ['Component', 'An individual number inside a vector (e.g., the x, y, or z coordinate).'],
+        ['Unit Vectors (î, ĵ, k̂)', 'Standard 1-step arrows along the x, y, and z axes.'],
+        ['Position Vector', 'A vector starting from the origin (0,0,0) pointing to a specific point P.'],
+        ['Displacement / Direction Vector', 'The straight-line arrow from point A to point B, calculated as B − A (Destination minus Start).'],
+        ['Collinear', 'Three or more points lying on the exact same straight line (AC = k·AB and sharing point A).'],
+        ['Magnitude |v|', 'The true straight-line length of a vector, found using Pythagoras: √(x² + y² + z²).'],
+        ['Dot Product (u · v)', 'Multiply matching components and add them. Measures how much two vectors align in direction.'],
+        ['Orthogonal', 'Two vectors meeting at a 90° right angle. Always means their dot product u · v = 0.'],
+        ['Matrix', 'A rectangular grid/table of numbers arranged in rows and columns.'],
+        ['Dimension / Order', 'The shape of a matrix written as (Rows × Columns).'],
+        ['Conformable', 'Matrices whose shapes legally allow an operation (same shape for +/-; matching inner numbers for ×).'],
+        ['Transpose (Aᵀ)', 'Flipping a matrix so its rows become columns and its columns become rows.'],
+        ['Identity Matrix (I)', 'The "number 1" of matrices: 1s on the main diagonal, 0s elsewhere. A · I = A.'],
+        ['Non-Commutative', 'Order matters! For matrices, AB is generally NOT equal to BA.'],
+        ['Determinant det(A)', 'The area (2D) or volume (3D) scaling factor of a square matrix.'],
+        ['Singular Matrix', 'A square matrix with det(A) = 0. It squishes space flat, so it has NO inverse.'],
+        ['Invertible (Non-Singular)', 'A square matrix with det(A) ≠ 0, meaning an inverse (Undo button) exists.'],
+        ['Minor', 'The smaller determinant left after crossing out one cell\'s row and column.'],
+        ['Cofactor', 'A Minor multiplied by its alternating + / − checkerboard sign.'],
+        ['Adjoint / Adjugate (adj A)', 'The transpose of the Cofactor matrix—used to build A⁻¹.'],
+        ['Inverse Matrix (A⁻¹)', 'The "Undo Button" matrix such that A · A⁻¹ = I.'],
+        ['Coefficient Matrix (A)', 'The matrix of numbers multiplying the unknowns in a system of equations.'],
+        ['Unknown Vector (X)', 'The column vector of hidden variables (x, y, z) you are solving for.'],
+        ['Constant Vector (B)', 'The column vector of observed totals on the right-hand side of the equations.']
+      ];
+
+      const glossaryBody = document.getElementById('glossary-body');
+      const glossarySearch = document.getElementById('glossary-search');
+
+      function renderGlossary(filter = '') {
+        const q = filter.trim().toLowerCase();
+        const filtered = glossaryItems.filter(([t, d]) => t.toLowerCase().includes(q) || d.toLowerCase().includes(q));
+        glossaryBody.innerHTML = filtered.length
+          ? filtered.map(([term, def]) => `
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-indigo-900">${term}</td>
+                <td class="py-2.5 px-4 text-slate-600">${def}</td>
+              </tr>`).join('')
+          : `<tr><td colspan="2" class="py-6 text-center text-slate-400">No matching terms found.</td></tr>`;
+      }
+      glossarySearch.addEventListener('input', e => renderGlossary(e.target.value));
+      renderGlossary();
+
+      /* -------------------------------------------------------------------
+         8. 6-QUESTION CONCEPTUAL MINI-QUIZ
+      ------------------------------------------------------------------- */
+      const quizData = [
+        {
+          q: '1. Why do we calculate vector AB as (B − A) instead of (A − B)?',
+          opts: [
+            'Because B is always a larger number than A.',
+            'Because "Destination minus Start" gives the exact steps needed to travel from A to B.',
+            'Because vector subtraction is commutative.'
+          ],
+          ans: 1,
+          exp: 'Exact! To get from 2 to 7, you move 7 − 2 = +5 steps. Destination minus Start always points from A to B.'
+        },
+        {
+          q: '2. Two non-zero vectors have a dot product of 0. What does this tell you immediately?',
+          opts: [
+            'They point in the exact same direction (0°).',
+            'They are completely perpendicular / Orthogonal (90°).',
+            'One of the vectors must be negative.'
+          ],
+          ans: 1,
+          exp: 'Spot on! A dot product of 0 means zero directional overlap—they meet at a 90° right angle.'
+        },
+        {
+          q: '3. Why can\'t you multiply a (2×2) matrix by a (1×3) matrix?',
+          opts: [
+            'Because their inner dimensions (2 and 1) do not match, so row-by-column dot products are impossible.',
+            'Because matrices must always be square to multiply.',
+            'Because the determinant would be zero.'
+          ],
+          ans: 0,
+          exp: 'Correct! Matrix multiplication pairs each Row of the first with each Column of the second, so the inner numbers must match.'
+        },
+        {
+          q: '4. Geometrically, what does it mean when a 2×2 matrix has det(A) = 0?',
+          opts: [
+            'It rotates space by 90°.',
+            'It leaves space unchanged (like the Identity matrix).',
+            'It squishes 2D space flat into a 1D line (area = 0), making it impossible to undo.'
+          ],
+          ans: 2,
+          exp: 'Yes! Once 2D area is crushed flat to 0, information is lost forever—so the matrix is Singular and has no inverse.'
+        },
+        {
+          q: '5. In a Bakery Revenue problem, why did we transpose the 3×1 price vector P into Pᵀ (1×3) before multiplying by Q (3×2)?',
+          opts: [
+            'To make the prices larger.',
+            'To align the inner dimensions (1×3 times 3×2) so each price multiplies its matching product quantity.',
+            'To find the inverse of the prices.'
+          ],
+          ans: 1,
+          exp: 'Exactly! Transposing flips a column into a row purely so the shapes are conformable for matrix multiplication.'
+        },
+        {
+          q: '6. When solving AX = B using X = A⁻¹B, what role does A⁻¹ play?',
+          opts: [
+            'It acts as the "Undo Button" that cancels out A to reveal the hidden unknowns X.',
+            'It adds the two equations together.',
+            'It measures the angle between A and B.'
+          ],
+          ans: 0,
+          exp: 'Nailed it! Multiplying both sides by A⁻¹ turns A into I (the neutral "1"), isolating X.'
+        }
+      ];
+
+      const quizContainer = document.getElementById('quiz-container');
+      const quizScoreEl = document.getElementById('quiz-score');
+      const answered = new Array(quizData.length).fill(null);
+
+      function renderQuiz() {
+        quizContainer.innerHTML = quizData.map((item, idx) => `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5" id="q-card-${idx}">
+            <div class="font-bold text-slate-900 text-sm">${item.q}</div>
+            <div class="space-y-1.5">
+              ${item.opts.map((opt, oIdx) => `
+                <button type="button" data-q="${idx}" data-o="${oIdx}" class="quiz-opt w-full text-left px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-indigo-50 text-xs sm:text-sm text-slate-700 transition">
+                  ${opt}
+                </button>`).join('')}
+            </div>
+            <div id="q-exp-${idx}" class="hidden text-xs p-2.5 rounded-lg font-medium"></div>
+          </div>`).join('');
+
+        quizContainer.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qIdx = Number(btn.dataset.q);
+            const oIdx = Number(btn.dataset.o);
+            if (answered[qIdx] !== null) return;
+            answered[qIdx] = oIdx;
+
+            const isCorrect = oIdx === quizData[qIdx].ans;
+            const card = document.getElementById(`q-card-${qIdx}`);
+            card.querySelectorAll('.quiz-opt').forEach((b, i) => {
+              b.disabled = true;
+              if (i === quizData[qIdx].ans) {
+                b.className = 'quiz-opt w-full text-left px-3.5 py-2 rounded-lg border border-emerald-400 bg-emerald-50 text-xs sm:text-sm text-emerald-900 font-semibold';
+              } else if (i === oIdx && !isCorrect) {
+                b.className = 'quiz-opt w-full text-left px-3.5 py-2 rounded-lg border border-rose-400 bg-rose-50 text-xs sm:text-sm text-rose-900';
+              } else {
+                b.className = 'quiz-opt w-full text-left px-3.5 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs sm:text-sm text-slate-400';
+              }
+            });
+
+            const expEl = document.getElementById(`q-exp-${qIdx}`);
+            expEl.classList.remove('hidden');
+            expEl.className = `text-xs p-2.5 rounded-lg font-medium ${isCorrect ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+            expEl.textContent = (isCorrect ? '✔ ' : '💡 ') + quizData[qIdx].exp;
+
+            const score = answered.filter((v, i) => v === quizData[i].ans).length;
+            quizScoreEl.textContent = `Score: ${score} / ${quizData.length}`;
+          });
+        });
+      }
+      renderQuiz();
+
+      /* -------------------------------------------------------------------
+         9. INITIALIZE ALL WIDGETS & HANDLE RESIZE
+      ------------------------------------------------------------------- */
+      function drawAllCanvases() {
+        drawW1();
+        drawW2();
+        drawW4();
+        drawW5();
+      }
+      window.addEventListener('load', () => {
+        renderW3();
+        drawAllCanvases();
+      });
+      window.addEventListener('resize', drawAllCanvases);
+    })();
+  </script>
+</body>
+</html>

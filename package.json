@@ -1,0 +1,12 @@
+{
+  "name": "megahub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Auto-indexed interactive portfolio hub for standalone HTML study guides in notes/.",
+  "scripts": {
+    "index": "node scripts/build-index.mjs",
+    "watch": "node scripts/build-index.mjs --watch",
+    "serve": "node scripts/serve.mjs"
+  }
+}

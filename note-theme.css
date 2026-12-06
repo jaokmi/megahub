@@ -1,0 +1,802 @@
+/* ==========================================================================
+   Megahub Shared Note Theme (note-theme.css)
+   Matches Megahub's Study Board aesthetic:
+   - Warm matte ceramic whiteboard + subtle dot-grid + butter-cream callouts
+   - Cozy Evening Slate Board dark mode (html[data-theme="dark"])
+   - Domain dry-erase marker accents (blue, coral, mint, amber, plum)
+   - Scoped '← Back to Megahub' header, Wikipedia .concept-link tooltips,
+     and 'Related & Referenced In' backlinks footer
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  --mh-bar-h: 52px;
+
+  /* Study Board matte ceramic light grounds */
+  --mh-bg: oklch(97.2% 0.006 88);
+  --mh-dot: oklch(32% 0.015 260 / 0.11);
+  --mh-scrim: oklch(97.2% 0.006 88 / 0.90);
+  --mh-card: oklch(99.6% 0.003 85);
+  --mh-tray: oklch(95.4% 0.007 88);
+  --mh-sticky: oklch(97.8% 0.024 92);
+
+  /* Calm high-contrast inks */
+  --mh-ink: oklch(23.5% 0.018 258);
+  --mh-ink-2: oklch(43% 0.016 258);
+  --mh-ink-muted: oklch(52% 0.014 258);
+  --mh-border: oklch(25% 0.018 258 / 0.10);
+  --mh-border-strong: oklch(25% 0.018 258 / 0.18);
+  --mh-shadow: 0 2px 6px oklch(25% 0.02 258 / 0.045), 0 8px 20px oklch(25% 0.02 258 / 0.04);
+
+  /* Domain Dry-Erase Marker Accents */
+  --mh-blue: oklch(50% 0.155 255);
+  --mh-blue-soft: oklch(93.5% 0.035 250);
+  --mh-blue-rim: oklch(68% 0.11 255 / 0.42);
+
+  --mh-coral: oklch(55% 0.155 28);
+  --mh-coral-soft: oklch(94.5% 0.035 32);
+  --mh-coral-rim: oklch(70% 0.115 28 / 0.42);
+
+  --mh-mint: oklch(46% 0.115 158);
+  --mh-mint-soft: oklch(94% 0.032 158);
+  --mh-mint-rim: oklch(64% 0.095 158 / 0.42);
+
+  --mh-amber: oklch(51% 0.135 68);
+  --mh-amber-soft: oklch(95% 0.044 82);
+  --mh-amber-rim: oklch(72% 0.12 72 / 0.45);
+
+  --mh-plum: oklch(50% 0.135 320);
+  --mh-plum-soft: oklch(94.5% 0.032 320);
+  --mh-plum-rim: oklch(68% 0.105 320 / 0.42);
+
+  --mh-accent: var(--mh-blue);
+  --mh-accent-soft: var(--mh-blue-soft);
+  --mh-accent-rim: var(--mh-blue-rim);
+
+  --mh-font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --mh-font-hand: 'Caveat', 'Segoe Script', cursive;
+  --mh-font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mh-font-mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
+}
+
+/* Domain tone binding on <html> */
+:root[data-mh-tone="blue"]  { --mh-accent: var(--mh-blue);  --mh-accent-soft: var(--mh-blue-soft);  --mh-accent-rim: var(--mh-blue-rim); }
+:root[data-mh-tone="coral"] { --mh-accent: var(--mh-coral); --mh-accent-soft: var(--mh-coral-soft); --mh-accent-rim: var(--mh-coral-rim); }
+:root[data-mh-tone="mint"]  { --mh-accent: var(--mh-mint);  --mh-accent-soft: var(--mh-mint-soft);  --mh-accent-rim: var(--mh-mint-rim); }
+:root[data-mh-tone="amber"] { --mh-accent: var(--mh-amber); --mh-accent-soft: var(--mh-amber-soft); --mh-accent-rim: var(--mh-amber-rim); }
+:root[data-mh-tone="plum"]  { --mh-accent: var(--mh-plum);  --mh-accent-soft: var(--mh-plum-soft);  --mh-accent-rim: var(--mh-plum-rim); }
+
+/* Cozy Evening Slate Board (Dark Mode synced with Megahub) */
+:root[data-theme="dark"] {
+  --mh-bg: oklch(18.5% 0.013 255);
+  --mh-dot: oklch(88% 0.012 85 / 0.09);
+  --mh-scrim: oklch(18.5% 0.013 255 / 0.92);
+  --mh-card: oklch(22.5% 0.014 255);
+  --mh-tray: oklch(21% 0.014 255);
+  --mh-sticky: oklch(24.5% 0.022 86);
+
+  --mh-ink: oklch(93.5% 0.01 86);
+  --mh-ink-2: oklch(77% 0.012 86);
+  --mh-ink-muted: oklch(64% 0.012 255);
+  --mh-border: oklch(95% 0.01 85 / 0.10);
+  --mh-border-strong: oklch(95% 0.01 85 / 0.18);
+  --mh-shadow: 0 3px 12px oklch(6% 0.01 255 / 0.34);
+
+  --mh-blue: oklch(74% 0.13 250);
+  --mh-blue-soft: oklch(74% 0.13 250 / 0.16);
+  --mh-blue-rim: oklch(74% 0.13 250 / 0.44);
+
+  --mh-coral: oklch(75% 0.14 30);
+  --mh-coral-soft: oklch(75% 0.14 30 / 0.16);
+  --mh-coral-rim: oklch(75% 0.14 30 / 0.44);
+
+  --mh-mint: oklch(74% 0.115 158);
+  --mh-mint-soft: oklch(74% 0.115 158 / 0.16);
+  --mh-mint-rim: oklch(74% 0.115 158 / 0.44);
+
+  --mh-amber: oklch(80% 0.13 78);
+  --mh-amber-soft: oklch(80% 0.13 78 / 0.16);
+  --mh-amber-rim: oklch(80% 0.13 78 / 0.44);
+
+  --mh-plum: oklch(75% 0.12 320);
+  --mh-plum-soft: oklch(75% 0.12 320 / 0.16);
+  --mh-plum-rim: oklch(75% 0.12 320 / 0.44);
+}
+
+/* ==========================================================================
+   1. Harmonize Legacy Standard Notes Seamlessly (CSS Token Remapping)
+   ========================================================================== */
+html.mh-themed {
+  --bg: var(--mh-bg);
+  --surface: var(--mh-card);
+  --surface-alt: var(--mh-tray);
+  --border: var(--mh-border-strong);
+  --border-light: var(--mh-border);
+  --text: var(--mh-ink);
+  --text-muted: var(--mh-ink-2);
+  --primary: var(--mh-accent);
+  --primary-light: var(--mh-accent-soft);
+  --teal: var(--mh-mint);
+  --teal-light: var(--mh-mint-soft);
+  --amber: var(--mh-amber);
+  --amber-light: var(--mh-sticky);
+  --red: var(--mh-coral);
+  --red-light: var(--mh-coral-soft);
+  --font-sans: var(--mh-font-sans);
+  --font-mono: var(--mh-font-mono);
+}
+
+html.mh-themed body {
+  background-color: var(--mh-bg);
+  background-image: radial-gradient(var(--mh-dot) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  color: var(--mh-ink);
+  font-family: var(--mh-font-sans);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+html.mh-themed h1,
+html.mh-themed h2,
+html.mh-themed h3 {
+  font-family: var(--mh-font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Respect existing sticky sidebars so the Megahub bar never overlaps them */
+html.mh-themed .sidebar,
+html.mh-themed .toc-sidebar {
+  top: var(--mh-bar-h) !important;
+  height: calc(100vh - var(--mh-bar-h)) !important;
+  background: var(--mh-card);
+  border-right-color: var(--mh-border);
+}
+
+html.mh-themed[data-theme="dark"] .nav-title,
+html.mh-themed[data-theme="dark"] h1,
+html.mh-themed[data-theme="dark"] h2,
+html.mh-themed[data-theme="dark"] h3,
+html.mh-themed[data-theme="dark"] h4,
+html.mh-themed[data-theme="dark"] th,
+html.mh-themed[data-theme="dark"] strong {
+  color: var(--mh-ink);
+}
+
+html.mh-themed[data-theme="dark"] pre,
+html.mh-themed[data-theme="dark"] code {
+  background-color: oklch(14% 0.012 255);
+  color: oklch(91% 0.015 86);
+  border-color: var(--mh-border);
+}
+
+html.mh-themed[data-theme="dark"] table,
+html.mh-themed[data-theme="dark"] td,
+html.mh-themed[data-theme="dark"] th {
+  border-color: var(--mh-border);
+}
+
+html.mh-themed[data-theme="dark"] tr:nth-child(even) {
+  background-color: oklch(21% 0.013 255);
+}
+
+html.mh-themed[data-theme="dark"] .card,
+html.mh-themed[data-theme="dark"] .box,
+html.mh-themed[data-theme="dark"] .callout,
+html.mh-themed[data-theme="dark"] .section-card,
+html.mh-themed[data-theme="dark"] .topic-card {
+  background-color: var(--mh-card);
+  border-color: var(--mh-border);
+  color: var(--mh-ink);
+}
+
+/* ==========================================================================
+   2. Shared '← Back to Megahub' Topbar (Injected by scan-notes.mjs)
+   ========================================================================== */
+.mh-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 9990;
+  min-height: var(--mh-bar-h);
+  width: 100%;
+  background: var(--mh-scrim);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--mh-border);
+  font-family: var(--mh-font-sans);
+  color: var(--mh-ink);
+}
+
+.mh-topbar__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px clamp(16px, 4vw, 32px);
+  min-height: var(--mh-bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mh-topbar__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mh-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--mh-border-strong);
+  background: var(--mh-card);
+  color: var(--mh-ink) !important;
+  text-decoration: none !important;
+  font-family: var(--mh-font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px oklch(20% 0.02 258 / 0.05);
+  transition: border-color 150ms ease, transform 130ms ease, color 150ms ease;
+}
+
+.mh-back:hover {
+  border-color: var(--mh-accent-rim);
+  color: var(--mh-accent) !important;
+  transform: translateX(-2px);
+}
+
+.mh-back:focus-visible {
+  outline: 2px solid var(--mh-accent);
+  outline-offset: 2px;
+}
+
+.mh-topbar__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--mh-accent-soft);
+  color: var(--mh-accent);
+  font-family: var(--mh-font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mh-topbar__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mh-accent);
+  flex-shrink: 0;
+}
+
+.mh-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--mh-border-strong);
+  background: var(--mh-card);
+  color: var(--mh-ink);
+  font-family: var(--mh-font-sans);
+  font-size: 0.79rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease, transform 130ms ease;
+}
+
+.mh-theme-btn:hover {
+  border-color: var(--mh-accent-rim);
+  transform: translateY(-1px);
+}
+
+.mh-theme-btn:focus-visible {
+  outline: 2px solid var(--mh-accent);
+  outline-offset: 2px;
+}
+
+.mh-theme-btn__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mh-ink);
+}
+
+:root[data-theme="dark"] .mh-theme-btn__dot {
+  background: var(--mh-amber);
+}
+
+/* ==========================================================================
+   3. Full Study Board Document Layout (for polished / clean standard notes)
+   Triggered by <html data-mh-layout="board">
+   ========================================================================== */
+html[data-mh-layout="board"] body {
+  margin: 0;
+  line-height: 1.72;
+  font-size: 16.5px;
+}
+
+html[data-mh-layout="board"] .mh-doc {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 52px) clamp(18px, 4vw, 36px) 36px;
+}
+
+html[data-mh-layout="board"] .mh-hero {
+  background: var(--mh-sticky);
+  border: 1px solid var(--mh-border);
+  border-radius: 18px;
+  padding: clamp(24px, 4vw, 36px);
+  margin-bottom: 32px;
+  box-shadow: var(--mh-shadow);
+  position: relative;
+}
+
+html[data-mh-layout="board"] .mh-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 28px;
+  width: 56px;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: var(--mh-accent);
+}
+
+html[data-mh-layout="board"] .mh-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+  font-family: var(--mh-font-mono);
+  font-size: 0.76rem;
+  color: var(--mh-ink-muted);
+}
+
+html[data-mh-layout="board"] .mh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mh-accent-soft);
+  color: var(--mh-accent);
+  font-family: var(--mh-font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+html[data-mh-layout="board"] .mh-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.95rem, 4.2vw, 2.85rem);
+  line-height: 1.1;
+  color: var(--mh-ink);
+}
+
+html[data-mh-layout="board"] .mh-hero__lead {
+  margin: 0;
+  font-size: 1.04rem;
+  color: var(--mh-ink-2);
+  max-width: 66ch;
+}
+
+html[data-mh-layout="board"] .mh-toc {
+  background: var(--mh-card);
+  border: 1px solid var(--mh-border);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 36px;
+  box-shadow: var(--mh-shadow);
+}
+
+html[data-mh-layout="board"] .mh-toc__title {
+  margin: 0 0 10px;
+  font-family: var(--mh-font-hand);
+  font-size: 1.35rem;
+  color: var(--mh-ink-2);
+}
+
+html[data-mh-layout="board"] .mh-toc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 6px 18px;
+}
+
+html[data-mh-layout="board"] .mh-toc__list a {
+  display: block;
+  padding: 4px 8px;
+  border-radius: 7px;
+  color: var(--mh-ink-2);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+html[data-mh-layout="board"] .mh-toc__list a:hover {
+  background: var(--mh-accent-soft);
+  color: var(--mh-accent);
+}
+
+html[data-mh-layout="board"] .mh-section {
+  background: var(--mh-card);
+  border: 1px solid var(--mh-border);
+  border-radius: 16px;
+  padding: clamp(22px, 3.6vw, 32px);
+  margin-bottom: 24px;
+  box-shadow: var(--mh-shadow);
+}
+
+html[data-mh-layout="board"] .mh-section h2 {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--mh-border-strong);
+  font-size: clamp(1.38rem, 2.5vw, 1.72rem);
+  color: var(--mh-ink);
+  scroll-margin-top: calc(var(--mh-bar-h) + 18px);
+}
+
+html[data-mh-layout="board"] .mh-section h3 {
+  margin: 22px 0 8px;
+  font-size: 1.12rem;
+  color: var(--mh-ink);
+}
+
+html[data-mh-layout="board"] p {
+  margin: 0 0 13px;
+  color: var(--mh-ink);
+}
+
+html[data-mh-layout="board"] ul,
+html[data-mh-layout="board"] ol {
+  margin: 0 0 14px;
+  padding-left: 1.35rem;
+}
+
+html[data-mh-layout="board"] li {
+  margin-bottom: 6px;
+}
+
+/* Callout blocks for note-polisher */
+.mh-callout {
+  margin: 16px 0;
+  padding: 15px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--mh-border);
+  border-left: 4px solid var(--mh-accent);
+  background: var(--mh-tray);
+}
+
+.mh-callout__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-family: var(--mh-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mh-accent);
+}
+
+.mh-callout p:last-child,
+.mh-callout ul:last-child {
+  margin-bottom: 0;
+}
+
+.mh-callout--analogy {
+  background: var(--mh-sticky);
+  border-left-color: var(--mh-amber);
+}
+
+.mh-callout--analogy .mh-callout__label {
+  color: var(--mh-amber);
+}
+
+.mh-callout--takeaway {
+  background: var(--mh-mint-soft);
+  border-left-color: var(--mh-mint);
+}
+
+.mh-callout--takeaway .mh-callout__label {
+  color: var(--mh-mint);
+}
+
+.mh-callout--trap {
+  background: var(--mh-coral-soft);
+  border-left-color: var(--mh-coral);
+}
+
+.mh-callout--trap .mh-callout__label {
+  color: var(--mh-coral);
+}
+
+.mh-callout--formula {
+  background: var(--mh-blue-soft);
+  border-left-color: var(--mh-blue);
+}
+
+.mh-callout--formula .mh-callout__label {
+  color: var(--mh-blue);
+}
+
+/* Comparison Tables */
+html[data-mh-layout="board"] .mh-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0;
+  border-radius: 12px;
+  border: 1px solid var(--mh-border);
+}
+
+html[data-mh-layout="board"] table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  background: var(--mh-card);
+}
+
+html[data-mh-layout="board"] th {
+  text-align: left;
+  padding: 11px 14px;
+  background: var(--mh-tray);
+  color: var(--mh-ink);
+  font-family: var(--mh-font-display);
+  font-weight: 600;
+  border-bottom: 1px solid var(--mh-border-strong);
+}
+
+html[data-mh-layout="board"] td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--mh-border);
+  vertical-align: top;
+  color: var(--mh-ink);
+}
+
+html[data-mh-layout="board"] tr:last-child td {
+  border-bottom: 0;
+}
+
+html[data-mh-layout="board"] code {
+  font-family: var(--mh-font-mono);
+  font-size: 0.87em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--mh-tray);
+  border: 1px solid var(--mh-border);
+  color: var(--mh-ink);
+}
+
+/* ==========================================================================
+   4. Wikipedia-Style Inline Concept Links & Floating Preview Tooltip
+   ========================================================================== */
+a.concept-link {
+  color: var(--mh-accent);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+a.concept-link:hover,
+a.concept-link:focus-visible {
+  background: var(--mh-accent-soft);
+  text-decoration-style: solid;
+  outline: none;
+}
+
+.mh-tooltip {
+  position: fixed;
+  z-index: 9999;
+  max-width: 320px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--mh-card);
+  border: 1px solid var(--mh-border-strong);
+  box-shadow: 0 10px 30px oklch(15% 0.02 258 / 0.18);
+  font-family: var(--mh-font-sans);
+  color: var(--mh-ink);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.mh-tooltip[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mh-tooltip__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-family: var(--mh-font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mh-ink-muted);
+}
+
+.mh-tooltip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mh-accent);
+}
+
+.mh-tooltip__title {
+  margin: 0 0 5px;
+  font-family: var(--mh-font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--mh-ink);
+}
+
+.mh-tooltip__summary {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--mh-ink-2);
+}
+
+/* ==========================================================================
+   5. Wikipedia-Style 'Related & Referenced In' Footer
+   ========================================================================== */
+.mh-related {
+  max-width: 880px;
+  margin: 40px auto 56px;
+  padding: 26px clamp(20px, 4vw, 30px);
+  background: var(--mh-card);
+  border: 1px solid var(--mh-border-strong);
+  border-radius: 18px;
+  box-shadow: var(--mh-shadow);
+  font-family: var(--mh-font-sans);
+  color: var(--mh-ink);
+}
+
+.mh-related__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed var(--mh-border-strong);
+}
+
+.mh-related__title {
+  margin: 0;
+  font-family: var(--mh-font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--mh-ink);
+}
+
+.mh-related__sub {
+  font-family: var(--mh-font-hand);
+  font-size: 1.22rem;
+  color: var(--mh-ink-muted);
+}
+
+.mh-related__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.mh-related__col h3 {
+  margin: 0 0 10px;
+  font-family: var(--mh-font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mh-ink-muted);
+}
+
+.mh-related__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.mh-related__chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--mh-accent-soft);
+  color: var(--mh-accent);
+  font-family: var(--mh-font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.mh-related__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mh-related__item a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--mh-border);
+  background: var(--mh-tray);
+  color: var(--mh-ink) !important;
+  text-decoration: none !important;
+  transition: border-color 140ms ease, transform 130ms ease, background-color 140ms ease;
+}
+
+.mh-related__item a:hover {
+  border-color: var(--mh-accent-rim);
+  background: var(--mh-card);
+  transform: translateY(-1px);
+}
+
+.mh-related__item-title {
+  display: block;
+  font-family: var(--mh-font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--mh-ink);
+}
+
+.mh-related__item-terms {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--mh-font-mono);
+  font-size: 0.72rem;
+  color: var(--mh-ink-muted);
+}
+
+.mh-related__empty {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--mh-ink-muted);
+}
+
+@media (max-width: 640px) {
+  .mh-topbar__badge {
+    display: none;
+  }
+}
+
+@media print {
+  .mh-topbar,
+  .mh-tooltip {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

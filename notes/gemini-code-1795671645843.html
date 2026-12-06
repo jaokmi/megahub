@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Certified Cloud Practitioner (CLF-C02) — Holistic Interactive Study Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            aws: {
+              navy: '#232F3E',
+              orange: '#FF9900',
+              amber: '#D97706',
+              slate: '#F8FAFC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Flashcard flip effect */
+    .flashcard-perspective { perspective: 1000px; }
+    .flashcard-inner {
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .flashcard-inner.flipped { transform: rotateY(180deg); }
+    .flashcard-front, .flashcard-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+
+    /* Highlight search matches */
+    mark.search-hl {
+      background-color: #FEF08A;
+      color: #0F172A;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Global Search Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Topic Navigation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="w-8 h-8 rounded-lg bg-[#232F3E] flex items-center justify-center shrink-0">
+          <span class="text-[#FF9900] font-bold text-sm tracking-tight">AWS</span>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Cloud Practitioner (CLF-C02) Study Guide</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Top-Down Architecture Notes, Comparison Matrices & Exam Trap Checklists</p>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-1 max-w-md justify-end">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search services, flows, traps (e.g., Route 53, VPC)..."
+            class="w-full pl-9 pr-8 py-1.5 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none transition"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-medium">
+            ✕
+          </button>
+        </div>
+
+        <button id="trapFilterBtn" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-800 transition" title="Show only Mistake Focus / Exam Traps">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span class="hidden sm:inline">Exam Traps</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 flex flex-col md:flex-row gap-6 lg:gap-8">
+
+    <!-- Sidebar Topic Navigation (Visible at md: 768px+ for Obsidian split panes) -->
+    <aside id="sidebarNav" class="hidden md:block w-64 lg:w-72 shrink-0">
+      <div class="sticky top-24 space-y-5">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Study Modules</span>
+            <span id="progressBadge" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">0 / 6 Mastered</span>
+          </div>
+          <nav id="topicNavList" class="space-y-1">
+            <!-- Populated dynamically by JS -->
+          </nav>
+        </div>
+
+        <!-- Quick Utility Controls -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Reading Controls</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="expandAllBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+              Expand All
+            </button>
+            <button id="collapseAllBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+              Collapse All
+            </button>
+          </div>
+          <button id="viewAllTopicsBtn" class="w-full px-3 py-2 text-xs font-semibold rounded-lg bg-[#232F3E] text-white hover:bg-slate-800 transition">
+            Show All 6 Topics Together
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 hidden md:hidden">
+      <div id="mobileBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"></div>
+      <div class="relative w-80 max-w-[85vw] bg-white h-full p-5 overflow-y-auto shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+            <span class="font-bold text-slate-900">CLF-C02 Study Topics</span>
+            <button id="closeMobileDrawer" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">✕</button>
+          </div>
+          <nav id="mobileTopicNavList" class="space-y-1"></nav>
+        </div>
+        <div class="pt-4 mt-6 border-t border-slate-200 space-y-2">
+          <button id="mobileViewAllBtn" class="w-full py-2 text-xs font-semibold rounded-lg bg-[#232F3E] text-white">
+            Show All 6 Topics
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Study Content Area -->
+    <main class="flex-1 min-w-0 space-y-8 pb-16">
+      <!-- Search / Filter Status Banner -->
+      <div id="filterStatusBanner" class="hidden bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
+        <div class="text-sm text-amber-900">
+          <span class="font-semibold" id="filterStatusText">Showing filtered results</span>
+        </div>
+        <button id="resetFiltersBtn" class="text-xs font-semibold text-amber-800 underline hover:text-amber-950">
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- Topics Container -->
+      <div id="topicsContainer" class="space-y-10">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">⌕</div>
+        <h3 class="text-base font-bold text-slate-900">No matching study notes found</h3>
+        <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Try searching for a broader AWS term like <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">S3</code>, <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">IAM</code>, <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">VPC</code>, or reset your active filters.</p>
+        <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 text-xs font-semibold rounded-lg bg-[#232F3E] text-white hover:bg-slate-800 transition">
+          Clear Search & Filters
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Holistic Knowledge Base & Study Data -->
+  <script>
+    const STUDY_TOPICS = [
+      {
+        id: 'topic-1',
+        number: '01',
+        domainTag: 'Domain 1 · Cloud Concepts (24%)',
+        title: 'Cloud Concepts, Economics & Well-Architected Framework',
+        summary: 'Top-down adoption journey: why businesses move to AWS (6 Advantages), how they plan organizational readiness (CAF), how they migrate workloads (7 Rs), and how they design architecture cleanly (Well-Architected Framework).',
+        sections: [
+          {
+            title: '1.1 Six Advantages & Cloud Deployment Models',
+            subtitle: 'Step 1 of Cloud Adoption: The business & financial case before touching infrastructure',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Business Lifecycle)</div>
+                Before choosing servers or databases, leadership asks two questions: <strong>(1) Financial & operational upside:</strong> How do we replace upfront hardware CapEx with variable OpEx? (The 6 Advantages). <strong>(2) Environment boundary:</strong> Where will workloads live? Fully in AWS (<em>Cloud-Native</em>), split with existing data centers (<em>Hybrid</em>), or kept on-site (<em>On-Premises</em>).
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="font-semibold text-slate-900 text-sm">1. Trade Fixed Expense for Variable Expense</div>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Replace heavy upfront capital expenditure (CapEx) on physical servers with operational expenditure (OpEx)—paying only when you consume compute/storage (Pay-as-you-go).</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="font-semibold text-slate-900 text-sm">2. Benefit from Massive Economies of Scale</div>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">AWS aggregates usage across hundreds of thousands of customers globally, lowering per-unit hardware/power costs and passing savings back via lower pay-as-you-go pricing.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="font-semibold text-slate-900 text-sm">3. Stop Guessing Capacity</div>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Eliminate over-provisioning (paying for idle servers) and under-provisioning (crashes during spikes). <strong>Elasticity</strong> scales infrastructure out and in automatically.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="font-semibold text-slate-900 text-sm">4. Increase Speed and Agility</div>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">New IT resources launch in minutes instead of weeks of hardware procurement, improving <strong>time to market</strong> and lowering the cost of experimentation.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="font-semibold text-slate-900 text-sm">5. Stop Spending Money Running Data Centers</div>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Offload undifferentiated heavy lifting (racking, stacking, cooling, powering servers) to AWS so engineering teams focus on differentiating business applications.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="font-semibold text-slate-900 text-sm">6. Go Global in Minutes</div>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Deploy applications across multiple geographic AWS Regions worldwide in minutes, placing workloads closer to end users for lower latency.</p>
+                </div>
+              </div>
+              <div class="mt-4 p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-slate-700 leading-relaxed">
+                <strong class="text-blue-900">Cloud Deployment Models:</strong>
+                <span class="ml-1"><strong>Cloud-Native (All-in):</strong> All parts run in AWS.</span> ·
+                <span><strong>Hybrid:</strong> Connects AWS resources to existing on-premises infrastructure (via VPN, Direct Connect, or Outposts).</span> ·
+                <span><strong>On-Premises (Private Cloud):</strong> Deploying resources on-site using virtualization/resource management tools.</span>
+              </div>
+            `
+          },
+          {
+            title: '1.2 AWS Cloud Adoption Framework (AWS CAF)',
+            subtitle: 'Step 2 of Cloud Adoption: Preparing the people, governance, and platform before migrating',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Organizational Readiness)</div>
+                Once leadership approves moving to AWS, non-technical bottlenecks often stall migrations. <strong>AWS CAF</strong> organizes readiness into two halves: <strong>3 Business Perspectives</strong> (aligning strategy, upskilling staff, and managing risk/ROI) sit at the top, guiding the <strong>3 Technical Perspectives</strong> (building the landing zone platform, locking down security, and running day-2 operations).
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Business</span>
+                  <div class="font-bold text-slate-900 mt-1.5">1. Business Perspective</div>
+                  <p class="text-slate-600 mt-1">Ensures IT investments align with business outcomes. Capabilities: Strategy management, portfolio management, <strong>product management</strong>, innovation management.</p>
+                </div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Business</span>
+                  <div class="font-bold text-slate-900 mt-1.5">2. People Perspective</div>
+                  <p class="text-slate-600 mt-1">Bridges technology and business through culture and training. Capabilities: Culture evolution, organizational alignment, cloud fluency, workforce transformation.</p>
+                </div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Business</span>
+                  <div class="font-bold text-slate-900 mt-1.5">3. Governance Perspective</div>
+                  <p class="text-slate-600 mt-1">Orchestrates cloud initiatives while maximizing benefits and minimizing risks. Capabilities: <strong>Benefits management</strong>, risk management, cloud financial management, <strong>application portfolio management</strong>.</p>
+                </div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded">Technical</span>
+                  <div class="font-bold text-slate-900 mt-1.5">4. Platform Perspective</div>
+                  <p class="text-slate-600 mt-1">Builds an enterprise-grade, scalable, hybrid cloud platform. Capabilities: Platform architecture, data architecture, provisioning & orchestration, CI/CD.</p>
+                </div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded">Technical</span>
+                  <div class="font-bold text-slate-900 mt-1.5">5. Security Perspective</div>
+                  <p class="text-slate-600 mt-1">Achieves confidentiality, integrity, and availability of data/workloads. Capabilities: <strong>Identity and access management</strong>, threat detection, infrastructure protection, data protection.</p>
+                </div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded">Technical</span>
+                  <div class="font-bold text-slate-900 mt-1.5">6. Operations Perspective</div>
+                  <p class="text-slate-600 mt-1">Ensures cloud services meet agreed SLAs. Capabilities: <strong>Performance and capacity management</strong>, observability, incident/problem management, change & release management.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: '1.3 The 7 Rs of Cloud Migration Strategies',
+            subtitle: 'Step 3 of Cloud Adoption: Deciding how each existing app moves into AWS',
+            openByDefault: false,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Portfolio Triage)</div>
+                During portfolio discovery, teams triage every existing on-premises application from <strong>least effort</strong> to <strong>highest transformation</strong>: decommission dead apps (<em>Retire</em>) → leave regulated ones on-site (<em>Retain</em>) → swap to SaaS (<em>Repurchase</em>) → move hypervisors/VMs as-is (<em>Relocate / Rehost</em>) → adopt managed cloud services (<em>Replatform</em>) → rewrite into cloud-native microservices (<em>Refactor</em>).
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="py-2 px-3 font-bold">Strategy</th>
+                      <th class="py-2 px-3 font-bold">Nickname</th>
+                      <th class="py-2 px-3 font-bold">Definition & Example</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">1. Rehost</td>
+                      <td class="py-2 px-3 font-mono text-slate-600">Lift and Shift</td>
+                      <td class="py-2 px-3 text-slate-600">Move applications to AWS without architectural changes (e.g., migrating an on-prem VM directly onto an EC2 instance using AWS Application Migration Service).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">2. Replatform</td>
+                      <td class="py-2 px-3 font-mono text-slate-600">Lift and Reshape</td>
+                      <td class="py-2 px-3 text-slate-600">Make targeted cloud optimizations without changing core architecture (e.g., moving a self-managed on-prem MySQL database onto managed <strong>Amazon RDS</strong>).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">3. Refactor / Re-architect</td>
+                      <td class="py-2 px-3 font-mono text-slate-600">Re-imagine</td>
+                      <td class="py-2 px-3 text-slate-600">Rewrite code to leverage cloud-native features (e.g., breaking a monolith into serverless AWS Lambda microservices). Highest effort, highest agility.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">4. Repurchase</td>
+                      <td class="py-2 px-3 font-mono text-slate-600">Drop and Shop</td>
+                      <td class="py-2 px-3 text-slate-600">Switch to a different product, typically moving from legacy licensed software to a SaaS model (e.g., moving on-prem CRM to Salesforce).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">5. Relocate</td>
+                      <td class="py-2 px-3 font-mono text-slate-600">Hypervisor-level Lift</td>
+                      <td class="py-2 px-3 text-slate-600">Move infrastructure to AWS without purchasing new hardware, rewriting apps, or modifying existing operations (e.g., VMware Cloud on AWS).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">6. Retain</td>
+                      <td class="py-2 px-3 font-mono text-slate-600">Revisit</td>
+                      <td class="text-slate-600 py-2 px-3">Keep critical or compliance-bound applications on-premises for now.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">7. Retire</td>
+                      <td class="py-2 px-3 font-mono text-slate-600">Decommission</td>
+                      <td class="py-2 px-3 text-slate-600">Shut down zombie or redundant applications no longer needed by the business.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            title: '1.4 AWS Well-Architected Framework (6 Pillars)',
+            subtitle: 'Step 4 of Cloud Adoption: The engineering checklist once workloads are running in AWS',
+            openByDefault: false,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Architectural Governance)</div>
+                While <strong>AWS CAF</strong> guides <em>organizational</em> transformation, the <strong>Well-Architected Framework</strong> is an <em>engineering</em> review tool used by architects to audit an application across 6 technical dimensions: how it is deployed/run (<em>Operational Excellence</em>), protected (<em>Security</em>), kept online (<em>Reliability</em>), scaled fast (<em>Performance Efficiency</em>), priced (<em>Cost Optimization</em>), and powered efficiently (<em>Sustainability</em>).
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="py-2.5 px-3.5 font-bold">Pillar</th>
+                      <th class="py-2.5 px-3.5 font-bold">Core Focus</th>
+                      <th class="py-2.5 px-3.5 font-bold">Key Design Principles (Exam Keywords)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="py-2.5 px-3.5 font-semibold text-slate-900">1. Operational Excellence</td>
+                      <td class="py-2.5 px-3.5 text-slate-600">Running & monitoring systems to deliver business value; continually improving processes.</td>
+                      <td class="py-2.5 px-3.5 text-slate-700"><strong>Perform operations as code</strong> (CloudFormation), make frequent/small/reversible changes, anticipate failure, refine procedures frequently.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3.5 font-semibold text-slate-900">2. Security</td>
+                      <td class="py-2.5 px-3.5 text-slate-600">Protecting information, systems, and assets through risk assessments and mitigation.</td>
+                      <td class="py-2.5 px-3.5 text-slate-700">Strong identity foundation (least privilege), <strong>enable traceability</strong> (monitor, alert, audit), apply security at all layers, <strong>protect data in transit and at rest</strong>.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3.5 font-semibold text-slate-900">3. Reliability</td>
+                      <td class="py-2.5 px-3.5 text-slate-600">Ensuring a workload performs its intended function correctly and consistently when expected.</td>
+                      <td class="py-2.5 px-3.5 text-slate-700"><strong>Automatically recover from failure</strong>, <strong>test recovery procedures</strong>, scale horizontally for aggregate availability, stop guessing capacity, avoid monolithic architectures.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3.5 font-semibold text-slate-900">4. Performance Efficiency</td>
+                      <td class="py-2.5 px-3.5 text-slate-600">Using computing resources efficiently to meet system requirements and maintaining efficiency as demand changes.</td>
+                      <td class="py-2.5 px-3.5 text-slate-700">Democratize advanced technologies (use managed AI/DBs), <strong>go global in minutes</strong>, use serverless architectures, experiment more often.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3.5 font-semibold text-slate-900">5. Cost Optimization</td>
+                      <td class="py-2.5 px-3.5 text-slate-600">Running systems to deliver business value at the lowest price point.</td>
+                      <td class="py-2.5 px-3.5 text-slate-700">Implement Cloud Financial Management, <strong>adopt a consumption model</strong>, <strong>measure overall efficiency</strong>, <strong>analyze and attribute expenditure</strong> (tagging), <strong>rightsizing</strong> instances.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3.5 font-semibold text-slate-900">6. Sustainability</td>
+                      <td class="py-2.5 px-3.5 text-slate-600">Minimizing the environmental impacts of running cloud workloads.</td>
+                      <td class="py-2.5 px-3.5 text-slate-700">Understand impact, maximize utilization (rightsize/serverless), adopt efficient hardware/managed services, reduce downstream impact.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        traps: [
+          {
+            title: 'Rehost vs. Replatform (MySQL to Amazon RDS)',
+            detail: 'Moving an on-premises self-managed MySQL database to <strong>Amazon RDS</strong> is <strong>Replatforming</strong> (Lift and Reshape)—you keep the MySQL engine intact but adopt a managed platform to cut operational overhead. Moving it to a self-managed database on EC2 would be <strong>Rehosting</strong>.'
+          },
+          {
+            title: 'Well-Architected Pillar Keyword Traps',
+            detail: '<strong>Rightsizing</strong> = Cost Optimization · <strong>Automatic failure recovery & testing recovery</strong> = Reliability · <strong>Operations as code & small reversible changes</strong> = Operational Excellence · <strong>Traceability & encrypting at rest/transit</strong> = Security.'
+          },
+          {
+            title: 'Elasticity vs. High Availability vs. Global Reach',
+            detail: '<strong>Elasticity</strong> = scaling capacity up/down automatically for seasonal spikes. <strong>High Availability</strong> = app stays accessible even if a component fails (no single point of failure). <strong>Global Reach</strong> = deploying across worldwide Regions.'
+          }
+        ],
+        flashcards: [
+          {
+            q: 'A company moves its on-premises self-managed PostgreSQL database to Amazon RDS without changing the database schema or engine. Which of the 7 Rs is this?',
+            a: 'Replatform (Lift and Reshape) — adopting a managed cloud service to reduce operational overhead while keeping the core engine unchanged.'
+          },
+          {
+            q: 'Which AWS Well-Architected Framework pillar includes "Enable traceability" and "Protect data in transit and at rest"?',
+            a: 'The Security Pillar.'
+          },
+          {
+            q: 'Under the AWS Cloud Adoption Framework (CAF), which perspective covers "Benefits management" to track business outcomes from cloud adoption?',
+            a: 'The Governance Perspective.'
+          }
+        ]
+      },
+
+      {
+        id: 'topic-2',
+        number: '02',
+        domainTag: 'Domain 3 · Cloud Technology & Services',
+        title: 'Global Infrastructure & Networking',
+        summary: 'Top-down physical & virtual network hierarchy: from global geographic Regions and Edge locations (Layer 1: Physical Footprint) down into an isolated Amazon VPC with Subnets and Firewalls (Layer 2: Private Network), and finally how external users and corporate offices route traffic into that VPC (Layer 3: Traffic Routing & Hybrid Links).',
+        sections: [
+          {
+            title: '2.1 Layer 1: AWS Global Physical Infrastructure',
+            subtitle: 'Where AWS hardware physically lives around the globe (Outer Layer)',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Physical Hierarchy)</div>
+                Think from widest geography down to the closest point to your user: <strong>AWS Regions</strong> (countries/cities housing your core servers) → <strong>Availability Zones</strong> (separate physical data centers inside a Region for fault tolerance) → <strong>Edge Locations / Local Zones / Outposts</strong> (extensions that push caching or compute even closer to end users or inside your own building).
+              </div>
+              <div class="space-y-3 text-xs leading-relaxed text-slate-700">
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-slate-900 text-sm">AWS Regions</div>
+                  <p class="mt-1">A physical geographic area around the world (e.g., <code class="font-mono bg-slate-100 px-1 rounded">ap-southeast-1</code> in Singapore) where AWS clusters data centers. Chosen based on <strong>compliance/data residency</strong>, <strong>proximity to users (latency)</strong>, <strong>service availability</strong>, and <strong>pricing</strong>. Data is never replicated across Regions unless you explicitly configure it.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-slate-900 text-sm">Availability Zones (AZs)</div>
+                  <p class="mt-1">Every Region consists of <strong>multiple (minimum 3)</strong> isolated AZs. Each AZ is one or more discrete data centers with redundant power, networking, and connectivity, separated by meaningful physical distance (to survive local disasters like floods) yet close enough (&lt;100 km) for <strong>ultra-low latency synchronous replication</strong>. Deploying across multiple AZs achieves <strong>High Availability</strong>.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-slate-900">Edge Locations & CloudFront</div>
+                    <p class="mt-1 text-slate-600">Global CDN endpoints used by <strong>Amazon CloudFront</strong> and <strong>AWS WAF/Shield</strong> to cache static & dynamic content close to end users. <em>Not</em> used for full Region-to-Region disaster recovery.</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-slate-900">AWS Local Zones & Wavelength</div>
+                    <p class="mt-1 text-slate-600"><strong>Local Zones</strong> place AWS compute/storage closer to large metro areas for single-digit millisecond latency. <strong>Wavelength</strong> embeds AWS inside 5G telecom carrier networks.</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-slate-900">AWS Outposts</div>
+                    <p class="mt-1 text-slate-600">Fully managed AWS hardware racks installed <strong>on-premises</strong> inside a customer's own data center for local data residency and ultra-low latency local processing.</p>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: '2.2 Layer 2: Inside Your Private Network (Amazon VPC & Firewalls)',
+            subtitle: 'Carving out your private virtual network inside a Region and controlling packet entry',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Packet Inspection inside a VPC)</div>
+                Once you pick a Region, you create an <strong>Amazon VPC</strong> (your private virtual network spanning multiple AZs) and slice it into <strong>Public Subnets</strong> (web tier connected to an <em>Internet Gateway</em>) and <strong>Private Subnets</strong> (app/database tier using a <em>NAT Gateway</em> for outbound updates). When traffic enters a subnet, it passes through two nested security checkpoints in order:<br>
+                <span class="font-mono text-[11px] bg-white px-2 py-0.5 rounded border border-indigo-200 inline-block mt-1.5">1. Network ACL (Subnet Perimeter Firewall) → 2. Security Group (Instance-Level Firewall) → 3. EC2 / RDS Instance</span>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="py-2.5 px-3.5 font-bold">Attribute</th>
+                      <th class="py-2.5 px-3.5 font-bold">Network ACLs (NACL) — Outer Subnet Gate</th>
+                      <th class="py-2.5 px-3.5 font-bold">Security Groups (SG) — Inner Instance Guard</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="py-2 px-3.5 font-semibold text-slate-900">Operates At</td>
+                      <td class="py-2 px-3.5 text-slate-700"><strong>Subnet level</strong> (protects all resources inside a subnet)</td>
+                      <td class="py-2 px-3.5 text-slate-700"><strong>Instance / ENI level</strong> (attached directly to EC2, RDS, ALB)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3.5 font-semibold text-slate-900">Statefulness</td>
+                      <td class="py-2 px-3.5 text-amber-700 font-semibold">Stateless (Return traffic must be explicitly allowed)</td>
+                      <td class="py-2 px-3.5 text-emerald-700 font-semibold">Stateful (Return traffic is automatically allowed)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3.5 font-semibold text-slate-900">Rule Types</td>
+                      <td class="py-2 px-3.5 text-slate-700"><strong>Allow AND Deny rules</strong> (Can explicitly block malicious IP addresses)</td>
+                      <td class="py-2 px-3.5 text-slate-700"><strong>Allow rules only</strong> (Implicit deny by default; cannot block a specific IP)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3.5 font-semibold text-slate-900">Rule Evaluation</td>
+                      <td class="py-2 px-3.5 text-slate-700">Evaluates rules <strong>in numerical order</strong> (lowest rule number first)</td>
+                      <td class="py-2 px-3.5 text-slate-700">Evaluates <strong>all rules</strong> together before deciding</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            title: '2.3 Layer 3: Getting Traffic Into & Between VPCs (Routing, ELB & Hybrid Links)',
+            subtitle: 'How public internet users, remote workers, on-prem offices, and other VPCs connect',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed space-y-2">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px]">How It Fits Together (Top-Down Traffic Flow)</div>
+                <p>A VPC is isolated by default—nothing can reach it until you attach entry points. These services solve <strong>three distinct entry paths</strong> into your VPC:</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1">
+                  <div class="bg-white p-2.5 rounded-lg border border-indigo-200/80">
+                    <div class="font-bold text-slate-900">Path A: Public Internet Users</div>
+                    <p class="text-[11px] text-slate-600 mt-0.5 font-mono">User Browser → Route 53 (DNS) → Elastic Load Balancer (ELB) → EC2 Instances</p>
+                    <p class="text-[11px] text-slate-600 mt-1"><strong>Route 53</strong> translates <code class="bg-slate-100 px-1 rounded">app.com</code> into an IP; <strong>ELB</strong> sits at the front door of your VPC to split traffic evenly across healthy servers.</p>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-lg border border-indigo-200/80">
+                    <div class="font-bold text-slate-900">Path B: Corporate Office / Remote Staff</div>
+                    <p class="text-[11px] text-slate-600 mt-0.5 font-mono">Office / Laptop → VPN or Direct Connect → Private VPC Subnets</p>
+                    <p class="text-[11px] text-slate-600 mt-1">Bypasses the public web front door so employees or on-prem servers can reach private AWS resources securely.</p>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-lg border border-indigo-200/80">
+                    <div class="font-bold text-slate-900">Path C: VPC-to-VPC Internal Mesh</div>
+                    <p class="text-[11px] text-slate-600 mt-0.5 font-mono">VPC A ↔ VPC Peering or Transit Gateway ↔ VPC B</p>
+                    <p class="text-[11px] text-slate-600 mt-1">Connects separate internal AWS networks over AWS's private backbone without touching the public internet.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs mb-3.5">
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-900 text-sm">1. Amazon Route 53 (DNS Entry Point)</span>
+                    <span class="text-[10px] font-bold bg-sky-50 text-sky-700 px-2 py-0.5 rounded">Path A · Step 1</span>
+                  </div>
+                  <p class="text-slate-600 mt-1.5 leading-relaxed">Highly available cloud <strong>DNS web service</strong> (named after TCP/UDP port 53). Translates domain names to IPs, supports routing policies (Simple, Weighted, Latency, Geolocation), and handles <strong>DNS Failover</strong>—detecting website outages via health checks and redirecting users to healthy backup servers.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-900 text-sm">2. Elastic Load Balancing (Traffic Distributor)</span>
+                    <span class="text-[10px] font-bold bg-sky-50 text-sky-700 px-2 py-0.5 rounded">Path A · Step 2</span>
+                  </div>
+                  <ul class="text-slate-600 mt-1.5 space-y-1 list-disc list-inside">
+                    <li><strong>Application Load Balancer (ALB):</strong> Layer 7 (HTTP/HTTPS). Routes by URL path/host; natively integrates with <strong>AWS WAF</strong>.</li>
+                    <li><strong>Network Load Balancer (NLB):</strong> Layer 4 (TCP/UDP). Ultra-high performance, millions of requests/sec, static IP.</li>
+                    <li><strong>Gateway Load Balancer (GWLB):</strong> Layer 3/4. Deploys & scales third-party virtual network appliances (firewalls, IDS/IPS).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="py-2 px-3 font-bold">Private Connectivity Option (Paths B & C)</th>
+                      <th class="py-2 px-3 font-bold">Transport & Encryption</th>
+                      <th class="py-2 px-3 font-bold">Where It Fits & Best Use Case</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">AWS Site-to-Site VPN</td>
+                      <td class="py-2 px-3 text-slate-700">Public Internet · <strong>Encrypted (IPsec)</strong></td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Path B (Office → VPC):</strong> Quickly establishes an encrypted tunnel between a corporate office/data center router and an AWS VPC.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">AWS Client VPN</td>
+                      <td class="py-2 px-3 text-slate-700">Public Internet · <strong>Encrypted (OpenVPN)</strong></td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Path B (Laptop → VPC):</strong> Connects individual remote employee laptops directly to AWS or on-prem resources when there is no physical office router.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">AWS Direct Connect (DX)</td>
+                      <td class="py-2 px-3 text-slate-700">Dedicated Private Fiber · <strong>Not encrypted by default</strong></td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Path B (Data Center → VPC):</strong> Consistent, high-bandwidth, low-latency dedicated fiber link from on-premises to AWS (takes weeks/months to provision).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">VPC Peering / Transit Gateway</td>
+                      <td class="py-2 px-3 text-slate-700">AWS Private Backbone · Encrypted</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Path C (VPC ↔ VPC):</strong> <strong>VPC Peering</strong> links two VPCs directly (1-to-1, non-transitive). <strong>Transit Gateway</strong> acts as a central hub connecting thousands of VPCs and on-prem networks.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        traps: [
+          {
+            title: 'Direct Connect is NOT Encrypted by Default',
+            detail: '<strong>AWS Direct Connect</strong> provides a private dedicated fiber connection, but traffic over it is <strong>not encrypted</strong> unless you layer an AWS Site-to-Site VPN over it. If a question asks for an <em>encrypted</em> office-to-AWS connection, choose <strong>AWS VPN</strong>.'
+          },
+          {
+            title: 'Separate Data Centers + Low Latency = Two AZs in ONE Region',
+            detail: 'Placing two EC2 instances in two <strong>Availability Zones within the same AWS Region</strong> gives separate physical facilities AND low communication latency. Placing them in two separate Regions introduces higher cross-continent latency.'
+          },
+          {
+            title: 'WAF Only Attaches to Layer 7 (ALB, CloudFront, API Gateway)',
+            detail: 'You <strong>cannot</strong> natively associate AWS WAF with a Network Load Balancer (Layer 4) or Gateway Load Balancer (Layer 3/4)—WAF requires Layer 7 HTTP inspection, such as on an <strong>Application Load Balancer (ALB)</strong>.'
+          }
+        ],
+        flashcards: [
+          {
+            q: 'A company has no physical data center and needs remote employees on laptops to securely connect directly to AWS VPC resources. Which service should they use?',
+            a: 'AWS Client VPN (managed OpenVPN-based service for individual devices).'
+          },
+          {
+            q: 'What is the key difference between Security Groups and Network ACLs regarding return traffic?',
+            a: 'Security Groups are stateful (return traffic is automatically allowed); Network ACLs are stateless (return traffic must be explicitly permitted).'
+          },
+          {
+            q: 'Which AWS service monitors website endpoints and redirects DNS traffic to alternate servers during an outage?',
+            a: 'Amazon Route 53 (using DNS Health Checks and Failover Routing).'
+          }
+        ]
+      },
+
+      {
+        id: 'topic-3',
+        number: '03',
+        domainTag: 'Domain 3 · Compute & Serverless',
+        title: 'Compute, Containers & Serverless',
+        summary: 'Top-down compute abstraction spectrum: moving from full server control (Amazon EC2 & purchasing models), to automated fleet scaling & PaaS wrappers (Auto Scaling & Elastic Beanstalk), to packaged containers (ECS, EKS, Fargate), down to pure event-driven functions (AWS Lambda).',
+        sections: [
+          {
+            title: '3.1 Layer 1 (IaaS): Amazon EC2 Purchasing Options & Tenancies',
+            subtitle: 'Virtual servers where you control the OS—and how you pay for them',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Compute Abstraction Ladder)</div>
+                Think of AWS compute as a ladder of <strong>decreasing server management</strong>:<br>
+                <span class="font-mono text-[11px] bg-white px-2 py-0.5 rounded border border-indigo-200 inline-block mt-1">1. EC2 (Virtual Machines) → 2. Elastic Beanstalk (Managed App Hosting) → 3. ECS/EKS + Fargate (Containers) → 4. Lambda (Serverless Functions)</span><br>
+                At the bottom rung (<strong>EC2</strong>), you rent virtual servers. Your main architectural decision is matching the <strong>EC2 pricing model</strong> to whether your workload is steady 24/7, spiky, interruptible, or bound by physical hardware licenses.
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="py-2.5 px-3 font-bold">Purchasing Option</th>
+                      <th class="py-2.5 px-3 font-bold">Commitment & Discount</th>
+                      <th class="py-2.5 px-3 font-bold">Ideal Workload</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">On-Demand Instances</td>
+                      <td class="py-2 px-3 text-slate-700">No commitment; pay by second/hour. Highest unit price.</td>
+                      <td class="py-2 px-3 text-slate-600">Short-term, spiky, or unpredictable workloads that <strong>cannot be interrupted</strong>.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Reserved Instances (RIs)</td>
+                      <td class="py-2 px-3 text-slate-700">1-year or 3-year term (Up to 72% off). <strong>All Upfront</strong> gives the largest discount (vs. Partial or No Upfront).</td>
+                      <td class="py-2 px-3 text-slate-600">Steady-state, predictable 24/7 base capacity (e.g., core production databases or baseline web servers).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Savings Plans</td>
+                      <td class="py-2 px-3 text-slate-700">1-year or 3-year commitment to consistent $/hour spend (Up to 72% off).</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Compute Savings Plans</strong> automatically apply across EC2 instance families, Regions, <strong>Fargate</strong>, and <strong>Lambda</strong>.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Spot Instances</td>
+                      <td class="py-2 px-3 text-slate-700">Up to 90% off On-Demand using spare AWS capacity. Can be reclaimed by AWS with a <strong>2-minute warning</strong>.</td>
+                      <td class="py-2 px-3 text-slate-600">Stateless, fault-tolerant, batch processing, CI/CD, or peak-hour burst traffic (combined with RIs via <strong>EC2 Fleet</strong>).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Dedicated Instances vs. Dedicated Hosts</td>
+                      <td class="py-2 px-3 text-slate-700">Single-tenant hardware isolation (most expensive).</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Dedicated Host:</strong> Gives visibility & control over <strong>physical sockets/cores</strong> for Bring-Your-Own-License (BYOL) software (e.g., Windows Server/SQL Server per-core licenses). <strong>Dedicated Instance:</strong> Runs on single-tenant hardware without physical core visibility.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            title: '3.2 Layer 2 (Automation & PaaS): Auto Scaling & Elastic Beanstalk',
+            subtitle: 'Automating EC2 fleet size vs. letting AWS manage the entire web stack',
+            openByDefault: false,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Managing EC2 Without Manual Clicking)</div>
+                Running single EC2 instances manually breaks under traffic spikes. <strong>EC2 Auto Scaling</strong> solves capacity by adding/removing EC2 instances automatically behind a Load Balancer. <strong>Elastic Beanstalk</strong> wraps EC2, Auto Scaling, and ELB into one turnkey PaaS—you just upload code and AWS wires everything up.
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-slate-900 text-sm">Amazon EC2 Auto Scaling</div>
+                  <p class="text-slate-600 mt-1 leading-relaxed">Automatically adds (scales out) or removes (scales in) EC2 instances based on demand metrics (e.g., CPU utilization) or schedules. Ensures you maintain desired fleet health and handle traffic spikes cost-effectively. <em>Note:</em> ELB distributes traffic; Auto Scaling launches/terminates instances.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-slate-900 text-sm">AWS Elastic Beanstalk (PaaS)</div>
+                  <p class="text-slate-600 mt-1 leading-relaxed">Platform-as-a-Service for deploying and scaling web apps (Java, .NET, PHP, Node.js, Python, Ruby, Go, Docker). You simply <strong>upload your code</strong>, and Elastic Beanstalk automatically provisions the EC2 instances, Load Balancer, Auto Scaling group, and health monitoring. The service itself is free—you only pay for the underlying resources.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: '3.3 Layers 3 & 4: Containers (ECS, EKS, Fargate) & Serverless (Lambda)',
+            subtitle: 'Moving away from managing operating systems completely',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Container Pipeline & Event-Driven Functions)</div>
+                For <strong>Containers</strong>, the top-down workflow is: store Docker images in <strong>ECR</strong> → orchestrate them with <strong>ECS</strong> (AWS-native) or <strong>EKS</strong> (Kubernetes) → run them either on EC2 worker nodes OR on <strong>AWS Fargate</strong> (so you never manage servers). For <strong>pure event-driven code</strong> without containers or servers at all, jump straight to <strong>AWS Lambda</strong>.
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-900 text-sm">AWS Lambda (Layer 4 · Serverless FaaS)</span>
+                    <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">100% Serverless</span>
+                  </div>
+                  <p class="text-slate-600 mt-1.5 leading-relaxed">Run event-driven code without provisioning or patching servers. Scales automatically from zero to thousands of concurrent executions. Billed strictly by <strong>number of requests + execution duration (ms)</strong>. Max runtime: <strong>15 minutes</strong> per invocation.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-900 text-sm">AWS Fargate (Layer 3 · Serverless Containers)</span>
+                    <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">Serverless Compute Engine</span>
+                  </div>
+                  <p class="text-slate-600 mt-1.5 leading-relaxed">A serverless compute engine for containers that works with both <strong>Amazon ECS</strong> and <strong>Amazon EKS</strong>. Eliminates the need to provision, patch, or scale underlying EC2 worker nodes—you only pay for the vCPU and memory requested by your containers.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="font-bold text-slate-900">Amazon ECS vs. Amazon EKS (Orchestrators)</div>
+                  <p class="text-slate-600 mt-1 leading-relaxed"><strong>Amazon ECS (Elastic Container Service):</strong> AWS-native container orchestration service. Can run on EC2 instances (you manage cluster) OR on <strong>AWS Fargate</strong> (serverless).<br><strong>Amazon EKS (Elastic Kubernetes Service):</strong> Managed open-source <strong>Kubernetes</strong> control plane on AWS.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="font-bold text-slate-900">Amazon ECR & AWS App2Container</div>
+                  <p class="text-slate-600 mt-1 leading-relaxed"><strong>Amazon ECR (Elastic Container Registry):</strong> Fully managed Docker container image registry.<br><strong>AWS App2Container (A2C):</strong> Command-line tool that modernizes/containerizes existing on-premises Java/.NET applications to run on ECS, EKS, or App Runner.</p>
+                </div>
+              </div>
+            `
+          }
+        ],
+        traps: [
+          {
+            title: 'Amazon ECS is NOT Always Serverless',
+            detail: 'If you run Amazon ECS on an <strong>EC2 launch type</strong>, you still manage cluster capacity and patching—so it is <em>not</em> serverless in that mode. ECS is only serverless when paired with <strong>AWS Fargate</strong>. <strong>AWS Lambda</strong> is always serverless.'
+          },
+          {
+            title: 'Dedicated Host vs. Dedicated Reserved Instance (BYOL)',
+            detail: 'If a scenario requires bringing existing software licenses bound to <strong>physical cores or sockets</strong>, you MUST choose an <strong>EC2 Dedicated Host</strong>. Dedicated Reserved Instances isolate hardware from other accounts, but do <em>not</em> give visibility/control over the physical sockets/cores.'
+          },
+          {
+            title: 'ELB vs. Auto Scaling vs. Elastic Beanstalk',
+            detail: '<strong>ELB</strong> distributes traffic (does not launch instances). <strong>EC2 Auto Scaling</strong> launches/terminates instances based on load. <strong>Elastic Beanstalk</strong> creates the entire environment and auto-deploys new code versions.'
+          }
+        ],
+        flashcards: [
+          {
+            q: 'A stateless batch application runs 24/7 with heavy predictable spikes during business hours and can tolerate interruptions. What is the MOST cost-efficient EC2 setup?',
+            a: 'Reserved Instances for the predictable 24/7 base traffic + Spot Instances for the peak business-hour traffic (managed via Amazon EC2 Fleet).'
+          },
+          {
+            q: 'Which EC2 Reserved Instance payment option provides the LARGEST overall discount?',
+            a: 'All Upfront payment.'
+          },
+          {
+            q: 'A developer wants to upload Java web application code and have AWS automatically provision the environment, load balancing, scaling, and version deployment. Which service should they use?',
+            a: 'AWS Elastic Beanstalk.'
+          }
+        ]
+      },
+
+      {
+        id: 'topic-4',
+        number: '04',
+        domainTag: 'Domain 3 · Storage & Databases',
+        title: 'Storage, Databases & Data Migration',
+        summary: 'Top-down data persistence architecture: choosing raw storage formats (Object vs. Block vs. Shared File Systems) for unstructured files and disks, selecting purpose-built databases (Relational, NoSQL, In-Memory, Analytics, Graph, Time-Series) for structured application state, and migrating databases safely.',
+        sections: [
+          {
+            title: '4.1 Raw Data Storage (Object vs. Block vs. File Systems)',
+            subtitle: 'Where files, VM hard drives, shared folders, and hybrid transfers live',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Storage Selection)</div>
+                Every storage choice comes down to <strong>how your compute accesses the bytes</strong>:
+                <span class="font-mono text-[11px] bg-white px-2 py-0.5 rounded border border-indigo-200 inline-block mt-1">Web/API Object Access → Amazon S3 | Single-EC2 Virtual Hard Drive → Amazon EBS | Multi-EC2 Shared Folder → EFS / FSx</span><br>
+                If data starts on-premises, <strong>AWS Storage Gateway</strong> bridges it over the network, while <strong>AWS Snow Family</strong> ships physical rugged drives offline.
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 mb-3.5">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="py-2.5 px-3 font-bold">Service</th>
+                      <th class="py-2.5 px-3 font-bold">Storage Type & Scope</th>
+                      <th class="py-2.5 px-3 font-bold">Key Characteristics & Use Cases</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon S3</td>
+                      <td class="py-2 px-3 text-slate-700"><strong>Object Storage</strong> (Regional, virtually unlimited)</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>99.999999999% (11 nines) durability</strong>. Most cost-effective for static images, videos, backups, data lakes, and static website hosting. Max single object: 5 TB.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon EBS</td>
+                      <td class="py-2 px-3 text-slate-700"><strong>Block Storage</strong> (AZ-locked virtual hard drive)</td>
+                      <td class="py-2 px-3 text-slate-600">Attaches to a single EC2 instance in the <strong>same AZ</strong> as a boot/root volume or transactional database disk. Backed up via incremental <strong>EBS Snapshots</strong> (stored in S3).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon EFS</td>
+                      <td class="py-2 px-3 text-slate-700"><strong>File Storage (NFS)</strong> (Multi-AZ elastic)</td>
+                      <td class="py-2 px-3 text-slate-600">Shared Linux network file system that can be mounted concurrently by <strong>hundreds/thousands of EC2 instances across multiple AZs</strong>. Scales automatically.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon FSx</td>
+                      <td class="py-2 px-3 text-slate-700"><strong>Managed 3rd-Party File Systems</strong></td>
+                      <td class="py-2 px-3 text-slate-600"><strong>FSx for Windows File Server</strong> (SMB/NTFS/Active Directory) and <strong>FSx for Lustre</strong> (high-performance computing / ML workloads).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Hybrid & Edge Transfer</td>
+                      <td class="py-2 px-3 text-slate-700">On-Premises Integration</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>AWS Storage Gateway:</strong> Hybrid bridge connecting on-prem apps to S3/EBS. <strong>AWS Snow Family (Snowcone, Snowball, Snowmobile):</strong> Rugged physical devices for offline exabyte-scale data transport and edge computing.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+                <div class="font-bold text-slate-900">Essential Amazon S3 Governance & Tiering Controls:</div>
+                <p class="text-slate-600 leading-relaxed">
+                  <strong>Bucket Versioning:</strong> Protects against <strong>accidental overwrites or deletions</strong> by keeping all historical object versions and inserting delete markers.<br>
+                  <strong>Lifecycle Policies:</strong> Automates transitioning objects to cheaper storage tiers over time (e.g., S3 Standard → S3 Standard-IA → S3 Glacier Instant/Flexible/Deep Archive) or expiring old objects.<br>
+                  <strong>S3 Access Points:</strong> Simplifies managing permissions for shared datasets across different teams/applications.<br>
+                  <strong>S3 Intelligent-Tiering:</strong> Automatically moves objects between frequent and infrequent access tiers when access patterns are unknown or unpredictable.
+                </p>
+              </div>
+            `
+          },
+          {
+            title: '4.2 Purpose-Built Databases & Migration Tools',
+            subtitle: 'Matching the database engine to the data shape, plus how to migrate existing DBs',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Database & Migration Map)</div>
+                Instead of forcing every workload into one database, AWS groups databases by query pattern:<br>
+                • <strong>Live App Transactions (OLTP):</strong> SQL tables → <strong>RDS / Aurora</strong> | High-scale key-value → <strong>DynamoDB</strong> | Sub-ms RAM cache → <strong>ElastiCache</strong>.<br>
+                • <strong>Specialized & Analytical Workloads:</strong> BI Data Warehouse → <strong>Redshift</strong> | Connected relationships → <strong>Neptune</strong> | IoT time-stamped telemetry → <strong>Timestream</strong>.<br>
+                • <strong>Moving Existing Databases to AWS:</strong> Convert incompatible schemas first with <strong>AWS SCT</strong>, then stream the live data across with <strong>AWS DMS</strong>.
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="py-2.5 px-3 font-bold">Service</th>
+                      <th class="py-2.5 px-3 font-bold">Category</th>
+                      <th class="py-2.5 px-3 font-bold">Core Architecture & Primary Use Case</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon RDS</td>
+                      <td class="py-2 px-3 text-slate-700">Managed Relational (OLTP)</td>
+                      <td class="py-2 px-3 text-slate-600">Automates patching, backups, and Multi-AZ failover for <strong>MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, and Aurora</strong>. (Not serverless—you choose DB instance size).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon Aurora</td>
+                      <td class="py-2 px-3 text-slate-700">Cloud-Native Relational</td>
+                      <td class="py-2 px-3 text-slate-600">MySQL- and PostgreSQL-compatible enterprise DB built for the cloud: <strong>5x faster than standard MySQL</strong>, replicates 6 copies across 3 AZs, offers <strong>Aurora Serverless</strong>.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon DynamoDB</td>
+                      <td class="py-2 px-3 text-slate-700">Serverless NoSQL (Key-Value / Document)</td>
+                      <td class="py-2 px-3 text-slate-600">Fully managed, serverless NoSQL database delivering consistent <strong>single-digit millisecond latency</strong> at any scale. Durable SSD storage (not in-memory).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon ElastiCache</td>
+                      <td class="py-2 px-3 text-slate-700">In-Memory Caching</td>
+                      <td class="py-2 px-3 text-slate-600">Managed <strong>Redis</strong> and <strong>Memcached</strong>. Provides <strong>sub-millisecond in-memory data storage</strong> to accelerate read-heavy apps and session stores.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon Redshift</td>
+                      <td class="py-2 px-3 text-slate-700">Data Warehouse (OLAP)</td>
+                      <td class="py-2 px-3 text-slate-600">Petabyte-scale analytics & Business Intelligence (BI) using standard SQL. <strong>Redshift Spectrum</strong> queries structured/semi-structured data directly inside an S3 data lake.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon Neptune</td>
+                      <td class="py-2 px-3 text-slate-700">Graph Database</td>
+                      <td class="py-2 px-3 text-slate-600">Purpose-built for highly connected datasets: social networks, fraud detection rings, recommendation engines, knowledge graphs.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon Timestream</td>
+                      <td class="py-2 px-3 text-slate-700">Time-Series Database</td>
+                      <td class="py-2 px-3 text-slate-600">Serverless database for IoT sensor telemetry, DevOps metrics, and industrial event streams ordered by time.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">AWS DMS & AWS SCT</td>
+                      <td class="py-2 px-3 text-slate-700">Database Migration</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>AWS DMS (Database Migration Service):</strong> Migrates databases to AWS with minimal downtime (source DB stays operational). <strong>AWS SCT (Schema Conversion Tool):</strong> Converts schemas between different engines (e.g., Oracle → Aurora PostgreSQL) before DMS moves the data.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        traps: [
+          {
+            title: 'S3 Versioning vs. Lifecycle Policies vs. Server-Side Encryption',
+            detail: 'Only <strong>Bucket Versioning</strong> protects S3 objects from <strong>accidental overwrites or deletions</strong>. Lifecycle policies move data between tiers; Encryption protects confidentiality at rest; Access Points manage network/IAM access.'
+          },
+          {
+            title: 'In-Memory Storage = Amazon ElastiCache (NOT DynamoDB)',
+            detail: '<strong>Amazon DynamoDB</strong> persists data to durable storage (key-value/document NoSQL). If a question explicitly asks for <strong>in-memory data storage</strong> or caching, the answer is <strong>Amazon ElastiCache</strong>.'
+          },
+          {
+            title: 'AWS DMS vs. AWS SCT vs. Application Migration Service',
+            detail: '<strong>AWS DMS</strong> actually migrates the database. <strong>AWS SCT</strong> only converts heterogeneous schemas (e.g., SQL Server to MySQL) and cannot migrate data by itself. <strong>AWS Application Migration Service (MGN)</strong> migrates servers/VMs, not managed DBs.'
+          }
+        ],
+        flashcards: [
+          {
+            q: 'What is the MOST operationally efficient way to perform a one-time backup of an attached Amazon EBS volume?',
+            a: 'Create an EBS Snapshot (incremental point-in-time backup stored automatically in Amazon S3 with a single click/API call).'
+          },
+          {
+            q: 'A company needs to run standard SQL Business Intelligence reports on petabytes of structured and semi-structured data stored in an Amazon S3 data lake. Which service should they use?',
+            a: 'Amazon Redshift (using Redshift Spectrum to query S3 directly).'
+          },
+          {
+            q: 'Which AWS database service provides fully managed in-memory data storage?',
+            a: 'Amazon ElastiCache.'
+          }
+        ]
+      },
+
+      {
+        id: 'topic-5',
+        number: '05',
+        domainTag: 'Domain 2 · Security & Compliance (30%)',
+        title: 'Security, Identity & Compliance',
+        summary: 'Top-down defense-in-depth security model: starting with who owns what (Shared Responsibility Model), locking the front door of authentication (IAM), and deploying layered edge protection, threat scanning, encryption, and compliance reporting.',
+        sections: [
+          {
+            title: '5.1 Layer 1: AWS Shared Responsibility Model',
+            subtitle: 'Dividing security duties between AWS (the cloud landlord) and the Customer (the tenant)',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Security Ownership)</div>
+                Think of AWS as an apartment building: <strong>AWS</strong> secures the building foundation, locks, physical hardware, and hypervisor (<em>Security OF the Cloud</em>). <strong>You</strong> are responsible for locking your apartment door, managing who gets keys, patching your own OS/software, and encrypting your valuables inside (<em>Security IN the Cloud</em>).
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div class="p-4 rounded-xl bg-[#232F3E] text-white">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-[#FF9900]">AWS Responsibility</div>
+                  <h4 class="text-sm font-bold mt-1">Security OF the Cloud</h4>
+                  <p class="text-slate-300 mt-1.5 leading-relaxed">AWS protects the global infrastructure that runs all cloud services:</p>
+                  <ul class="mt-2 space-y-1 text-slate-200 list-disc list-inside">
+                    <li>Physical security of data centers & edge locations (guards, fences, badge access)</li>
+                    <li>Physical hardware maintenance & <strong>decommissioning deprecated storage devices</strong></li>
+                    <li>Patching & updating underlying physical <strong>network hardware</strong></li>
+                    <li>Patching & updating the <strong>virtualization layer / hypervisor</strong></li>
+                    <li>Global infrastructure network security</li>
+                  </ul>
+                </div>
+                <div class="p-4 rounded-xl bg-white border-2 border-amber-400/70">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Customer Responsibility</div>
+                  <h4 class="text-sm font-bold text-slate-900 mt-1">Security IN the Cloud</h4>
+                  <p class="text-slate-600 mt-1.5 leading-relaxed">Varies by service type (IaaS like EC2 requires more customer management than PaaS/SaaS):</p>
+                  <ul class="mt-2 space-y-1 text-slate-700 list-disc list-inside">
+                    <li><strong>Customer Data:</strong> Encryption (client-side & server-side), data integrity, classification</li>
+                    <li><strong>Guest OS & Apps (on EC2):</strong> Patching guest OS (Windows/Linux), updating DB engines installed on EC2</li>
+                    <li><strong>Network Configuration:</strong> Configuring VPC Security Groups, NACLs, and firewall rules</li>
+                    <li><strong>IAM:</strong> Managing IAM users, roles, MFA, and least-privilege policies</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-800">
+                <strong>Shared Controls (Both AWS & Customer):</strong> <em>Patch Management</em> (AWS patches hypervisor/managed RDS; customer patches EC2 guest OS), <em>Configuration Management</em>, and <em>Awareness & Training</em> (AWS trains AWS employees; customer trains customer employees).
+              </div>
+            `
+          },
+          {
+            title: '5.2 Layer 2: Identity & Access Management (IAM)',
+            subtitle: 'Controlling WHO (humans & AWS services) can access WHAT inside your account',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down IAM Structure)</div>
+                Every API call in AWS starts at IAM: <strong>Root User</strong> (master owner—lock away with MFA) creates <strong>IAM Users</strong> (human staff) organized into <strong>IAM Groups</strong> (departments like Developers/Admins). Permissions are written in JSON <strong>IAM Policies</strong> attached to Groups, while <strong>IAM Roles</strong> hand temporary, keyless permissions directly to AWS services like EC2 or Lambda.
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs mb-3.5">
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                  <div class="font-bold text-slate-900 text-sm">Core IAM Building Blocks</div>
+                  <p class="text-slate-600"><strong>IAM Users:</strong> Represent individual people/admins. No default group on creation. Can belong to <strong>multiple groups</strong> simultaneously.</p>
+                  <p class="text-slate-600"><strong>IAM Groups:</strong> Collections of IAM users to assign permissions cleanly. <strong>Groups can ONLY contain users—they CANNOT be nested</strong> (a group cannot contain another group).</p>
+                  <p class="text-slate-600"><strong>IAM Policies:</strong> JSON permission documents (explicit Deny always overrides Allow). Prefer <strong>Customer Managed Policies</strong> over Inline Policies for reusability.</p>
+                  <p class="text-slate-600"><strong>IAM Roles:</strong> Temporary, short-lived credentials assumed by AWS services (e.g., attaching an <strong>IAM Role via an instance profile to an EC2 instance</strong> so it can read S3 or Secrets Manager without hardcoded access keys!).</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                  <div class="font-bold text-slate-900 text-sm">IAM Security Best Practices</div>
+                  <ul class="text-slate-600 space-y-1 list-disc list-inside">
+                    <li><strong>Lock away the Root User:</strong> Never use root credentials for daily admin tasks. <strong>Delete all root user access keys</strong>.</li>
+                    <li><strong>Tasks ONLY the Root User can perform:</strong> Closing an AWS account, changing AWS Support plans, modifying account settings/email, and <strong>restoring IAM administrator permissions</strong> if the sole admin revoked their own access.</li>
+                    <li><strong>Enable MFA:</strong> Enforce Multi-Factor Authentication on the root user and all privileged IAM users.</li>
+                    <li><strong>Least Privilege & Credential Hygiene:</strong> Grant only required permissions; rotate credentials regularly; remove unused credentials.</li>
+                    <li><strong>Programmatic Access:</strong> Use <strong>IAM Access Keys</strong> for AWS CLI / SDK authentication (never SSH keys or IAM policies).</li>
+                  </ul>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: '5.3 Layer 3: Defense-in-Depth Security & Compliance Services',
+            subtitle: 'Perimeter shields, automated threat/vulnerability scanners, encryption, and audit reports',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Outer Perimeter → Internal Scanning → Data & Compliance)</div>
+                Read these services from the outside in:<br>
+                1. <strong>Edge Perimeter (Block Attacks Before Entry):</strong> <strong>AWS Shield</strong> stops network DDoS floods; <strong>AWS WAF</strong> blocks Layer-7 SQL injection/XSS; <strong>Firewall Manager</strong> enforces those rules across multiple accounts.<br>
+                2. <strong>Internal Continuous Monitoring (Find Risks Inside):</strong> <strong>GuardDuty</strong> watches logs for active threats/hackers; <strong>Inspector</strong> scans EC2/containers for software bugs (CVEs); <strong>Macie</strong> scans S3 buckets for leaked PII.<br>
+                3. <strong>Data Protection & Governance:</strong> <strong>KMS</strong> & <strong>Secrets Manager</strong> encrypt keys/passwords; <strong>Security Hub</strong> aggregates all alerts into one dashboard; <strong>AWS Artifact</strong> provides compliance PDFs for auditors.
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="py-2.5 px-3 font-bold">Service</th>
+                      <th class="py-2.5 px-3 font-bold">Layer & Primary Function</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">AWS WAF</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Perimeter · Web Application Firewall (Layer 7):</strong> Protects web apps against <strong>SQL injection</strong>, Cross-Site Scripting (XSS), and malicious bots. Attaches to CloudFront, ALB, and API Gateway.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">AWS Shield</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Perimeter · Managed DDoS Protection (Layer 3/4 & 7):</strong> Automatically mitigates Distributed Denial-of-Service (DDoS) attacks. Shield Standard is free for all customers; Shield Advanced adds 24/7 DDoS Response Team & cost protection.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">AWS Firewall Manager</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Perimeter Governance · Central Policy Manager:</strong> Centrally configures and rolls out WAF rules, Shield Advanced, and VPC Security Groups across multiple accounts in AWS Organizations.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon GuardDuty</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Internal Detection · Intelligent Threat Detection:</strong> Uses ML to continuously monitor CloudTrail, VPC Flow Logs, and DNS logs for malicious activity, unauthorized API calls, and cryptocurrency mining.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon Inspector</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Internal Detection · Vulnerability Assessment:</strong> Scans EC2 instances, ECR container images, and Lambda functions for software vulnerabilities (CVEs) and unintended network exposure.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon Macie</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Data Discovery · Sensitive Data / PII Scanner:</strong> Uses ML and pattern matching to automatically discover, classify, and alert on <strong>Personally Identifiable Information (PII)</strong>, credit cards, and credentials stored in <strong>Amazon S3 buckets</strong>.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">AWS KMS & Secrets Manager</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Encryption & Credentials:</strong> <strong>KMS</strong> creates and controls cryptographic encryption keys. <strong>Secrets Manager</strong> securely stores, encrypts, and <strong>automatically rotates</strong> database credentials and API keys.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">AWS Security Hub & Artifact</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Aggregation & Compliance:</strong> <strong>Security Hub</strong> is a single pane of glass aggregating high-priority alerts (from GuardDuty, Inspector, Macie). <strong>AWS Artifact</strong> is an on-demand portal to download AWS compliance reports (SOC 2, ISO 27001, PCI-DSS) and BAA agreements.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        traps: [
+          {
+            title: 'SQL Injection = AWS WAF | Network Layer DDoS = AWS Shield',
+            detail: 'Both protect web applications, so read the attack type carefully: <strong>SQL injection / XSS (Layer 7)</strong> → <strong>AWS WAF</strong>. <strong>Network/transport layer DDoS floods (Layer 3/4)</strong> → <strong>AWS Shield</strong>. Security Groups and NACLs cannot block SQL injection.'
+          },
+          {
+            title: 'EC2 Accessing S3 or Secrets Manager = IAM Role (Never Hardcoded Keys)',
+            detail: 'Never store IAM user access keys in EC2 code or CLI profiles. Always create an <strong>IAM Role</strong> with required permissions and attach it to the <strong>EC2 instance</strong>.'
+          },
+          {
+            title: 'PII in S3 = Macie | Software CVEs = Inspector | Malicious Account Activity = GuardDuty',
+            detail: 'Do not confuse AWS security scanners: <strong>Macie</strong> finds PII in S3; <strong>Inspector</strong> scans EC2/ECR/Lambda for software vulnerabilities; <strong>GuardDuty</strong> detects active threats/anomalous behavior.'
+          }
+        ],
+        flashcards: [
+          {
+            q: 'Which two tasks require using the AWS account root user rather than an IAM administrator user?',
+            a: 'Closing an AWS account and restoring IAM administrator permissions if the sole admin accidentally revoked their own permissions.'
+          },
+          {
+            q: 'Can IAM user groups be nested inside other IAM user groups?',
+            a: 'No. IAM groups can contain IAM users only and cannot be nested. However, a single IAM user can belong to multiple groups.'
+          },
+          {
+            q: 'Which AWS service scans Amazon S3 buckets using machine learning to detect Personally Identifiable Information (PII)?',
+            a: 'Amazon Macie.'
+          }
+        ]
+      },
+
+      {
+        id: 'topic-6',
+        number: '06',
+        domainTag: 'Domain 3 & 4 · Management, Billing, Integration & AI',
+        title: 'Management, Governance, Billing, Messaging & AI/ML',
+        summary: 'Top-down operational control plane: provisioning & monitoring infrastructure (CloudFormation, Systems Manager, CloudWatch, CloudTrail, Config), governing multi-account budgets & support plans, decoupling microservices (SQS, SNS, Step Functions), and plugging in pre-trained AI/ML.',
+        sections: [
+          {
+            title: '6.1 Provisioning, Operations & Observability',
+            subtitle: 'How infrastructure is built, accessed, monitored, and audited over its lifecycle',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Infrastructure Lifecycle)</div>
+                Follow a resource from creation to daily auditing:<br>
+                <span class="font-mono text-[11px] bg-white px-2 py-0.5 rounded border border-indigo-200 inline-block mt-1">1. Provision (CloudFormation) → 2. Patch & Connect (Systems Manager) → 3. Watch Metrics (CloudWatch) → 4. Audit Who/What Changed (CloudTrail & Config)</span>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 mb-3.5">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="py-2.5 px-3 font-bold">Service</th>
+                      <th class="py-2.5 px-3 font-bold">Core Question Answered</th>
+                      <th class="py-2.5 px-3 font-bold">Key Capabilities</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Amazon CloudWatch</td>
+                      <td class="py-2 px-3 font-mono text-emerald-700">"How is my system performing?"</td>
+                      <td class="py-2 px-3 text-slate-600">Monitors real-time <strong>performance metrics</strong> (EC2 CPU, network utilization), triggers alarms, and stores application logs. <strong>CloudWatch Logs Insights</strong> interactively queries and searches log groups.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">AWS CloudTrail</td>
+                      <td class="py-2 px-3 font-mono text-sky-700">"Who did what, when, and from where?"</td>
+                      <td class="py-2 px-3 text-slate-600">Governance & API auditing: logs every action/API call made via the AWS Management Console, SDKs, or CLI across your account.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">AWS Config</td>
+                      <td class="py-2 px-3 font-mono text-amber-700">"How was this resource configured over time?"</td>
+                      <td class="py-2 px-3 text-slate-600">Tracks <strong>resource configuration history</strong>, evaluates compliance against rules (e.g., "is this S3 bucket public?"), and can trigger automatic remediation.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-slate-900 text-sm">AWS Systems Manager (SSM) & Session Manager</div>
+                  <p class="text-slate-600 mt-1 leading-relaxed">Unified operational hub for patching, parameter store, and automation across EC2 and on-premises servers. <strong>Session Manager</strong> provides secure, auditable browser/CLI shell access to EC2 instances <strong>without opening inbound SSH ports (port 22) or managing SSH key pairs</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-slate-900 text-sm">AWS CloudFormation (Infrastructure as Code)</div>
+                  <p class="text-slate-600 mt-1 leading-relaxed">Model and provision AWS resources using declarative YAML or JSON templates. Enables repeatable, automated deployments and allows you to <strong>create identical copies of infrastructure across multiple AWS Regions</strong>.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: '6.2 Multi-Account Governance, Billing & AWS Support Plans',
+            subtitle: 'Scaling from one AWS account to an enterprise organization and controlling spend',
+            openByDefault: true,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Top-Down Enterprise & Cost Control)</div>
+                As a company grows beyond one AWS account: <strong>AWS Control Tower</strong> sets up the multi-account landing zone on top of <strong>AWS Organizations</strong> (which merges bills via Consolidated Billing and restricts permissions via SCPs). Financially, you estimate costs <em>before</em> building with <strong>Pricing Calculator</strong>, track actual spend <em>during</em> operations with <strong>Cost Explorer</strong>, and set alarm thresholds with <strong>AWS Budgets</strong>.
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs mb-3.5">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                  <div class="font-bold text-slate-900 text-sm">Multi-Account & Environment Governance</div>
+                  <p class="text-slate-600"><strong>AWS Organizations:</strong> Centrally manages multiple AWS accounts using Organizational Units (OUs), Service Control Policies (SCPs), and <strong>Consolidated Billing</strong> (one bill via a management payer account + volume discounts).</p>
+                  <p class="text-slate-600"><strong>AWS Control Tower:</strong> Easiest way to <strong>set up and govern a new multi-account environment</strong> (Landing Zone) using pre-packaged guardrails built on top of Organizations.</p>
+                  <p class="text-slate-600"><strong>AWS RAM (Resource Access Manager):</strong> Securely share AWS resources (like Subnets or Transit Gateways) across accounts in AWS Organizations.</p>
+                  <p class="text-slate-600"><strong>AWS Service Catalog:</strong> Lets IT admins publish approved, standardized product portfolios for self-service deployment.</p>
+                  <p class="text-slate-600"><strong>AWS Trusted Advisor:</strong> Inspects your environment and recommends best practices across Cost, Performance, Security, Fault Tolerance, and <strong>Service Quotas (e.g., VPC limit checks)</strong>.</p>
+                  <p class="text-slate-600"><strong>AWS Health Dashboard:</strong> Displays real-time service health and Region outage events.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div class="font-bold text-slate-900 text-sm">Financial Management & Cost Tools</div>
+                  <p class="text-slate-600"><strong>AWS Pricing Calculator:</strong> Estimates future costs <em>before</em> building or migrating workloads to AWS.</p>
+                  <p class="text-slate-600"><strong>AWS Cost Explorer:</strong> Visualizes, analyzes, and forecasts <em>historical and ongoing</em> AWS spending and usage over time.</p>
+                  <p class="text-slate-600"><strong>AWS Budgets:</strong> Sets custom cost/usage thresholds and sends alerts (email/SNS) when spending approaches or exceeds budget.</p>
+                  <p class="text-slate-600"><strong>AWS Cost and Usage Report (CUR):</strong> Most granular, line-item CSV/Parquet billing dataset delivered to S3.</p>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="py-2 px-3 font-bold">AWS Support Plan</th>
+                      <th class="py-2 px-3 font-bold">Support Engineer Access</th>
+                      <th class="py-2 px-3 font-bold">Trusted Advisor & Key Perks</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Basic Support (Free)</td>
+                      <td class="py-2 px-3 text-slate-600">None (24/7 customer service for billing/account issues only, docs & forums)</td>
+                      <td class="py-2 px-3 text-slate-600">7 core Trusted Advisor checks + AWS Health Dashboard.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Developer Support</td>
+                      <td class="py-2 px-3 text-slate-600">Business hours email access to Cloud Support Associates</td>
+                      <td class="py-2 px-3 text-slate-600">General guidance (&lt;24h), System impaired (&lt;12h).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Business Support / Business Support+</td>
+                      <td class="py-2 px-3 text-emerald-700 font-semibold">24/7 phone, email, and chat access to Cloud Support Engineers</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Least expensive plan with 24/7 Cloud Support Engineers</strong>. Full Trusted Advisor checks, Infrastructure Event Management (for a fee), &lt;1h Production System Down response.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Enterprise On-Ramp / Unified Operations</td>
+                      <td class="py-2 px-3 text-slate-700">24/7 senior support engineers + pool of Technical Account Managers / domain specialists</td>
+                      <td class="py-2 px-3 text-slate-600">Consultative review, incident management engineers, &lt;30m Business-Critical System Down response.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold text-slate-900">Enterprise Support</td>
+                      <td class="py-2 px-3 text-amber-700 font-semibold">24/7 Senior Engineers + Designated Technical Account Manager (TAM)</td>
+                      <td class="py-2 px-3 text-slate-600"><strong>Exclusive access to a designated TAM</strong>, &lt;15m Business-Critical System Down response, Well-Architected reviews.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            title: '6.3 Application Integration (Messaging) & Managed AI/ML Services',
+            subtitle: 'Connecting decoupled microservices together and adding pre-trained intelligence',
+            openByDefault: false,
+            content: `
+              <div class="p-3.5 mb-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-800 leading-relaxed">
+                <div class="font-bold text-indigo-950 uppercase tracking-wider text-[11px] mb-1">How It Fits Together (Microservice Glue & Ready-Made AI)</div>
+                Modern cloud apps break monoliths into small services that talk asynchronously so one crash doesn't break everything: <strong>SQS</strong> buffers messages in a queue, <strong>SNS</strong> broadcasts alerts to many subscribers at once, <strong>EventBridge</strong> routes system events, and <strong>Step Functions</strong> coordinates multi-step workflows. Meanwhile, <strong>AI/ML services</strong> let apps call ready-made APIs (vision, speech, text, GenAI) without training models from scratch.
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                  <div class="font-bold text-slate-900 text-sm">Decoupling & Workflow Orchestration</div>
+                  <p class="text-slate-600"><strong>Amazon SQS (Simple Queue Service):</strong> Pull-based message queue decoupling microservices. Offers <strong>Standard Queues</strong> (high throughput, best-effort ordering) and <strong>FIFO Queues</strong> (strict First-In, First-Out exact ordering, exactly-once processing).</p>
+                  <p class="text-slate-600"><strong>Amazon SNS (Simple Notification Service):</strong> Push-based <strong>Pub/Sub</strong> messaging—publishes a single message to topics that fan out to multiple subscribers (SQS, Lambda, HTTP, SMS, Email).</p>
+                  <p class="text-slate-600"><strong>AWS Step Functions:</strong> Serverless visual workflow orchestrator coordinating multiple AWS services (Lambda, ECS, DynamoDB) with state tracking and retries.</p>
+                  <p class="text-slate-600"><strong>Amazon EventBridge:</strong> Serverless event bus routing real-time events from AWS services, SaaS apps, and custom sources.</p>
+                  <p class="text-slate-600"><strong>Amazon Kinesis:</strong> Real-time ingestion and processing of high-volume streaming data (video, clickstreams, IoT telemetry).</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                  <div class="font-bold text-slate-900 text-sm">Managed AI & Machine Learning Services</div>
+                  <ul class="text-slate-600 space-y-1 list-disc list-inside">
+                    <li><strong>Amazon Rekognition:</strong> Pre-trained computer vision—detects objects, faces, text, and inappropriate content in images and videos.</li>
+                    <li><strong>Amazon Comprehend:</strong> Natural Language Processing (NLP) for sentiment analysis and entity extraction from text.</li>
+                    <li><strong>Amazon Transcribe:</strong> Automatic Speech Recognition (ASR)—converts speech/audio into text.</li>
+                    <li><strong>Amazon Polly:</strong> Converts text into lifelike spoken audio (Text-to-Speech).</li>
+                    <li><strong>Amazon Lex:</strong> Builds conversational AI chatbots (powers Amazon Alexa).</li>
+                    <li><strong>Amazon Bedrock:</strong> Fully managed service to build Generative AI apps using Foundation Models (FMs).</li>
+                    <li><strong>Amazon SageMaker:</strong> End-to-end platform to build, train, and deploy custom ML models at scale.</li>
+                  </ul>
+                </div>
+              </div>
+            `
+          }
+        ],
+        traps: [
+          {
+            title: 'CloudWatch vs. CloudTrail vs. AWS Config (The Classic Trio)',
+            detail: '<strong>EC2 CPU/Network utilization</strong> → <strong>CloudWatch</strong>. <strong>Who called an API or logged into the Console</strong> → <strong>CloudTrail</strong>. <strong>Auditing & documenting resource configuration changes over time</strong> → <strong>AWS Config</strong>.'
+          },
+          {
+            title: 'Support Plans: 24/7 Engineers vs. Designated TAM',
+            detail: '<strong>Least expensive plan with 24/7 Cloud Support Engineers:</strong> <strong>AWS Business Support / Business Support+</strong>. <strong>Plan with a designated Technical Account Manager (TAM):</strong> Exclusive to <strong>AWS Enterprise Support</strong>.'
+          },
+          {
+            title: 'Pricing Calculator vs. Cost Explorer vs. Budgets',
+            detail: '<strong>Estimate future workload costs before deployment</strong> → <strong>AWS Pricing Calculator</strong>. <strong>Visualize past/current spending over time</strong> → <strong>AWS Cost Explorer</strong>. <strong>Send alerts when spending exceeds a threshold</strong> → <strong>AWS Budgets</strong>.'
+          },
+          {
+            title: 'SSH Access Without Opening Port 22 = Systems Manager Session Manager',
+            detail: 'To connect to EC2 instances remotely without opening inbound SSH ports or managing EC2 key pairs, use <strong>AWS Systems Manager Session Manager</strong>.'
+          }
+        ],
+        flashcards: [
+          {
+            q: 'A company needs to audit its AWS resources and document any configuration changes made to them over time. Which AWS service meets this requirement?',
+            a: 'AWS Config.'
+          },
+          {
+            q: 'Which AWS service allows a company to send, store, and process messages between microservices strictly in First-In, First-Out (FIFO) order?',
+            a: 'Amazon Simple Queue Service (Amazon SQS) using a FIFO queue.'
+          },
+          {
+            q: 'Which AWS Support plan is the LEAST expensive option that includes 24/7 access to Cloud Support Engineers?',
+            a: 'AWS Business Support / Business Support+.'
+          }
+        ]
+      }
+    ];
+
+    // Safe storage wrapper so blocked localStorage in sandboxed viewers never crashes the script
+    function loadMastered() {
+      try {
+        return JSON.parse(localStorage.getItem('aws_clf_mastered') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMastered(list) {
+      try {
+        localStorage.setItem('aws_clf_mastered', JSON.stringify(list));
+      } catch (e) {
+        // In-memory fallback for current tab session
+      }
+    }
+
+    // Application State
+    let state = {
+      activeTopicId: 'all',
+      searchQuery: '',
+      trapsOnly: false,
+      masteredTopics: loadMastered(),
+      flashcardIndex: {},
+      flashcardFlipped: {}
+    };
+
+    // DOM References
+    const topicsContainer = document.getElementById('topicsContainer');
+    const topicNavList = document.getElementById('topicNavList');
+    const mobileTopicNavList = document.getElementById('mobileTopicNavList');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const trapFilterBtn = document.getElementById('trapFilterBtn');
+    const filterStatusBanner = document.getElementById('filterStatusBanner');
+    const filterStatusText = document.getElementById('filterStatusText');
+    const emptyState = document.getElementById('emptyState');
+    const progressBadge = document.getElementById('progressBadge');
+
+    // Helper: Highlight text matches safely in text nodes
+    function highlightHTML(htmlString, query) {
+      if (!query || query.trim().length < 2) return htmlString;
+      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escaped})(?![^<]*>)`, 'gi');
+      return htmlString.replace(regex, '<mark class="search-hl">$1</mark>');
+    }
+
+    // Helper: Check if topic or section matches query
+    function textMatches(text, query) {
+      if (!query) return true;
+      const stripTags = text.replace(/<[^>]*>/g, ' ').toLowerCase();
+      return stripTags.includes(query.toLowerCase());
+    }
+
+    // Toggle Mastered state for a topic
+    function toggleMastered(topicId) {
+      if (state.masteredTopics.includes(topicId)) {
+        state.masteredTopics = state.masteredTopics.filter(id => id !== topicId);
+      } else {
+        state.masteredTopics.push(topicId);
+      }
+      saveMastered(state.masteredTopics);
+      renderNav();
+      renderTopics();
+    }
+
+    // Select a specific topic or 'all'
+    function selectTopic(topicId) {
+      state.activeTopicId = topicId;
+      renderNav();
+      renderTopics();
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Flashcard controls
+    function flipCard(topicId) {
+      state.flashcardFlipped[topicId] = !state.flashcardFlipped[topicId];
+      const inner = document.getElementById(`fc-inner-${topicId}`);
+      if (inner) {
+        inner.classList.toggle('flipped', state.flashcardFlipped[topicId]);
+      }
+    }
+
+    function nextCard(topicId, total) {
+      const current = state.flashcardIndex[topicId] || 0;
+      state.flashcardIndex[topicId] = (current + 1) % total;
+      state.flashcardFlipped[topicId] = false;
+      renderTopics();
+    }
+
+    function prevCard(topicId, total) {
+      const current = state.flashcardIndex[topicId] || 0;
+      state.flashcardIndex[topicId] = (current - 1 + total) % total;
+      state.flashcardFlipped[topicId] = false;
+      renderTopics();
+    }
+
+    // Accordion toggle
+    function toggleAccordion(el) {
+      const item = el.closest('.accordion-item');
+      if (item) item.classList.toggle('open');
+    }
+
+    // Expand / Collapse all visible accordions
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('.accordion-item').forEach(item => item.classList.add('open'));
+    });
+
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('.accordion-item').forEach(item => item.classList.remove('open'));
+    });
+
+    document.getElementById('viewAllTopicsBtn').addEventListener('click', () => selectTopic('all'));
+    document.getElementById('mobileViewAllBtn').addEventListener('click', () => selectTopic('all'));
+
+    // Render Sidebar Navigation
+    function renderNav() {
+      const masteredCount = state.masteredTopics.length;
+      progressBadge.textContent = `${masteredCount} / ${STUDY_TOPICS.length} Mastered`;
+
+      const navHTML = STUDY_TOPICS.map(topic => {
+        const isActive = state.activeTopicId === topic.id;
+        const isMastered = state.masteredTopics.includes(topic.id);
+        return `
+          <button
+            onclick="selectTopic('${topic.id}')"
+            class="w-full text-left px-3 py-2.5 rounded-xl text-xs transition flex items-start gap-2.5 ${
+              isActive
+                ? 'bg-[#232F3E] text-white font-semibold shadow-xs'
+                : 'text-slate-700 hover:bg-slate-100 font-medium'
+            }"
+          >
+            <span class="font-mono text-[11px] px-1.5 py-0.5 rounded ${
+              isActive ? 'bg-[#FF9900] text-[#232F3E] font-bold' : 'bg-slate-200/80 text-slate-600'
+            }">${topic.number}</span>
+            <span class="flex-1 leading-snug">${topic.title}</span>
+            ${isMastered ? '<span class="text-emerald-500 font-bold shrink-0" title="Marked Mastered">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      topicNavList.innerHTML = navHTML;
+      mobileTopicNavList.innerHTML = navHTML;
+    }
+
+    // Render Main Topics & Notes
+    function renderTopics() {
+      const q = state.searchQuery.trim();
+      clearSearchBtn.classList.toggle('hidden', q.length === 0);
+
+      if (state.trapsOnly) {
+        trapFilterBtn.classList.add('bg-amber-500', 'text-white', 'border-amber-500');
+        trapFilterBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+      } else {
+        trapFilterBtn.classList.remove('bg-amber-500', 'text-white', 'border-amber-500');
+        trapFilterBtn.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+      }
+
+      const hasActiveFilter = q.length > 0 || state.trapsOnly || state.activeTopicId !== 'all';
+      if (hasActiveFilter) {
+        filterStatusBanner.classList.remove('hidden');
+        const parts = [];
+        if (state.activeTopicId !== 'all') {
+          const t = STUDY_TOPICS.find(x => x.id === state.activeTopicId);
+          if (t) parts.push(`Topic ${t.number}`);
+        }
+        if (state.trapsOnly) parts.push('Exam Traps Only');
+        if (q) parts.push(`Matching "${q}"`);
+        filterStatusText.textContent = `Active View: ${parts.join(' · ')}`;
+      } else {
+        filterStatusBanner.classList.add('hidden');
+      }
+
+      let visibleTopicsCount = 0;
+
+      const html = STUDY_TOPICS.map(topic => {
+        if (state.activeTopicId !== 'all' && state.activeTopicId !== topic.id) {
+          return '';
+        }
+
+        const matchingSections = state.trapsOnly
+          ? []
+          : topic.sections.filter(sec =>
+              textMatches(sec.title + ' ' + sec.subtitle + ' ' + sec.content, q)
+            );
+
+        const matchingTraps = topic.traps.filter(trap =>
+          textMatches(trap.title + ' ' + trap.detail, q)
+        );
+
+        const matchingCards = state.trapsOnly
+          ? []
+          : topic.flashcards.filter(fc => textMatches(fc.q + ' ' + fc.a, q));
+
+        const topicHeaderMatches = q && textMatches(topic.title + ' ' + topic.summary, q);
+
+        if (
+          matchingSections.length === 0 &&
+          matchingTraps.length === 0 &&
+          matchingCards.length === 0 &&
+          !topicHeaderMatches
+        ) {
+          return '';
+        }
+
+        visibleTopicsCount++;
+        const isMastered = state.masteredTopics.includes(topic.id);
+        const cardsToRender = matchingCards.length > 0 ? matchingCards : topic.flashcards;
+        const cardIdx = Math.min(state.flashcardIndex[topic.id] || 0, cardsToRender.length - 1);
+        const currentCard = cardsToRender[cardIdx];
+        const isFlipped = !!state.flashcardFlipped[topic.id];
+
+        return `
+          <section id="${topic.id}" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <!-- Topic Header -->
+            <div class="p-5 sm:p-6 border-b border-slate-200 bg-gradient-to-r from-white to-slate-50/80">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-[#232F3E] text-[#FF9900] font-mono text-xs font-bold">
+                    TOPIC ${topic.number}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500">${topic.domainTag}</span>
+                </div>
+
+                <button
+                  onclick="toggleMastered('${topic.id}')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                    isMastered
+                      ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                      : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                  }"
+                >
+                  <span>${isMastered ? '✓ Mastered' : '○ Mark Mastered'}</span>
+                </button>
+              </div>
+
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-3 tracking-tight">
+                ${highlightHTML(topic.title, q)}
+              </h2>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                ${highlightHTML(topic.summary, q)}
+              </p>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-6">
+              <!-- Collapsible Textbook Sections -->
+              ${matchingSections.length > 0 ? `
+                <div class="space-y-3">
+                  ${matchingSections.map(sec => {
+                    const shouldOpen = q.length > 0 || sec.openByDefault;
+                    return `
+                      <div class="accordion-item ${shouldOpen ? 'open' : ''} rounded-xl border border-slate-200 bg-white overflow-hidden">
+                        <button
+                          onclick="toggleAccordion(this)"
+                          class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-4 bg-slate-50/60 hover:bg-slate-100/70 transition"
+                        >
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">
+                              ${highlightHTML(sec.title, q)}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">${highlightHTML(sec.subtitle, q)}</p>
+                          </div>
+                          <svg class="accordion-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                          </svg>
+                        </button>
+                        <div class="accordion-content">
+                          <div class="accordion-inner">
+                            <div class="p-4 sm:p-5 border-t border-slate-200/80">
+                              ${highlightHTML(sec.content, q)}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+
+              <!-- Mistake Focus / Exam Traps Callout Block -->
+              ${matchingTraps.length > 0 ? `
+                <div class="rounded-xl border border-amber-300/80 bg-amber-50/60 p-4 sm:p-5">
+                  <div class="flex items-center gap-2 mb-3">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-500 text-white">
+                      Mistake Focus · Exam Traps
+                    </span>
+                    <span class="text-xs font-medium text-amber-900/80">High-frequency CLF-C02 distinctions</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    ${matchingTraps.map(trap => `
+                      <div class="bg-white rounded-lg p-3.5 border border-amber-200/90 shadow-2xs">
+                        <div class="font-bold text-xs text-slate-900 flex items-start gap-1.5">
+                          <span class="text-amber-500 shrink-0">▲</span>
+                          <span>${highlightHTML(trap.title, q)}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                          ${highlightHTML(trap.detail, q)}
+                        </p>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- Interactive Quick Self-Check Flashcard Deck -->
+              ${!state.trapsOnly && cardsToRender.length > 0 ? `
+                <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                      <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                        Quick Self-Check Flashcard (${cardIdx + 1} of ${cardsToRender.length})
+                      </h4>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button
+                        onclick="prevCard('${topic.id}', ${cardsToRender.length})"
+                        class="px-2.5 py-1 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition"
+                      >
+                        ← Prev
+                      </button>
+                      <button
+                        onclick="flipCard('${topic.id}')"
+                        class="px-3 py-1 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition"
+                      >
+                        Flip Card
+                      </button>
+                      <button
+                        onclick="nextCard('${topic.id}', ${cardsToRender.length})"
+                        class="px-2.5 py-1 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition"
+                      >
+                        Next →
+                      </button>
+                    </div>
+                  </div>
+
+                  <div onclick="flipCard('${topic.id}')" class="flashcard-perspective cursor-pointer select-none">
+                    <div id="fc-inner-${topic.id}" class="flashcard-inner ${isFlipped ? 'flipped' : ''} min-h-[124px]">
+                      <!-- Front: Question -->
+                      <div class="flashcard-front bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-2xs flex flex-col justify-between min-h-[124px]">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Prompt · Click card to reveal answer</div>
+                        <p class="text-sm font-semibold text-slate-900 my-2 leading-relaxed">
+                          ${highlightHTML(currentCard.q, q)}
+                        </p>
+                        <div class="text-[11px] text-slate-400">Tap anywhere on card to flip ↻</div>
+                      </div>
+
+                      <!-- Back: Answer -->
+                      <div class="flashcard-back absolute inset-0 bg-[#232F3E] text-white rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between min-h-[124px]">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-[#FF9900]">Verified Answer</div>
+                        <p class="text-sm font-medium text-slate-100 my-2 leading-relaxed">
+                          ${highlightHTML(currentCard.a, q)}
+                        </p>
+                        <div class="text-[11px] text-slate-400">Tap anywhere on card to view prompt ↺</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      topicsContainer.innerHTML = html;
+      emptyState.classList.toggle('hidden', visibleTopicsCount > 0);
+    }
+
+    // Event Listeners for Search & Filters
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderTopics();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      renderTopics();
+      searchInput.focus();
+    });
+
+    trapFilterBtn.addEventListener('click', () => {
+      state.trapsOnly = !state.trapsOnly;
+      renderTopics();
+    });
+
+    function resetAllFilters() {
+      state.activeTopicId = 'all';
+      state.searchQuery = '';
+      state.trapsOnly = false;
+      searchInput.value = '';
+      renderNav();
+      renderTopics();
+    }
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+
+    // Mobile Drawer Handlers
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      mobileDrawer.classList.remove('hidden');
+    });
+    function closeMobileMenu() {
+      mobileDrawer.classList.add('hidden');
+    }
+    document.getElementById('closeMobileDrawer').addEventListener('click', closeMobileMenu);
+    document.getElementById('mobileBackdrop').addEventListener('click', closeMobileMenu);
+
+    // Initial Render
+    renderNav();
+    renderTopics();
+  </script>
+</body>
+</html>

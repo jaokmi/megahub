@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-mh-layout="board" data-concepts="Scalar, Vector, Unit Vectors, Displacement Vector, Dot Product, Orthogonality, Collinearity, Matrix Multiplication, Matrix Transpose, Identity Matrix, Determinant, Singular Matrix, Matrix Inverse, Adjugate Matrix, Linear Systems" class="mh-themed" data-mh-tone="blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMATHS (CMA1C03) — Vectors &amp; Matrices Quick Cheatsheet</title>
+  <meta name="description" content="Plain-English CMA1C03 reference for vectors, dot products, matrix multiplication, determinants, inverses, linear systems, exam templates, and top exam traps.">
+  <style>
+    /* Minimal math notation helpers (theme-aware via --mh-ink / --mh-border) */
+    .f-pill {
+      font-family: var(--mh-font-mono);
+      font-size: 0.88em;
+      font-weight: 500;
+      background: var(--mh-tray);
+      border: 1px solid var(--mh-border-strong);
+      border-radius: 6px;
+      padding: 1px 6px;
+      color: var(--mh-ink);
+      white-space: nowrap;
+    }
+    .mat {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      font-family: var(--mh-font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+      line-height: 1.3;
+      margin: 0 3px;
+    }
+    .mat-grid {
+      display: inline-grid;
+      position: relative;
+      padding: 3px 9px;
+      gap: 2px 10px;
+      text-align: center;
+    }
+    .mat-grid::before,
+    .mat-grid::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      border: 1.75px solid var(--mh-ink);
+      pointer-events: none;
+    }
+    .mat-grid::before { left: 0; border-right: none; border-radius: 2px 0 0 2px; }
+    .mat-grid::after { right: 0; border-left: none; border-radius: 0 2px 2px 0; }
+    .vec-grid::before { border-radius: 6px 0 0 6px; width: 6px; }
+    .vec-grid::after { border-radius: 0 6px 6px 0; width: 6px; }
+    .cols-1 { grid-template-columns: repeat(1, minmax(1.1rem, auto)); }
+    .cols-2 { grid-template-columns: repeat(2, minmax(1.25rem, auto)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(1.25rem, auto)); }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-family: var(--mh-font-mono);
+      font-size: 0.84rem;
+      line-height: 1.15;
+      margin: 0 3px;
+    }
+    .frac-num { border-bottom: 1.5px solid currentColor; padding: 0 4px 2px; }
+    .frac-den { padding: 2px 4px 0; }
+    .varr, .uhat {
+      position: relative;
+      display: inline-block;
+      font-family: var(--mh-font-mono);
+      font-weight: 600;
+    }
+    .varr::after {
+      content: "\2192";
+      position: absolute;
+      top: -0.62em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.62em;
+    }
+    .uhat::after {
+      content: "^";
+      position: absolute;
+      top: -0.52em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.72em;
+    }
+    .pipeline-steps {
+      margin: 12px 0;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--mh-tray);
+      border: 1px solid var(--mh-border-strong);
+      font-family: var(--mh-font-mono);
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+    .exam-quote {
+      font-style: italic;
+      color: var(--mh-ink-2);
+    }
+  </style>
+<!-- megahub-theme:head:start -->
+<link rel="stylesheet" href="../note-theme.css">
+<script>(function(){try{var t=localStorage.getItem('megahub-board-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}document.documentElement.classList.add('mh-themed');document.documentElement.dataset.mhTone='blue';}catch(e){}})();</script>
+<script defer src="../note-chrome.js"></script>
+<!-- megahub-theme:head:end -->
+</head>
+<body>
+<!-- megahub-theme:bar:start -->
+<header class="mh-topbar" aria-label="Megahub navigation">
+  <div class="mh-topbar__inner">
+    <div class="mh-topbar__left">
+      <a class="mh-back" href="../index.html">&larr; Back to Megahub</a>
+      <span class="mh-topbar__badge"><span class="mh-topbar__dot" aria-hidden="true"></span>CMA1C03 · Mathematics</span>
+    </div>
+    <button type="button" class="mh-theme-btn" id="mhThemeToggle" aria-label="Switch board theme" aria-pressed="false">
+      <span class="mh-theme-btn__dot" aria-hidden="true"></span>
+      <span id="mhThemeLabel">Slate Board</span>
+    </button>
+  </div>
+</header>
+<!-- megahub-theme:bar:end -->
+  <main class="mh-doc">
+    <header class="mh-hero">
+      <div class="mh-hero__meta">
+        <span class="mh-pill">CMA1C03</span>
+        <span>Mathematics &middot; Written Test 1 Quick Reference</span>
+      </div>
+      <h1>Vectors &amp; Matrices Quick Cheatsheet</h1>
+      <p class="mh-hero__lead">
+        A plain-English field guide to every vector, matrix, determinant, inverse, and linear-system rule in CMA1C03—complete with everyday intuition, side-by-side tables, and word-for-word exam templates.
+      </p>
+    </header>
+
+    <nav class="mh-toc" aria-label="Contents">
+      <p class="mh-toc__title">Jump to a section</p>
+      <ul class="mh-toc__list">
+        <li><a href="#sec-vectors">1. Scalars, Vectors &amp; Length</a></li>
+        <li><a href="#sec-mult">2. The 4 Kinds of Multiplication</a></li>
+        <li><a href="#sec-angles">3. Angles, Orthogonality &amp; Collinearity</a></li>
+        <li><a href="#sec-matrices">4. Matrix Rules &amp; Order</a></li>
+        <li><a href="#sec-inverse">5. Determinants &amp; The Inverse Pipeline</a></li>
+        <li><a href="#sec-systems">6. Solving Linear Systems (AX = B)</a></li>
+        <li><a href="#sec-exam">7. Ready-to-Write Exam Phrases</a></li>
+        <li><a href="#sec-traps">8. Speed Shortcuts &amp; Top 5 Exam Traps</a></li>
+      </ul>
+    </nav>
+
+    <!-- SECTION 1 -->
+    <section class="mh-section" id="sec-vectors">
+      <h2>1. Scalars, Vectors &amp; Length</h2>
+      <p>
+        Linear algebra starts with two simple building blocks. A <strong>scalar</strong> is just one plain number that tells you "how much" (like <code>k = 3</code>). A <strong>vector</strong> is an ordered list of numbers that tells you both <em>how far</em> and <em>which way</em>. In data analytics, vectors also store feature lists—just like document vectors in <!-- auto-links:start --><a class="concept-link" href="TSAL_Text_Analytics_Textbook-v2.html" data-target-title="Text &amp; Social Media Analytics (CIA2E01) — Comprehensive Textbook" data-target-domain="Text &amp; Viz" data-summary="An end-to-end study textbook connecting Text Preprocessing, Vectorization (OHE, BoW, N-Grams, TF-IDF, Embeddings), Sentiment Analysis, Topic Modeling, Named Entity…">Text Representation</a><!-- auto-links:end --> or data rows in Machine Learning.
+      </p>
+
+      <div class="mh-callout mh-callout--analogy">
+        <span class="mh-callout__label">Everyday Analogy</span>
+        <p>
+          Think of a <strong>scalar</strong> as saying "walk 5 steps" without saying where. A <strong>vector</strong> is full GPS directions: "walk 5 blocks East, 3 blocks North, and go 1 floor down." To find the trip from coffee shop <strong>A</strong> to library <strong>B</strong>, you always subtract where you started from where you ended up: <strong>Destination &minus; Start</strong> (<span class="f-pill"><span class="varr">AB</span> = B &minus; A</span>).
+        </p>
+      </div>
+
+      <div class="mh-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Term</th>
+              <th>In Plain English</th>
+              <th>Formula / Form</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Scalar</strong></td>
+              <td>A single plain number with size only, no direction.</td>
+              <td><span class="f-pill">k = 3</span></td>
+            </tr>
+            <tr>
+              <td><strong>Unit Vectors (<span class="uhat">i</span>, <span class="uhat">j</span>, <span class="uhat">k</span>)</strong></td>
+              <td>1-step building blocks pointing straight along the x, y, and z axes.</td>
+              <td><span class="f-pill">5<span class="uhat">i</span> + 3<span class="uhat">j</span> &minus; <span class="uhat">k</span></span> = <span class="mat"><span class="mat-grid vec-grid cols-1"><span>5</span><span>3</span><span>-1</span></span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Position Vector</strong></td>
+              <td>An arrow starting from the home origin <code>(0, 0, 0)</code> to a point.</td>
+              <td><span class="f-pill"><span class="varr">OA</span> = A</span></td>
+            </tr>
+            <tr>
+              <td><strong>Displacement Vector</strong></td>
+              <td>The arrow jumping from starting point A to destination point B.</td>
+              <td><span class="f-pill"><span class="varr">AB</span> = B &minus; A</span></td>
+            </tr>
+            <tr>
+              <td><strong>Magnitude / Norm |<span class="varr">u</span>|</strong></td>
+              <td>The true straight-line length of an arrow, found with Pythagoras.</td>
+              <td><span class="f-pill">|<span class="varr">u</span>| = &radic;(x&sup2; + y&sup2; + z&sup2;)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="mh-section" id="sec-mult">
+      <h2>2. The 4 Kinds of Multiplication</h2>
+      <p>
+        Students often mix up multiplication rules because math reuses the word "multiply" for four completely different jobs. Before calculating anything, check <strong>what goes in</strong> and <strong>what comes out</strong>.
+      </p>
+
+      <div class="mh-callout mh-callout--analogy">
+        <span class="mh-callout__label">Everyday Analogy</span>
+        <p>
+          <strong>Scalar multiply</strong> is zooming a photo in or out (stretching, shrinking, or flipping an arrow). The <strong>dot product</strong> is two friends pushing a heavy sofa—if you push the same way, your efforts add up big; if one pushes North and the other pushes East (90&deg;), you don't help each other at all (score = 0). <strong>Magnitude product</strong> is the best-case score if both friends pushed in the exact same direction.
+        </p>
+      </div>
+
+      <div class="mh-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Operation</th>
+              <th>Formula</th>
+              <th>Output</th>
+              <th>What It Actually Means</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Scalar Multiply</strong></td>
+              <td><span class="f-pill">k<span class="varr">u</span></span></td>
+              <td>Vector</td>
+              <td>Multiplies every step by <code>k</code>: stretches (<code>k &gt; 1</code>), shrinks (<code>0 &lt; k &lt; 1</code>), or reverses direction (<code>k &lt; 0</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Dot Product</strong></td>
+              <td><span class="f-pill"><span class="varr">u</span> &middot; <span class="varr">v</span> = x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub> + z<sub>1</sub>z<sub>2</sub></span></td>
+              <td>Scalar</td>
+              <td>Measures <em>actual directional alignment</em>—how much two arrows agree in direction.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Magnitude Product</strong></td>
+              <td><span class="f-pill">|<span class="varr">u</span>||<span class="varr">v</span>|</span></td>
+              <td>Scalar</td>
+              <td>Multiplies straight-line lengths—the <em>maximum possible overlap</em> if both arrows pointed the exact same way (0&deg;).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Matrix Multiply</strong></td>
+              <td><span class="f-pill">AB</span> (<span class="f-pill">Row<sub>i</sub> &middot; Col<sub>j</sub></span>)</td>
+              <td>Matrix</td>
+              <td>Runs a batch of dot products at once, pairing every row of A with every column of B.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="mh-section" id="sec-angles">
+      <h2>3. Angles, Orthogonality &amp; Collinearity</h2>
+      <p>
+        Dividing the <strong>actual alignment</strong> (<span class="f-pill"><span class="varr">u</span> &middot; <span class="varr">v</span></span>) by the <strong>maximum possible alignment</strong> (<span class="f-pill">|<span class="varr">u</span>||<span class="varr">v</span>|</span>) gives a clean ratio between <code>-1</code> and <code>+1</code>—which is literally <code>cos(&theta;)</code>!
+      </p>
+
+      <div class="mh-callout mh-callout--formula">
+        <span class="mh-callout__label">Angle Formula</span>
+        <p>
+          <code>cos(&theta;) = </code>
+          <span class="frac"><span class="frac-num"><span class="varr">u</span> &middot; <span class="varr">v</span></span><span class="frac-den">|<span class="varr">u</span>||<span class="varr">v</span>|</span></span>
+          <code> &rArr; &theta; = cos<sup>-1</sup>(...)</code>
+          &nbsp;&mdash; always check your calculator is in the required <strong>DEG</strong> or <strong>RAD</strong> mode.
+        </p>
+      </div>
+
+      <div class="mh-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dot Product Result</th>
+              <th>Angle &theta;</th>
+              <th>Plain-English Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="f-pill"><span class="varr">u</span> &middot; <span class="varr">v</span> = 0</span></td>
+              <td>Exactly <strong>90&deg;</strong></td>
+              <td><strong>Orthogonal</strong> (perpendicular)—the two arrows meet at a crisp right angle with zero shared direction.</td>
+            </tr>
+            <tr>
+              <td><span class="f-pill"><span class="varr">u</span> &middot; <span class="varr">v</span> &gt; 0</span></td>
+              <td><strong>Acute</strong> (&lt; 90&deg;)</td>
+              <td>Pointing roughly the same general way (positive teamwork).</td>
+            </tr>
+            <tr>
+              <td><span class="f-pill"><span class="varr">u</span> &middot; <span class="varr">v</span> &lt; 0</span></td>
+              <td><strong>Obtuse</strong> (&gt; 90&deg;)</td>
+              <td>Pointing generally away from each other (working against each other).</td>
+            </tr>
+            <tr>
+              <td><span class="f-pill">&plusmn;|<span class="varr">u</span>||<span class="varr">v</span>|</span></td>
+              <td><strong>0&deg; or 180&deg;</strong></td>
+              <td>Parallel—exact same line of direction (<code>+</code> same way, <code>&minus;</code> exact opposite).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Proving 3 Points Are Collinear (2 Mandatory Steps)</h3>
+      <div class="mh-callout mh-callout--analogy">
+        <span class="mh-callout__label">Everyday Analogy</span>
+        <p>
+          Two train tracks heading North are <em>parallel</em>, not the same track. To prove stations A, B, and C sit on the <strong>exact same straight track</strong>, you must show two things: (1) both segments point in the exact same direction (<span class="f-pill"><span class="varr">AC</span> = k<span class="varr">AB</span></span>, meaning all x, y, z ratios match), and (2) both segments <strong>share a common station A</strong>.
+        </p>
+      </div>
+
+      <div class="mh-callout mh-callout--takeaway">
+        <span class="mh-callout__label">Handy Pythagorean Triples (Instant Lengths)</span>
+        <p>
+          Memorize these clean whole-number lengths to save time: <code>(3, 4) &rarr; 5</code> &middot; <code>(6, 8) &rarr; 10</code> &middot; <code>(5, 12) &rarr; 13</code> &middot; <code>(1, 2, 2) &rarr; 3</code> &middot; <code>(2, 3, 6) &rarr; 7</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="mh-section" id="sec-matrices">
+      <h2>4. Matrix Rules &amp; Order</h2>
+      <p>
+        A <strong>matrix</strong> is a neat rectangular table of numbers with size <span class="f-pill">m &times; n</span>—always read <strong>Rows first, then Columns</strong>. The entry <span class="f-pill">a<sub>ij</sub></span> sits at Row <em>i</em>, Column <em>j</em>. When rows equal columns (<span class="f-pill">n &times; n</span>), it is a <strong>square matrix</strong>, and its <strong>main diagonal</strong> runs from top-left to bottom-right.
+      </p>
+
+      <div class="mh-callout mh-callout--analogy">
+        <span class="mh-callout__label">Everyday Analogy</span>
+        <p>
+          Why does order matter in matrix multiplication (<span class="f-pill">AB &ne; BA</span>)? Think of actions you do every morning: putting on your <strong>socks</strong> then your <strong>shoes</strong> works great, while putting on your shoes then your socks gives a completely different result. <!-- auto-links:start --><a class="concept-link" href="vectors_matrices_the_intuition_guide.html" data-target-title="Vectors &amp; Matrices: The Intuition Guide" data-target-domain="Mathematics" data-summary="You already know how to crunch the numbers—add cells, multiply rows by columns, and compute determinants. This guide answers the question textbooks often skip: Why are we…">Matrices</a><!-- auto-links:end --> act like step-by-step actions—swapping the order changes the outcome.
+        </p>
+      </div>
+
+      <div class="mh-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule / Concept</th>
+              <th>Simple Meaning</th>
+              <th>Check / Formula</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Conformability (Add/Sub)</strong></td>
+              <td>You can only add or subtract two tables if they have the exact same shape.</td>
+              <td>Same <span class="f-pill">m &times; n</span></td>
+            </tr>
+            <tr>
+              <td><strong>Conformability (Multiply)</strong></td>
+              <td>Inner dimensions must match so every row item meets a column item; outer dimensions give the answer's shape.</td>
+              <td><span class="f-pill">(m &times; n)(n &times; p) &rarr; m &times; p</span></td>
+            </tr>
+            <tr>
+              <td><strong>Non-Commutative</strong></td>
+              <td>Swapping left and right matrices usually changes the answer (or makes multiplication impossible).</td>
+              <td><span class="f-pill">AB &ne; BA</span></td>
+            </tr>
+            <tr>
+              <td><strong><!-- auto-links:start --><a class="concept-link" href="vectors_matrices_the_intuition_guide.html" data-target-title="Vectors &amp; Matrices: The Intuition Guide" data-target-domain="Mathematics" data-summary="You already know how to crunch the numbers—add cells, multiply rows by columns, and compute determinants. This guide answers the question textbooks often skip: Why are we…">Transpose</a><!-- auto-links:end --> (<span class="f-pill">A<sup>T</sup></span>)</strong></td>
+              <td>Flips the table across its diagonal so every row becomes a column (e.g., <code>3&times;1</code> turns into <code>1&times;3</code>).</td>
+              <td>Rows &harr; Columns</td>
+            </tr>
+            <tr>
+              <td><strong>Identity Matrix (<span class="f-pill">I</span>)</strong></td>
+              <td>The matrix version of multiplying by the number <code>1</code>: all <code>1</code>s on the main diagonal, <code>0</code>s everywhere else.</td>
+              <td><span class="f-pill">AI = IA = A</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="mh-section" id="sec-inverse">
+      <h2>5. Determinants &amp; The Inverse Pipeline</h2>
+      <p>
+        The <strong>determinant</strong> <span class="f-pill">det(A)</span> is a single summary number for any square matrix. It tells you two vital things: how much the matrix stretches space, and whether an "undo" matrix (the <strong>inverse</strong> <span class="f-pill">A<sup>-1</sup></span>) exists.
+      </p>
+
+      <div class="mh-callout mh-callout--analogy">
+        <span class="mh-callout__label">Everyday Analogy</span>
+        <p>
+          Picture stretching a square rubber mat. If <code>det(A) = 3</code>, the mat covers 3 times the area—you can easily shrink it back (it is <strong>invertible</strong>). If <code>det(A) = 0</code>, you crushed the entire 2D mat flat into a 1D line with zero area. Once information is crushed flat, you can never un-crush it back to the original shape—the matrix is <strong>singular</strong> and has <strong>no inverse</strong>.
+        </p>
+      </div>
+
+      <div class="mh-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Determinant Test</th>
+              <th>Name</th>
+              <th>Can You Find A<sup>-1</sup>?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="f-pill">det(A) = 0</span></td>
+              <td><strong>Singular</strong></td>
+              <td><strong>No.</strong> Space was flattened; no inverse and no unique solution exists.</td>
+            </tr>
+            <tr>
+              <td><span class="f-pill">det(A) &ne; 0</span></td>
+              <td><strong>Invertible (Non-singular)</strong></td>
+              <td><strong>Yes.</strong> A unique undo matrix <span class="f-pill">A<sup>-1</sup></span> exists such that <span class="f-pill">AA<sup>-1</sup> = A<sup>-1</sup>A = I</span>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2&times;2 Inverse Shortcut</h3>
+      <div class="mh-callout mh-callout--formula">
+        <span class="mh-callout__label">Swap, Flip Signs, Divide</span>
+        <p>
+          If <code>A =</code> <span class="mat"><span class="mat-grid cols-2"><span>a</span><span>b</span><span>c</span><span>d</span></span></span>, then
+          <code>A<sup>-1</sup> =</code>
+          <span class="frac"><span class="frac-num">1</span><span class="frac-den">ad &minus; bc</span></span>
+          <span class="mat"><span class="mat-grid cols-2"><span>d</span><span>-b</span><span>-c</span><span>a</span></span></span>
+          &mdash; swap the main diagonal (<code>a &harr; d</code>), negate the other diagonal (<code>-b, -c</code>), and divide by <code>det(A)</code>.
+        </p>
+      </div>
+
+      <h3>3&times;3 Inverse: The 3-Line Pipeline</h3>
+      <p>
+        For a <code>3&times;3</code> matrix, find each <strong>Minor M<sub>ij</sub></strong> by crossing out row <em>i</em> and column <em>j</em> and taking the <code>2&times;2</code> determinant of the 4 remaining numbers. Then apply the checkerboard sign grid
+        <span class="mat"><span class="mat-grid cols-3"><span>+</span><span>&minus;</span><span>+</span><span>&minus;</span><span>+</span><span>&minus;</span><span>+</span><span>&minus;</span><span>+</span></span></span>
+        and run these three lines in order:
+      </p>
+      <div class="pipeline-steps">
+        1. Minors (M<sub>ij</sub>) &times; Checkerboard Signs = <strong>Cofactor Matrix (C)</strong><br>
+        2. Transpose Cofactor Matrix (C<sup>T</sup>) = <strong>Adjugate Matrix (adj A)</strong><br>
+        3. Adjugate &divide; det(A) = <strong>Inverse Matrix (A<sup>-1</sup>)</strong>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section class="mh-section" id="sec-systems">
+      <h2>6. Solving Linear Systems (AX = B)</h2>
+      <p>
+        Any set of simultaneous linear equations can be packed cleanly into one matrix equation: <span class="f-pill">AX = B</span>, where <strong>A</strong> holds the known coefficients, <strong>X</strong> holds the unknown variables <code>(x, y, z)</code>, and <strong>B</strong> holds the right-hand constants. The same matrix-equation idea powers <!-- auto-links:start --><a class="concept-link" href="dmba_lab_test_master_notes-v2.html" data-target-title="DMBA Lab Test Textbook: An Intuitive Guide (E01–E05 &amp; P01–P05)" data-target-domain="Data &amp; ML" data-summary="Written in plain, intuitive English for first-time learners · Covers E01–E05 &amp; P01–P05 (up to Logistic Regression)">Multiple Linear Regression</a><!-- auto-links:end --> in data analytics.
+      </p>
+
+      <div class="mh-callout mh-callout--analogy">
+        <span class="mh-callout__label">Everyday Analogy</span>
+        <p>
+          Think of <code>A</code> as a locked box scrambling your unknowns <code>X</code> into the final totals <code>B</code>. Because matrices cannot divide directly, you unlock the box from the <strong>left side</strong> using the undo key <span class="f-pill">A<sup>-1</sup></span>: <span class="f-pill">A<sup>-1</sup>AX = A<sup>-1</sup>B</span> cancels out to <span class="f-pill">X = A<sup>-1</sup>B</span>.
+        </p>
+      </div>
+
+      <div class="mh-callout mh-callout--formula">
+        <span class="mh-callout__label">Left-Multiply Rule</span>
+        <p>
+          Always multiply on the <strong>left</strong>: <span class="f-pill">X = A<sup>-1</sup>B</span> (never <code>B A<sup>-1</sup></code>, because matrix multiplication is not commutative!).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section class="mh-section" id="sec-exam">
+      <h2>7. Ready-to-Write Exam Phrases</h2>
+      <p>
+        Use these exact one-sentence explanations on written tests to lock in full method and reasoning marks without rambling.
+      </p>
+
+      <div class="mh-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Exam Question Pattern</th>
+              <th>Ready-to-Write Answer Template</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>"Determine whether P + Q exists."</strong></td>
+              <td class="exam-quote">"P is 2&times;3 and Q is 2&times;2. Since dimensions differ, they are <strong>not conformable for addition</strong>; P + Q does not exist."</td>
+            </tr>
+            <tr>
+              <td><strong>"Determine whether FG exists."</strong></td>
+              <td class="exam-quote">"Columns of F (2) &ne; rows of G (1). Not conformable for multiplication; FG does not exist."</td>
+            </tr>
+            <tr>
+              <td><strong>"Compare AB and BA. What can you conclude?"</strong></td>
+              <td class="exam-quote">"Since <strong>AB &ne; BA</strong>, matrix multiplication is <strong>not commutative</strong> (order matters)."</td>
+            </tr>
+            <tr>
+              <td><strong>"Show whether B is the inverse of A."</strong></td>
+              <td class="exam-quote">"Compute both AB and BA. Since <strong>AB = BA = I</strong>, B is the inverse of A."</td>
+            </tr>
+            <tr>
+              <td><strong>"Is A invertible / Does a unique solution exist?"</strong></td>
+              <td class="exam-quote">"Since <strong>det(A) = 0</strong>, A is <strong>singular</strong>; A<sup>-1</sup> does not exist and no unique solution exists."</td>
+            </tr>
+            <tr>
+              <td><strong>"Are A, B, C collinear?" / "Are u, v orthogonal?"</strong></td>
+              <td class="exam-quote">Collinear: "<strong><span class="varr">AC</span> = k<span class="varr">AB</span></strong> (<span class="varr">AC</span> &parallel; <span class="varr">AB</span>) and both <strong>share common point A</strong>."<br>Orthogonal: "Since <strong><span class="varr">u</span> &middot; <span class="varr">v</span> = 0</strong>, the vectors are orthogonal."</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section class="mh-section" id="sec-traps">
+      <h2>8. Speed Shortcuts &amp; Top 5 Exam Traps</h2>
+
+      <div class="mh-callout mh-callout--takeaway">
+        <span class="mh-callout__label">3 Speed &amp; Verification Shortcuts</span>
+        <ul>
+          <li><strong>Reuse Row 1 Cofactors:</strong> The 3 cofactors you calculate to find <code>det(A)</code> are already Row 1 of <code>C</code>—you only need to compute 6 more!</li>
+          <li><strong>Expand Along Zeros:</strong> For a <code>3&times;3 det(A)</code>, pick whichever row or column has the most <code>0</code>s (just keep the checkerboard signs).</li>
+          <li><strong>10-Second Sanity Check:</strong> Plug your final <code>(x, y, z)</code> back into an original equation to verify Left-Hand Side = Right-Hand Side.</li>
+        </ul>
+      </div>
+
+      <div class="mh-callout mh-callout--trap">
+        <span class="mh-callout__label">Top 5 Exam Traps to Avoid</span>
+        <ol>
+          <li><strong>Forgetting to Transpose C:</strong> Write <code>[...]<sup>T</sup></code> outside your cofactor matrix immediately so you never skip flipping rows into columns.</li>
+          <li><strong>Dropping the Middle Minus:</strong> In <code>3&times;3 det(A)</code>, the 2nd term always carries a <strong>minus</strong> (<code>+ &minus; +</code>).</li>
+          <li><strong>Distributing Fractions Too Early:</strong> Leave <code>1/det(A)</code> outside <code>adj(A)</code> until <em>after</em> you multiply <code>adj(A) &middot; B</code>—it keeps arithmetic whole and clean.</li>
+          <li><strong>Wrong Calculator Mode:</strong> Check <strong>DEG</strong> vs <strong>RAD</strong> before pressing <code>cos<sup>-1</sup></code>.</li>
+          <li><strong>Unruled Pages Aren't Marked:</strong> Only workings written on <strong>ruled pages</strong> of the TP Answer Booklet earn marks!</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+<!-- auto-links:footer:start -->
+<section class="mh-related" aria-label="Related notes and backlinks">
+  <div class="mh-related__head">
+    <h2 class="mh-related__title">Related &amp; Referenced In</h2>
+    <span class="mh-related__sub">auto-linked study graph</span>
+  </div>
+  <div class="mh-related__grid">
+    <div class="mh-related__col">
+      <h3>Concepts Covered Here</h3>
+      <div class="mh-related__chips"><span class="mh-related__chip">Vector</span><span class="mh-related__chip">Unit Vectors</span><span class="mh-related__chip">Displacement Vector</span><span class="mh-related__chip">Dot Product</span><span class="mh-related__chip">Orthogonality</span><span class="mh-related__chip">Collinearity</span><span class="mh-related__chip">Matrix Multiplication</span><span class="mh-related__chip">Matrix Transpose</span><span class="mh-related__chip">Identity Matrix</span><span class="mh-related__chip">Determinant</span></div>
+      <h3>References Other Guides</h3>
+      <ul class="mh-related__list"><li class="mh-related__item"><a href="TSAL_Text_Analytics_Textbook-v2.html"><span class="mh-related__item-title">Text &amp; Social Media Analytics (CIA2E01) — Comprehensive Textbook</span><span class="mh-related__item-terms">Linked via: Text Representation</span></a></li><li class="mh-related__item"><a href="vectors_matrices_the_intuition_guide.html"><span class="mh-related__item-title">Vectors &amp; Matrices: The Intuition Guide</span><span class="mh-related__item-terms">Linked via: Matrices, Transpose</span></a></li><li class="mh-related__item"><a href="dmba_lab_test_master_notes-v2.html"><span class="mh-related__item-title">DMBA Lab Test Textbook: An Intuitive Guide (E01–E05 &amp; P01–P05)</span><span class="mh-related__item-terms">Linked via: Multiple Linear Regression</span></a></li></ul>
+    </div>
+    <div class="mh-related__col">
+      <h3>Referenced In (Backlinks)</h3>
+      <ul class="mh-related__list"><li class="mh-related__item"><a href="dmba_lab_test_master_notes-v2.html"><span class="mh-related__item-title">DMBA Lab Test Textbook: An Intuitive Guide (E01–E05 &amp; P01–P05)</span><span class="mh-related__item-terms">Mentions: Vectors, matrix</span></a></li><li class="mh-related__item"><a href="dmba_pattern_discovery_and_predictive_modelling_notes-v2.html"><span class="mh-related__item-title">DMBA Textbook: Foundations, Pattern Discovery, Predictive Modelling &amp; Evaluation (CDA2C02)</span><span class="mh-related__item-terms">Mentions: Vectors, Vector, matrix</span></a></li><li class="mh-related__item"><a href="gemini-code-1796280119994.html"><span class="mh-related__item-title">CDA2C05: Machine Learning for Decision Making — Complete Study Guide</span><span class="mh-related__item-terms">Mentions: matrix</span></a></li><li class="mh-related__item"><a href="TSAL_Text_Analytics_Textbook-v2.html"><span class="mh-related__item-title">Text &amp; Social Media Analytics (CIA2E01) — Comprehensive Textbook</span><span class="mh-related__item-terms">Mentions: matrix, Vectors, Vector, Dot Product</span></a></li></ul>
+    </div>
+  </div>
+</section>
+<!-- auto-links:footer:end -->
+</body>
+</html>

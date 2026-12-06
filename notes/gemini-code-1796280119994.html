@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" class="mh-themed" data-mh-tone="coral">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDA2C05: Machine Learning for Decision Making — Complete Study Guide</title>
+
+<!-- MathJax for LaTeX Rendering -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true
+    },
+    options: {
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- Pako Library for PlantUML Compression -->
+<script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --primary-dark: #1e40af;
+    --secondary: #0f766e;
+    --secondary-light: #f0fdfa;
+    --warning: #b45309;
+    --warning-light: #fffbeb;
+    --danger: #be123c;
+    --danger-light: #fff1f2;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-width: 280px;
+  }
+
+  * { box-sizing: border-box; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.8;
+    color: var(--text);
+    background-color: var(--bg);
+    margin: 0;
+    display: flex;
+  }
+
+  aside.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0; left: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 28px 20px;
+    overflow-y: auto;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.03);
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 24px;
+    line-height: 1.3;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-group { margin-bottom: 18px; }
+
+  .nav-chapter {
+    display: block;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .nav-chapter:hover { background: var(--primary-light); color: var(--primary); }
+
+  .nav-sub { list-style: none; padding-left: 14px; margin: 4px 0 0 0; }
+
+  .nav-sub li a {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .nav-sub li a:hover { color: var(--primary); border-left-color: var(--primary); }
+
+  main.content {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    padding: 48px 64px;
+    max-width: 1060px;
+  }
+
+  .doc-banner {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0d9488 100%);
+    color: white;
+    padding: 40px 44px;
+    border-radius: 16px;
+    margin-bottom: 48px;
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25);
+  }
+
+  .doc-banner .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .doc-banner h1 { margin: 0 0 10px 0; font-size: 2.2rem; color: white; border: none; padding: 0; }
+  .doc-banner p { margin: 0; font-size: 1.05rem; opacity: 0.92; }
+
+  section.chapter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 40px 44px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+  }
+
+  h1.chapter-title {
+    font-size: 1.85rem;
+    color: var(--primary-dark);
+    margin-top: 0;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--primary-light);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chapter-num {
+    background: var(--primary);
+    color: white;
+    font-size: 0.9rem;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: 1.38rem;
+    color: var(--text);
+    margin-top: 36px;
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 4px solid var(--secondary);
+  }
+
+  p { margin-bottom: 20px; }
+  ul, ol { margin-bottom: 24px; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+
+  .callout {
+    padding: 18px 22px;
+    border-radius: 10px;
+    margin: 26px 0;
+    border-left: 5px solid;
+  }
+
+  .callout-blue { background: var(--primary-light); border-color: var(--primary); }
+  .callout-teal { background: var(--secondary-light); border-color: var(--secondary); }
+  .callout-amber { background: var(--warning-light); border-color: var(--warning); }
+  .callout-rose { background: var(--danger-light); border-color: var(--danger); }
+
+  .callout-title { font-weight: 700; display: block; margin-bottom: 6px; font-size: 1rem; }
+  .callout-blue .callout-title { color: var(--primary-dark); }
+  .callout-teal .callout-title { color: var(--secondary); }
+  .callout-amber .callout-title { color: var(--warning); }
+  .callout-rose .callout-title { color: var(--danger); }
+
+  .math-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px 24px;
+    margin: 24px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 28px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 0.94rem;
+  }
+
+  th {
+    background: #f1f5f9;
+    color: var(--text);
+    font-weight: 700;
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+
+  td { padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background-color: #fafbfc; }
+
+  /* Rendered PlantUML Diagram Container */
+  .puml-render {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 28px 0;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    overflow-x: auto;
+  }
+
+  .puml-render img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  code {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    border: 1px solid #e2e8f0;
+  }
+
+  pre.code-block {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 22px;
+    border-radius: 12px;
+    overflow-x: auto;
+    line-height: 1.55;
+    font-size: 0.88rem;
+    margin: 26px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  pre.code-block code { background: transparent; color: inherit; border: none; padding: 0; }
+
+  @media (max-width: 960px) {
+    aside.sidebar { display: none; }
+    main.content { margin-left: 0; padding: 24px; }
+  }
+</style>
+<!-- megahub-theme:head:start -->
+<link rel="stylesheet" href="../note-theme.css">
+<script>(function(){try{var t=localStorage.getItem('megahub-board-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}document.documentElement.classList.add('mh-themed');document.documentElement.dataset.mhTone='coral';}catch(e){}})();</script>
+<script defer src="../note-chrome.js"></script>
+<!-- megahub-theme:head:end -->
+</head>
+<body>
+<!-- megahub-theme:bar:start -->
+<header class="mh-topbar" aria-label="Megahub navigation">
+  <div class="mh-topbar__inner">
+    <div class="mh-topbar__left">
+      <a class="mh-back" href="../index.html">&larr; Back to Megahub</a>
+      <span class="mh-topbar__badge"><span class="mh-topbar__dot" aria-hidden="true"></span>CDA2C05 · Data &amp; ML</span>
+    </div>
+    <button type="button" class="mh-theme-btn" id="mhThemeToggle" aria-label="Switch board theme" aria-pressed="false">
+      <span class="mh-theme-btn__dot" aria-hidden="true"></span>
+      <span id="mhThemeLabel">Slate Board</span>
+    </button>
+  </div>
+</header>
+<!-- megahub-theme:bar:end -->
+
+<aside class="sidebar">
+  <div class="sidebar-header">CDA2C05 Study Textbook</div>
+  <div class="sidebar-title">Machine Learning for Decision Making</div>
+
+  <div class="nav-group">
+    <a href="#ch1" class="nav-chapter">1. Problem Framing (4 Pillars)</a>
+    <ul class="nav-sub">
+      <li><a href="#ch1-1">1.1 Pillar 1: Task Framing</a></li>
+      <li><a href="#ch1-2">1.2 Pillar 2: Target Leakage</a></li>
+      <li><a href="#ch1-3">1.3 Pillar 3: Business vs. Model</a></li>
+      <li><a href="#ch1-4">1.4 Pillar 4: Operating Drift</a></li>
+    </ul>
+  </div>
+
+  <div class="nav-group">
+    <a href="#ch2" class="nav-chapter">2. Reliable ML Workflow</a>
+    <ul class="nav-sub">
+      <li><a href="#ch2-1">2.1 Preventing Data Leakage</a></li>
+      <li><a href="#ch2-2">2.2 Encoding &amp; Scaling</a></li>
+      <li><a href="#ch2-3">2.3 Unseen Categories</a></li>
+      <li><a href="#ch2-4">2.4 No-Skill Baseline</a></li>
+    </ul>
+  </div>
+
+  <div class="nav-group">
+    <a href="#ch3" class="nav-chapter">3. Decision Tree Models</a>
+    <ul class="nav-sub">
+      <li><a href="#ch3-1">3.1 Non-Linearity &amp; Interactions</a></li>
+      <li><a href="#ch3-2">3.2 Decision Tree Regression</a></li>
+      <li><a href="#ch3-3">3.3 Classification &amp; Gini</a></li>
+      <li><a href="#ch3-4">3.4 Depth &amp; Overfitting</a></li>
+    </ul>
+  </div>
+
+  <div class="nav-group">
+    <a href="#ch4" class="nav-chapter">4. Scoring &amp; Error Analysis</a>
+    <ul class="nav-sub">
+      <li><a href="#ch4-1">4.1 Regression Metrics</a></li>
+      <li><a href="#ch4-2">4.2 Classification Metrics</a></li>
+      <li><a href="#ch4-3">4.3 Repeated Splits (ShuffleSplit)</a></li>
+      <li><a href="#ch4-4">4.4 Residuals &amp; Segments</a></li>
+    </ul>
+  </div>
+
+  <div class="nav-group">
+    <a href="#ch5" class="nav-chapter">5. End-to-End Code Blueprint</a>
+  </div>
+</aside>
+
+<main class="content">
+
+  <div class="doc-banner">
+    <span class="badge">TEMASEK POLYTECHNIC • CDA2C05</span>
+    <h1>Machine Learning for Decision Making</h1>
+    <p>An intuitive, end-to-end field guide covering Problem Framing, Reliable Pipelines, <!-- auto-links:start --><a class="concept-link" href="dmba_pattern_discovery_and_predictive_modelling_notes-v2.html" data-target-title="DMBA Textbook: Foundations, Pattern Discovery, Predictive Modelling &amp; Evaluation (CDA2C02)" data-target-domain="Data &amp; ML" data-summary="A Unified Conceptual &amp; Mathematical Textbook Connecting Data Exploration, Algorithms, and Business Decisions">Decision Trees</a><!-- auto-links:end -->, and Generalisation Diagnostics.</p>
+  </div>
+
+  <!-- CHAPTER 1 -->
+  <section id="ch1" class="chapter">
+    <h1 class="chapter-title"><span class="chapter-num">Chapter 1</span> Problem Framing: Defining the Decision First</h1>
+
+    <p>A machine learning model does not exist in isolation; its sole purpose is to support a concrete human or automated decision. Jumping directly into Python code or complex algorithms before scoping the business problem often produces impressive test scores that fail completely in production. Every ML project must be structured across four pillars: <strong>Task, Formulate, Performance, and Environment</strong>.</p>
+
+    <div class="puml-render" data-puml="
+@startuml
+skinparam style strictuml
+skinparam defaultFontName sans-serif
+
+rectangle &quot;1. TASK\nWhat exact decision needs support?&quot; as T #EFF6FF
+rectangle &quot;2. FORMULATE\nWhat inputs exist before the decision?&quot; as F #F0FDFA
+rectangle &quot;3. PERFORMANCE\nHow are errors penalized &amp; success judged?&quot; as P #FFFBEB
+rectangle &quot;4. ENVIRONMENT\nWhat may change or break after launch?&quot; as E #FFF1F2
+
+T -right-> F
+F -right-> P
+P -right-> E
+@enduml
+    "></div>
+
+    <h2 id="ch1-1">1.1 Pillar 1: Task Framing</h2>
+    <p>A broad wish like <em>"We want to use AI to increase sales"</em> cannot be modeled. You must translate a business need into a specific prediction task anchored by four definitions:</p>
+
+    <ul>
+      <li><strong>Unit of Analysis:</strong> What a single row in your dataset represents when making a prediction. In a hospital sending SMS reminders for tomorrow's schedule, the unit is an <em>appointment</em>—not a <em>patient</em>, because one patient can have multiple appointments. Similarly, in our laptop dataset, <code>Predator Helios 300</code> appears 48 times with different CPUs, GPUs, and RAM, so one row represents a <em>laptop configuration/listing</em>, not a model name.</li>
+      <li><strong>Target Variable ($y$):</strong> The specific, observable outcome you want the model to predict. Predicting a continuous number (e.g., <code>Price_SGD</code> or weekly units sold) is <strong>Regression</strong>, whereas predicting a discrete category (e.g., <code>Low / Medium / High</code> price band or <code>Churn / Stay</code>) is <strong>Classification</strong>.</li>
+      <li><strong>Prediction Point:</strong> The exact timestamp when the model is asked to make its prediction.</li>
+      <li><strong>Prediction Horizon:</strong> How far into the future the target event occurs (e.g., predicting machine failure within the next 7 days).</li>
+    </ul>
+
+    <div class="callout callout-blue">
+      <span class="callout-title">The Task Framing Statement Template</span>
+      "At <strong>[prediction point]</strong>, predict <strong>[target]</strong> for each <strong>[unit of analysis]</strong> over <strong>[horizon]</strong> so that <strong>[decision maker]</strong> can <strong>[decision / action]</strong> to improve <strong>[business outcome]</strong>."
+    </div>
+
+    <h2 id="ch1-2">1.2 Pillar 2: Formulate Predictors &amp; Prevent Target Leakage</h2>
+    <p>A valid predictor (feature) is not simply any column that correlates strongly with the target. To work in live deployment, a predictor must be known <strong>at or before the prediction point</strong> and must not accidentally reveal the outcome.</p>
+
+    <div class="puml-render" data-puml="
+@startuml
+skinparam style strictuml
+skinparam defaultFontName sans-serif
+
+package &quot;Observation Window (Past Data)&quot; #F0FDFA {
+  [Past 30-day usage]
+  [Hardware Specs (RAM, CPU)]
+}
+
+node &quot;Prediction Point\n(Decision Deadline)&quot; as PP #EFF6FF
+
+package &quot;Prediction Horizon (Future)&quot; #FFF1F2 {
+  [Cancellation Request Date]
+  [Post-Pricing Discounts]
+}
+
+&quot;Observation Window (Past Data)&quot; --> PP : Valid Predictors
+&quot;Prediction Horizon (Future)&quot; ..> PP : TARGET LEAKAGE (Invalid)
+@enduml
+    "></div>
+
+    <p><strong>Target Leakage</strong> occurs when training data includes information about the outcome that would not exist at the moment a real-world prediction is made. Leakage inflates test scores during development while guaranteeing failure after launch.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Leakage Type</th>
+          <th>How It Happens</th>
+          <th>Real-World Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Temporal / Future Leakage</strong></td>
+          <td>Data recorded chronologically <em>after</em> the prediction point or target event occurs.</td>
+          <td>Using <code>cancellation_request_date</code> to predict customer churn, or <code>check_in_time</code> to predict clinic no-shows.</td>
+        </tr>
+        <tr>
+          <td><strong>Direct / Label Leakage</strong></td>
+          <td>A feature mathematically or logically derived directly from the target variable itself.</td>
+          <td>Leaving <code>Price_SGD</code> inside the predictor <!-- auto-links:start --><a class="concept-link" href="cmaths_cma1c03_vectors_matrices_quick_cheatsheet.html" data-target-title="CMATHS (CMA1C03) — Vectors &amp; Matrices Quick Cheatsheet" data-target-domain="Mathematics" data-summary="Plain-English CMA1C03 reference for vectors, dot products, matrix multiplication, determinants, inverses, linear systems, exam templates, and top exam traps.">matrix</a><!-- auto-links:end --> <code>X</code> after creating <code>Price_Category</code> from it.</td>
+        </tr>
+        <tr>
+          <td><strong>Process Leakage</strong></td>
+          <td>Information created by business actions or downstream workflows triggered after pricing or risk is already known.</td>
+          <td>Including checkout <code>Discount_percent</code> or <code>Member_Discount</code> when predicting initial laptop base prices.</td>
+        </tr>
+        <tr>
+          <td><strong>Preprocessing Leakage</strong></td>
+          <td>Computing averages, scaling parameters, or encodings across the full dataset before splitting train and test sets.</td>
+          <td>Fitting <code>StandardScaler()</code> on the entire CSV before calling <code>train_test_split()</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><em>Note on Identifiers:</em> Columns like <code>customer_id</code> or <code>house_id</code> should be excluded as direct numeric predictors because arbitrary IDs do not generalize to new entities, though they remain essential for grouping transactions or tracing records.</p>
+
+    <h2 id="ch1-3">1.3 Pillar 3: Performance — Model Metrics vs. Business Success</h2>
+    <p>Evaluating a solution requires separating two distinct questions: <em>"Does the model predict accurately on unseen data?"</em> (<strong>Model Performance</strong>) and <em>"Does using the model improve real-world operational outcomes?"</em> (<strong>Business Success</strong>). A churn model with 82% recall is still a business failure if the retention campaign fails to persuade customers to stay, or if a fraud model flags 1,500 daily alerts when investigators can only review 300.</p>
+
+    <h2 id="ch1-4">1.4 Pillar 4: Operating Environment &amp; Distribution Shift</h2>
+    <p>Every model quietly assumes that future deployment conditions will resemble historical training data. When the external environment changes, accuracy degrades even if your code has zero bugs:</p>
+
+    <ul>
+      <li><strong>Distribution Shift (Data Drift):</strong> A public transport demand model trained on ordinary Fridays will fail on a Friday night with a major stadium concert, or a loan default model trained during low interest rates will miscalibrate after an economic shock.</li>
+      <li><strong>Intervention Effects:</strong> When a clinic uses a no-show model to send automated reminders to high-risk patients, patient behavior changes and observed no-show rates drop—altering the environment from the original holdout test.</li>
+      <li><strong>Operational Censoring (Data Generating Process):</strong> If a supermarket item sells out by Wednesday, recorded sales for Thursday through Sunday are zero. Recorded sales reflect available inventory rather than true customer demand.</li>
+      <li><strong>Pipeline Shifts:</strong> Replacing a factory vibration sensor or redesigning an app can change data calibration and category definitions even when column names stay identical.</li>
+    </ul>
+
+    <div class="callout callout-teal">
+      <span class="callout-title">The Environment Assumption Statement</span>
+      "This model assumes <strong>[stable operating condition]</strong>. If <strong>[external or operational change]</strong> occurs, we will monitor <strong>[leading signal]</strong> and respond by <strong>[contingency / retraining plan]</strong>."
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section id="ch2" class="chapter">
+    <h1 class="chapter-title"><span class="chapter-num">Chapter 2</span> The Reliable ML Workflow &amp; Baseline Modeling</h1>
+
+    <p>Once framing is complete, build a simple, reproducible <strong>baseline model</strong> (such as Linear Regression) before testing complex algorithms. A baseline gives you an honest reference score that every subsequent model or feature change must beat fairly.</p>
+
+    <h2 id="ch2-1">2.1 Protecting Data Integrity &amp; Preventing Leakage</h2>
+    <p>Never overwrite your clean source DataFrame <code>df</code> with scaled arrays or encoded <!-- auto-links:start --><a class="concept-link" href="vectors_matrices_the_intuition_guide.html" data-target-title="Vectors &amp; Matrices: The Intuition Guide" data-target-domain="Mathematics" data-summary="You already know how to crunch the numbers—add cells, multiply rows by columns, and compute determinants. This guide answers the question textbooks often skip: Why are we…">matrices</a><!-- auto-links:end -->, and never run data-dependent preprocessing before splitting. Follow this strict sequence:</p>
+
+    <div class="puml-render" data-puml="
+@startuml
+skinparam style strictuml
+skinparam defaultFontName sans-serif
+
+rectangle &quot;1. Clean Source DataFrame (df)\n(Preserved unmodified)&quot; as DF #EFF6FF
+rectangle &quot;2. Define X &amp; y\n(Drop target &amp; leakage columns)&quot; as XY #F8FAFC
+rectangle &quot;3. Fixed Train / Test Split\n(train_test_split with random_state)&quot; as SPLIT #FFFBEB
+rectangle &quot;4. Pipeline + ColumnTransformer\n(Fit ONLY on X_train)&quot; as PIPE #F0FDFA
+rectangle &quot;5. Baseline Evaluation\n(Score X_test vs. DummyRegressor)&quot; as EVAL #F5F3FF
+
+DF -right-> XY
+XY -right-> SPLIT
+SPLIT -down-> PIPE : .fit(X_train, y_train)
+PIPE -left-> EVAL : .predict(X_test)
+@enduml
+    "></div>
+
+    <h2 id="ch2-2">2.2 Model-Specific Preprocessing &amp; Encoding</h2>
+    <p>Data preparation is not a universal recipe; every transformation must match both the <strong>meaning of the feature</strong> and the <strong>mathematical assumptions of the model</strong>:</p>
+
+    <ul>
+      <li><strong>Nominal Categories (<code>OneHotEncoder</code>):</strong> Features like <code>Brand</code>, <code>CPU</code>, or <code>GPU</code> are names without numerical rank. Using <code>OrdinalEncoder</code> (e.g., Acer=0, ASUS=1, Dell=2) invents an artificial mathematical order that misleads Linear Regression. Instead, use <code>OneHotEncoder(handle_unknown='ignore')</code> to create binary <code>0/1</code> indicator columns.</li>
+      <li><strong>Ordinal Categories (<code>OrdinalEncoder</code>):</strong> Reserved strictly for features with genuine rank order (e.g., <code>Low &lt; Medium &lt; High</code>).</li>
+      <li><strong>Why not <code>LabelEncoder</code>?</strong> <code>LabelEncoder</code> is designed exclusively for 1D target labels (<code>y</code>), not multi-column predictor tables (<code>X</code>).</li>
+      <li><strong>Feature Scaling (<code>StandardScaler</code>):</strong> Converts numeric columns to have mean $\mu = 0$ and standard deviation $\sigma = 1$. In <strong>Linear Regression</strong>, scaling puts features with different units (like <code>RAM_GB</code> vs. <code>Weight_kg</code>) onto a comparable scale so coefficient magnitudes are easier to compare. In <strong>Decision Trees</strong>, scaling is unnecessary because tree splits rely on threshold ordering (e.g., <code>RAM_GB &lt;= 12</code>), which does not change when numbers are rescaled.</li>
+    </ul>
+
+    <h2 id="ch2-3">2.3 The Unseen-Category Problem: Robustness vs. Knowledge</h2>
+    <p>If you manually run <code>pd.get_dummies()</code> separately on training data and a new deployment row containing an unseen brand (e.g., <code>Brand = "Framework"</code>), the new row will lack 53 training columns and invent a new column the model never saw—crashing your code.</p>
+
+    <p>Wrapping <code>OneHotEncoder(handle_unknown='ignore')</code> inside a <code>ColumnTransformer</code> and <code>Pipeline</code> solves this crash by freezing the training column structure and assigning <code>0</code> across all known brand columns for the unseen brand.</p>
+
+    <div class="callout callout-amber">
+      <span class="callout-title">Technical Robustness &ne; Predictive Knowledge</span>
+      When an unseen category enters the pipeline, the model does <strong>not</strong> learn a price coefficient for that new brand. It simply predicts the price using the other known hardware features (RAM, Storage, Weight). In lab tests, changing a laptop's brand from HP to an unseen brand shifted the predicted price by -$102 because the HP brand premium was zeroed out.
+    </div>
+
+    <h2 id="ch2-4">2.4 Establishing the No-Skill Reference</h2>
+    <p>To verify that your baseline actually learns useful patterns, compare it against a trivial <strong>no-skill reference</strong> (<code>DummyRegressor(strategy='mean')</code>) that simply guesses the average price for every laptop. In the laptop dataset, the Mean Predictor yields a Test MAE of <strong>~$501.8</strong>, whereas the Linear Regression baseline achieves a Test MAE of <strong>~$107.3</strong> ($R^2 = 0.952$).</p>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section id="ch3" class="chapter">
+    <h1 class="chapter-title"><span class="chapter-num">Chapter 3</span> Decision Tree Models (Regression &amp; Classification)</h1>
+
+    <p>Once the Linear Regression baseline is locked in, we test candidate models while keeping the exact same target, predictors, train/test split, and evaluation metrics. <strong>Decision Trees</strong> partition the feature space into rectangular regions using a sequence of <code>if-then</code> threshold rules learned directly from training data.</p>
+
+    <h2 id="ch3-1">3.1 Why Use a Decision Tree?</h2>
+    <ul>
+      <li><strong>Non-Linear Step Jumps:</strong> Linear models force a straight-line slope, whereas a tree can capture sudden price jumps (e.g., when RAM jumps from 8 GB to 16 GB).</li>
+      <li><strong>Automatic Feature Interactions:</strong> A tree naturally captures conditional combinations—such as an extra price premium when <em>both</em> a high-end CPU and a touchscreen are present—by branching on one feature and then the other, without manual feature multiplication.</li>
+      <li><strong>Visual Interpretability:</strong> Small trees can be inspected node-by-node to trace the exact decision path of an individual prediction.</li>
+    </ul>
+
+    <h2 id="ch3-2">3.2 Decision Tree Regression</h2>
+    <p>In regression, the tree searches across all features and split thresholds to divide rows into child nodes that have more homogeneous (similar) target values.</p>
+
+    <div class="puml-render" data-puml="
+@startuml
+skinparam style strictuml
+skinparam defaultFontName sans-serif
+
+rectangle &quot;Root Node: All Training Laptops\n(Wide price spread)&quot; as ROOT #EFF6FF
+rectangle &quot;RAM_GB &lt;= 12\n(Low-RAM Group)&quot; as LEFT #F8FAFC
+rectangle &quot;RAM_GB &gt; 12\n(High-RAM Group)&quot; as RIGHT #F8FAFC
+rectangle &quot;Leaf Prediction:\nMean Price = $1,050&quot; as L1 #F0FDFA
+rectangle &quot;Leaf Prediction:\nMean Price = $1,450&quot; as L2 #F0FDFA
+rectangle &quot;Leaf Prediction:\nMean Price = $2,250&quot; as L3 #F0FDFA
+
+ROOT --> LEFT : Yes
+ROOT --> RIGHT : No
+LEFT --> L1 : Age <= 2
+LEFT --> L2 : Age > 2
+RIGHT --> L3 : High-tier CPU
+@enduml
+    "></div>
+
+    <ul>
+      <li><strong>Splitting Criterion (<code>squared_error</code>):</strong> At each node, the algorithm selects the feature and threshold that minimize the weighted variance (Mean Squared Error) of the target values inside the resulting child nodes.</li>
+      <li><strong>Leaf Output:</strong> When a laptop travels down the branches and lands in a terminal leaf, the model predicts the <strong>arithmetic mean</strong> of all training targets that fell into that leaf. Consequently, any two test laptops landing in the same leaf receive the exact same predicted price.</li>
+    </ul>
+
+    <h2 id="ch3-3">3.3 Decision Tree Classification &amp; Gini Impurity</h2>
+    <p>When predicting discrete categories (e.g., <code>Low</code>, <code>Medium</code>, or <code>High</code> price bands), the tree uses the same branching structure but changes its splitting criterion and leaf output:</p>
+
+    <ul>
+      <li><strong>Splitting Criterion (Gini Impurity):</strong> Gini impurity measures how mixed the class labels are inside a node:
+        <div class="math-box">
+          $$\text{Gini} = 1 - \sum_{k=1}^{C} p_k^2$$
+        </div>
+        where $p_k$ is the proportion of class $k$ samples in the node. A Gini score of $0.0$ means the node is 100% pure (every laptop belongs to a single class). <em>Note: Gini impurity is a training split criterion—it is NOT the model's test-set error rate.</em>
+      </li>
+      <li><strong>Leaf Output:</strong> A classification leaf stores the <strong>class distribution</strong> of training samples reaching it (e.g., <code>[2 Low, 6 Medium, 22 High]</code> out of 30 laptops). The predicted class is the majority label (<code>High</code>), and the ratio ($22 / 30 = 73.3\%$) provides the predicted class probability.</li>
+    </ul>
+
+    <h2 id="ch3-4">3.4 Tree Depth &amp; The Bias-Variance Trade-off</h2>
+    <p>The hyperparameter <code>max_depth</code> controls how many sequential questions a tree can ask. Leaving <code>max_depth=None</code> allows the tree to grow until every leaf is pure, memorizing the training data.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Tree Setting</th>
+          <th>Behavior &amp; Fit</th>
+          <th>Diagnostic Pattern</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Shallow Tree</strong><br>(<code>max_depth=1</code> or <code>2</code>)</td>
+          <td><strong>Underfitting (High Bias):</strong> Too few splits; misses genuine relationships in the data.</td>
+          <td>Both training error and test error are high (e.g., Depth-1 Test MAE $\approx \$462$).</td>
+        </tr>
+        <tr>
+          <td><strong>Moderate Tree</strong><br>(<code>max_depth=4</code> to <code>7</code>)</td>
+          <td><strong>Balanced Capacity:</strong> Captures primary step jumps and interactions without memorizing noise.</td>
+          <td>Test error improves substantially and stays close to training error.</td>
+        </tr>
+        <tr>
+          <td><strong>Unrestricted Tree</strong><br>(<code>max_depth=None</code>)</td>
+          <td><strong><!-- auto-links:start --><a class="concept-link" href="dmba_pattern_discovery_and_predictive_modelling_notes-v2.html" data-target-title="DMBA Textbook: Foundations, Pattern Discovery, Predictive Modelling &amp; Evaluation (CDA2C02)" data-target-domain="Data &amp; ML" data-summary="A Unified Conceptual &amp; Mathematical Textbook Connecting Data Exploration, Algorithms, and Business Decisions">Overfitting</a><!-- auto-links:end --> (High Variance):</strong> Creates hyper-specific rules for individual training outliers.</td>
+          <td>Training $R^2$ hits $1.000$ ($0$ error), while test error stalls or worsens.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-rose">
+      <span class="callout-title">Key Lab Finding: Flexibility &ne; Superiority</span>
+      On the laptop pricing dataset, Linear Regression (Test MAE $\approx \$107.3$) outperformed both a depth-4 Decision Tree (Test MAE $\approx \$264.9$) and a depth-9 tree (Test MAE $\approx \$205.2$). More flexible algorithms are not automatically better; always let held-out test evidence decide.
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section id="ch4" class="chapter">
+    <h1 class="chapter-title"><span class="chapter-num">Chapter 4</span> Model Scoring, Metrics &amp; Error Analysis</h1>
+
+    <p>A headline score is evidence, not a final verdict. Different evaluation metrics emphasize different types of mistakes, and a single summary number can easily conceal systematic bias or minority-class failures.</p>
+
+    <h2 id="ch4-1">4.1 Regression Evaluation Metrics</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Formula</th>
+          <th>What It Measures &amp; When to Prioritize</th>
+          <th>Key Caveat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>MAE</strong><br>(Mean Absolute Error)</td>
+          <td>$$\text{MAE} = \frac{1}{m}\sum_{i=1}^m |y_i - \hat{y}_i|$$</td>
+          <td>Average absolute error in target units (e.g., $\$100.46\text{ SGD}$). Best when every dollar of error costs roughly the same.</td>
+          <td>Treats all errors linearly; can hide a few massive misses.</td>
+        </tr>
+        <tr>
+          <td><strong>RMSE</strong><br>(Root Mean Squared Error)</td>
+          <td>$$\text{RMSE} = \sqrt{\frac{1}{m}\sum_{i=1}^m (y_i - \hat{y}_i)^2}$$</td>
+          <td>Squares errors before averaging, penalizing large misses heavily. Best when rare, huge errors cause severe business loss.</td>
+          <td>Sensitive to extreme outliers in the dataset.</td>
+        </tr>
+        <tr>
+          <td><strong>$R^2$</strong><br>(Coefficient of Determination)</td>
+          <td>$$R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}$$</td>
+          <td>Proportion of variance explained compared to predicting the mean. Scale-free context.</td>
+          <td><strong>Not</strong> "percentage accuracy." Can be $\approx 0.99$ even when every prediction has a constant systematic bias.</td>
+        </tr>
+        <tr>
+          <td><strong>MAPE</strong><br>(Mean Abs. % Error)</td>
+          <td>$$\text{MAPE} = \frac{100\%}{m}\sum_{i=1}^m \left|\frac{y_i - \hat{y}_i}{y_i}\right|$$</td>
+          <td>Relative percentage error across different price tiers.</td>
+          <td>Explodes or becomes undefined when actual values $y_i$ are near zero.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-blue">
+      <span class="callout-title">Worked Example: Why RMSE Exposes Hidden Risk</span>
+      Suppose Model A makes errors of <code>[$100, $100, $100, $100]</code> and Model B makes errors of <code>[$0, $0, $0, $400]</code>. Both models have the exact same $\text{MAE} = \$100$. However, Model A has $\text{RMSE} = \$100$ while Model B has $\text{RMSE} = \$200$. If under-pricing a laptop by $\$400$ causes severe margin loss, RMSE alerts you to Model B's danger.
+    </div>
+
+    <h2 id="ch4-2">4.2 Classification Evaluation Metrics</h2>
+    <p>Always start <!-- auto-links:start --><a class="concept-link" href="dmba_lab_test_master_notes-v2.html" data-target-title="DMBA Lab Test Textbook: An Intuitive Guide (E01–E05 &amp; P01–P05)" data-target-domain="Data &amp; ML" data-summary="Written in plain, intuitive English for first-time learners · Covers E01–E05 &amp; P01–P05 (up to Logistic Regression)">classification evaluation</a><!-- auto-links:end --> with a <strong><!-- auto-links:start --><a class="concept-link" href="dmba_lab_test_master_notes-v2.html" data-target-title="DMBA Lab Test Textbook: An Intuitive Guide (E01–E05 &amp; P01–P05)" data-target-domain="Data &amp; ML" data-summary="Written in plain, intuitive English for first-time learners · Covers E01–E05 &amp; P01–P05 (up to Logistic Regression)">Confusion Matrix</a><!-- auto-links:end --></strong> rather than overall accuracy. In imbalanced datasets (e.g., 95% normal transactions, 5% fraud), a lazy model that predicts "Not Fraud" for every case achieves <strong>95% accuracy</strong> while catching <strong>0% of actual fraud</strong>.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Formula</th>
+          <th>Question Answered</th>
+          <th>Business Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Accuracy</strong></td>
+          <td>$$\frac{\text{TP} + \text{TN}}{\text{TP} + \text{TN} + \text{FP} + \text{FN}}$$</td>
+          <td>How often is the model right overall?</td>
+          <td>Only reliable when classes are balanced and error costs are equal.</td>
+        </tr>
+        <tr>
+          <td><strong>Precision</strong></td>
+          <td>$$\frac{\text{TP}}{\text{TP} + \text{FP}}$$</td>
+          <td>When the model raises a positive alert, how often is it actually positive?</td>
+          <td>Prioritize when <strong>False Positives</strong> are costly (e.g., expensive manual fraud investigations or spam filtering).</td>
+        </tr>
+        <tr>
+          <td><strong>Recall</strong><br>(Sensitivity)</td>
+          <td>$$\frac{\text{TP}}{\text{TP} + \text{FN}}$$</td>
+          <td>Out of all actual positive cases, what fraction did we catch?</td>
+          <td>Prioritize when <strong>False Negatives</strong> are dangerous (e.g., missing high-value laptops for review or missing medical diagnoses).</td>
+        </tr>
+        <tr>
+          <td><strong>F1-Score</strong></td>
+          <td>$$2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$$</td>
+          <td>What is the harmonic mean balancing precision and recall?</td>
+          <td>Useful single summary when you must balance false alarms against missed detections.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="ch4-3">4.3 Generalisation &amp; Repeated Evaluation (<code>ShuffleSplit</code>)</h2>
+    <p>A single train/test split is just one random sample of your data. Changing <code>random_state</code> can shift Linear Regression's MAE from $\$94.0$ to $\$104.5$ simply because harder laptops landed in the test set. Never tune your random seed to make a model look better.</p>
+
+    <div class="puml-render" data-puml="
+@startuml
+skinparam style strictuml
+skinparam defaultFontName sans-serif
+
+start
+:Take full eligible dataset (X, y);
+repeat
+  :Create new random train/test split (ShuffleSplit);
+  :Fit complete Pipeline ONLY on training split;
+  :Evaluate metrics on held-out test split;
+repeat while (More splits remaining?) is (Yes)
+->No;
+:Summarize Mean (center) & Standard Deviation (spread);
+stop
+@enduml
+    "></div>
+
+    <p>Using <strong>repeated hold-out splits</strong> (<code>ShuffleSplit</code>) or cross-validation measures both <strong>typical performance (mean)</strong> and <strong>stability (standard deviation)</strong>. Across 10 random splits in the lab, Linear Regression achieved <strong>$\$102.3 \pm \$5.3\text{ MAE}$</strong>, proving it is both more accurate and twice as stable as an unrestricted Decision Tree (<strong>$\$207.8 \pm \$10.5\text{ MAE}$</strong>).</p>
+
+    <h2 id="ch4-4">4.4 Residual &amp; Segment Error Analysis</h2>
+    <p>To find out <em>where</em> a model fails, inspect its out-of-sample <strong>residuals</strong>:</p>
+
+    <div class="math-box">
+      $$\text{Residual} = \text{Actual Value } (y) - \text{Predicted Value } (\hat{y})$$
+    </div>
+
+    <ul>
+      <li><strong>Positive Residual ($y &gt; \hat{y}$):</strong> The actual price was higher than predicted (<strong>under-prediction</strong>).</li>
+      <li><strong>Negative Residual ($y &lt; \hat{y}$):</strong> The actual price was lower than predicted (<strong>over-prediction</strong>).</li>
+      <li><strong>Segment Diagnostics:</strong> Grouping residuals by business segments (such as <code>Brand</code> or price quartiles) reveals localized blind spots. In the laptop lab, Linear Regression had an MAE of $\$86$ on budget laptops (Q1), but its MAE rose to $\$130$ on high-end laptops (Q4) with a median residual of <strong>$+\$72$</strong>—revealing a systematic tendency to under-price luxury configurations.</li>
+    </ul>
+  </section>
+
+  <!-- CHAPTER 5 -->
+  <section id="ch5" class="chapter">
+    <h1 class="chapter-title"><span class="chapter-num">Chapter 5</span> Complete Production Code Blueprint</h1>
+
+    <p>The following Python script implements the complete end-to-end workflow covered across Problem Framing, ML Process, Decision Trees, and Model Scoring:</p>
+
+    <pre class="code-block"><code>import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split, ShuffleSplit, cross_validate
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.dummy import DummyRegressor
+from sklearn.metrics import mean_absolute_error, root_mean_squared_error, r2_score
+
+# =====================================================================
+# 1. LOAD CLEAN DATA &amp; REMOVE TARGET / POST-PRICING LEAKAGE
+# =====================================================================
+# Keep df unmodified as the clean reference DataFrame
+TARGET = 'Price_SGD'
+LEAKAGE_COLS = ['Discount_percent', 'Brand_Discount', 'Member_Discount', 'Price_SGD_Category']
+
+X = df.drop(columns=[TARGET] + [col for col in LEAKAGE_COLS if col in df.columns])
+y = df[TARGET]
+
+# =====================================================================
+# 2. FIXED TRAIN / TEST SPLIT (BEFORE ANY PREPROCESSING)
+# =====================================================================
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42
+)
+
+# Identify column types dynamically
+cat_cols = X_train.select_dtypes(include=['object', 'category', 'bool']).columns.tolist()
+num_cols = X_train.select_dtypes(include=['number']).columns.tolist()
+
+# =====================================================================
+# 3. BUILD REUSABLE, LEAK-FREE PREPROCESSING PIPELINES
+# =====================================================================
+# Note: handle_unknown='ignore' prevents crashes on unseen deployment categories
+preprocessor = ColumnTransformer(
+    transformers=[
+        ('cat', Pipeline([
+            ('impute', SimpleImputer(strategy='most_frequent')),
+            ('ohe', OneHotEncoder(handle_unknown='ignore', drop='first'))
+        ]), cat_cols),
+        ('num', Pipeline([
+            ('impute', SimpleImputer(strategy='median')),
+            ('scale', StandardScaler())
+        ]), num_cols)
+    ]
+)
+
+# Candidate Pipelines
+dummy_pipe = Pipeline([('prep', preprocessor), ('model', DummyRegressor(strategy='mean'))])
+lr_pipe    = Pipeline([('prep', preprocessor), ('model', LinearRegression())])
+tree_pipe  = Pipeline([('prep', preprocessor), ('model', DecisionTreeRegressor(max_depth=4, random_state=42))])
+
+# =====================================================================
+# 4. SINGLE-SPLIT EVALUATION &amp; UNSEEN CATEGORY ROBUSTNESS CHECK
+# =====================================================================
+for name, pipe in [('Mean Baseline', dummy_pipe), ('Linear Regression', lr_pipe), ('Tree (Depth 4)', tree_pipe)]:
+    pipe.fit(X_train, y_train)
+    preds = pipe.predict(X_test)
+    print(f"{name:18s} | MAE: ${mean_absolute_error(y_test, preds):6.2f} | "
+          f"RMSE: ${root_mean_squared_error(y_test, preds):6.2f} | R²: {r2_score(y_test, preds):.3f}")
+
+# Test technical robustness on a brand-new unseen category
+X_unseen = X_test.iloc[[0]].copy()
+X_unseen['Brand'] = 'Framework'  # Never seen in X_train
+print(f"\nUnseen Brand Prediction (Linear Regression): ${lr_pipe.predict(X_unseen)[0]:.2f}")
+
+# =====================================================================
+# 5. REPEATED HOLD-OUT VALIDATION (STABILITY &amp; OVERFITTING CHECK)
+# =====================================================================
+cv_splitter = ShuffleSplit(n_splits=10, test_size=0.20, random_state=42)
+scoring_metrics = ['neg_mean_absolute_error', 'r2']
+
+cv_results = cross_validate(
+    lr_pipe, X, y, cv=cv_splitter, scoring=scoring_metrics, return_train_score=True
+)
+
+test_mae_scores = -cv_results['test_neg_mean_absolute_error']
+train_r2_mean = cv_results['train_r2'].mean()
+test_r2_mean = cv_results['test_r2'].mean()
+
+print(f"\nRepeated Split Linear Regression MAE: ${test_mae_scores.mean():.2f} +/- ${test_mae_scores.std():.2f}")
+print(f"Generalisation Gap (Train R² - Test R²): {train_r2_mean - test_r2_mean:.4f}")
+
+# =====================================================================
+# 6. RESIDUAL &amp; SEGMENT ERROR DIAGNOSTICS
+# =====================================================================
+y_test_pred = lr_pipe.predict(X_test)
+diagnostics = X_test.copy()
+diagnostics['Actual'] = y_test
+diagnostics['Predicted'] = y_test_pred
+diagnostics['Residual'] = diagnostics['Actual'] - diagnostics['Predicted']  # > 0 means under-prediction
+diagnostics['Abs_Error'] = diagnostics['Residual'].abs()
+
+print("\nError Breakdown by Brand:")
+print(diagnostics.groupby('Brand')[['Abs_Error', 'Residual']].agg(['count', 'mean', 'median']))</code></pre>
+  </section>
+
+</main>
+
+<!-- PlantUML Client-Side Renderer Script -->
+<script>
+  function encode6bit(b) {
+    if (b < 10) return String.fromCharCode(48 + b);
+    b -= 10;
+    if (b < 26) return String.fromCharCode(65 + b);
+    b -= 26;
+    if (b < 26) return String.fromCharCode(97 + b);
+    b -= 26;
+    if (b === 0) return '-';
+    if (b === 1) return '_';
+    return '?';
+  }
+
+  function append3bytes(b1, b2, b3) {
+    const c1 = b1 >> 2;
+    const c2 = ((b1 & 0x3) << 4) | (b2 >> 4);
+    const c3 = ((b2 & 0xF) << 2) | (b3 >> 6);
+    const c4 = b3 & 0x3F;
+    return encode6bit(c1 & 0x3F) + encode6bit(c2 & 0x3F) + encode6bit(c3 & 0x3F) + encode6bit(c4 & 0x3F);
+  }
+
+  function encodePlantUML(text) {
+    const utf8 = new TextEncoder().encode(text);
+    const deflated = pako.deflateRaw(utf8, { level: 9 });
+    let res = "";
+    for (let i = 0; i < deflated.length; i += 3) {
+      if (i + 2 === deflated.length) {
+        res += append3bytes(deflated[i], deflated[i + 1], 0);
+      } else if (i + 1 === deflated.length) {
+        res += append3bytes(deflated[i], 0, 0);
+      } else {
+        res += append3bytes(deflated[i], deflated[i + 1], deflated[i + 2]);
+      }
+    }
+    return res;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('.puml-render').forEach(container => {
+      const code = container.getAttribute('data-puml').trim();
+      const encoded = encodePlantUML(code);
+      const img = document.createElement('img');
+      img.src = `https://www.plantuml.com/plantuml/svg/${encoded}`;
+      img.alt = "PlantUML Diagram";
+      container.appendChild(img);
+    });
+  });
+</script>
+
+<!-- auto-links:footer:start -->
+<section class="mh-related" aria-label="Related notes and backlinks">
+  <div class="mh-related__head">
+    <h2 class="mh-related__title">Related &amp; Referenced In</h2>
+    <span class="mh-related__sub">auto-linked study graph</span>
+  </div>
+  <div class="mh-related__grid">
+    <div class="mh-related__col">
+      <h3>Concepts Covered Here</h3>
+      <div class="mh-related__chips"><span class="mh-related__chip">CDA2C05</span><span class="mh-related__chip">Machine Learning for Decision Making</span><span class="mh-related__chip">Problem Framing</span><span class="mh-related__chip">Defining the Decision First</span><span class="mh-related__chip">The Reliable ML Workflow</span><span class="mh-related__chip">Baseline Modeling</span><span class="mh-related__chip">Decision Tree Models</span><span class="mh-related__chip">Model Scoring</span><span class="mh-related__chip">Error Analysis</span><span class="mh-related__chip">Task Framing</span></div>
+      <h3>References Other Guides</h3>
+      <ul class="mh-related__list"><li class="mh-related__item"><a href="dmba_pattern_discovery_and_predictive_modelling_notes-v2.html"><span class="mh-related__item-title">DMBA Textbook: Foundations, Pattern Discovery, Predictive Modelling &amp; Evaluation (CDA2C02)</span><span class="mh-related__item-terms">Linked via: Decision Trees, Overfitting</span></a></li><li class="mh-related__item"><a href="cmaths_cma1c03_vectors_matrices_quick_cheatsheet.html"><span class="mh-related__item-title">CMATHS (CMA1C03) — Vectors &amp; Matrices Quick Cheatsheet</span><span class="mh-related__item-terms">Linked via: matrix</span></a></li><li class="mh-related__item"><a href="vectors_matrices_the_intuition_guide.html"><span class="mh-related__item-title">Vectors &amp; Matrices: The Intuition Guide</span><span class="mh-related__item-terms">Linked via: Matrices</span></a></li><li class="mh-related__item"><a href="dmba_lab_test_master_notes-v2.html"><span class="mh-related__item-title">DMBA Lab Test Textbook: An Intuitive Guide (E01–E05 &amp; P01–P05)</span><span class="mh-related__item-terms">Linked via: Classification Evaluation, Confusion Matrix</span></a></li></ul>
+    </div>
+    <div class="mh-related__col">
+      <h3>Referenced In (Backlinks)</h3>
+      <p class="mh-related__empty">No other guides link back to this note yet.</p>
+    </div>
+  </div>
+</section>
+<!-- auto-links:footer:end -->
+</body>
+</html>

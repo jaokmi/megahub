@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Data Visualisation Textbook &amp; Interactive Guide</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f8fa;
+    --surface-2: #eff1f5;
+    --card: #ffffff;
+    --border: #dfe3ea;
+    --border-strong: #bfc7d4;
+    --text: #181c24;
+    --text-muted: #4b5563;
+    --text-subtle: #6b7280;
+    --accent: #2563eb;
+    --accent-soft: #e8f0fe;
+    --accent-border: #60a5fa;
+    --good: #0f766e;
+    --good-bg: #e6f7f5;
+    --bad: #be123c;
+    --bad-bg: #fdecef;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --node-bg: #f3f4f6;
+    --node-hover: #e9edf5;
+    --line: #cbd5e1;
+    --code-bg: #f3f4f6;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #14161a;
+    --surface: #1b1e24;
+    --surface-2: #22262e;
+    --card: #181b20;
+    --border: #2b303b;
+    --border-strong: #3e4554;
+    --text: #eceff4;
+    --text-muted: #a6b0c0;
+    --text-subtle: #7a8496;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --accent-border: #60a5fa;
+    --good: #2dd4bf;
+    --good-bg: rgba(45, 212, 191, 0.12);
+    --bad: #fb7185;
+    --bad-bg: rgba(251, 113, 133, 0.12);
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, 0.12);
+    --node-bg: #20242c;
+    --node-hover: #282d37;
+    --line: #3b4252;
+    --code-bg: #111317;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 18px 44px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.81rem;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-btn.active {
+    background: var(--card);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+
+  .theme-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 7px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .theme-btn:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.18s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Tree Diagram */
+  .tree-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 16px 16px;
+    margin-bottom: 16px;
+  }
+
+  .tree-wrap { width: 100%; overflow-x: auto; }
+
+  .tree-svg {
+    display: block;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    height: auto;
+  }
+
+  .svg-node { cursor: pointer; }
+
+  .svg-node rect {
+    fill: var(--node-bg);
+    stroke: var(--border);
+    stroke-width: 1.4;
+    transition: fill 0.16s ease, stroke 0.16s ease, stroke-width 0.16s ease;
+  }
+
+  .svg-node:hover rect {
+    fill: var(--node-hover);
+    stroke: var(--border-strong);
+  }
+
+  .svg-node.active rect {
+    fill: var(--accent-soft);
+    stroke: var(--accent-border);
+    stroke-width: 2;
+  }
+
+  .svg-node .node-title {
+    fill: var(--text);
+    font-size: 13.5px;
+    font-weight: 650;
+    font-family: var(--font-sans);
+  }
+
+  .svg-node .node-sub {
+    fill: var(--text-muted);
+    font-size: 11px;
+    font-family: var(--font-mono);
+  }
+
+  .root-box rect {
+    fill: var(--surface);
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+  }
+
+  .branch-line {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+    transition: stroke 0.18s ease, stroke-width 0.18s ease;
+  }
+
+  .branch-line.active {
+    stroke: var(--accent);
+    stroke-width: 2.2;
+    stroke-dasharray: none;
+  }
+
+  /* Detail Panel */
+  .detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .detail-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 0 0 3px;
+  }
+
+  .detail-title {
+    margin: 0;
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pager-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .pager-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .pager-count {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    min-width: 38px;
+    text-align: center;
+  }
+
+  /* Textbook Callout */
+  .def-box {
+    background: var(--card);
+    border-left: 3.5px solid var(--accent);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 13px 16px;
+    margin-bottom: 14px;
+    font-size: 0.91rem;
+  }
+
+  .def-box strong {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .example-strip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 12px;
+    margin-top: 9px;
+    font-size: 0.83rem;
+    color: var(--text);
+  }
+
+  .example-strip em {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 680px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .subcard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+
+  .subcard h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 550;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .pill-link {
+    cursor: pointer;
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+    transition: transform 0.12s ease;
+  }
+
+  .pill-link:hover { transform: translateY(-1px); }
+
+  .encoding-val {
+    font-size: 0.98rem;
+    font-weight: 650;
+    margin: 0 0 4px;
+  }
+
+  .encoding-note {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .bullet-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.87rem;
+  }
+
+  .bullet-list li { margin-bottom: 7px; }
+  .bullet-list li:last-child { margin-bottom: 0; }
+
+  /* Principles Explorer */
+  .pillar-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .pillar-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 460px) {
+    .pillar-nav { grid-template-columns: 1fr; }
+  }
+
+  .pillar-btn {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .pillar-btn:hover {
+    background: var(--surface);
+    border-color: var(--border-strong);
+  }
+
+  .pillar-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+
+  .pillar-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+
+  .pillar-name {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .note-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 680px) {
+    .note-grid { grid-template-columns: 1fr; }
+  }
+
+  .note-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 15px;
+  }
+
+  .note-item h4 {
+    margin: 0 0 5px;
+    font-size: 0.92rem;
+    font-weight: 650;
+    color: var(--text);
+  }
+
+  .note-item p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* Visual Demos */
+  .demo-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .demo-box h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .swatch-group { margin-bottom: 10px; }
+  .swatch-group:last-child { margin-bottom: 0; }
+
+  .swatch-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .swatches {
+    display: flex;
+    gap: 5px;
+    height: 22px;
+  }
+
+  .swatch { flex: 1; border-radius: 5px; }
+
+  .rank-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 0.83rem;
+  }
+
+  .rank-row:last-child { margin-bottom: 0; }
+
+  .rank-label {
+    width: 185px;
+    flex-shrink: 0;
+    color: var(--text);
+    font-weight: 550;
+  }
+
+  .rank-bar-bg {
+    flex: 1;
+    height: 10px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .rank-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+
+  .rank-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    width: 68px;
+    text-align: right;
+  }
+
+  .compare-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .compare-split { grid-template-columns: 1fr; }
+  }
+
+  .do-box, .avoid-box {
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+
+  .do-box {
+    background: var(--good-bg);
+    border: 1px solid rgba(45, 212, 191, 0.25);
+  }
+
+  .avoid-box {
+    background: var(--bad-bg);
+    border: 1px solid rgba(251, 113, 133, 0.25);
+  }
+
+  .badge-good {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--good);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .badge-bad {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--bad);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .pyr-tier {
+    border-radius: 8px;
+    padding: 9px 14px;
+    text-align: center;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.83rem;
+  }
+
+  .pyr-tier strong { display: block; font-size: 0.86rem; }
+  .pyr-tier span { color: var(--text-muted); font-size: 0.79rem; }
+
+  .gestalt-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 720px) {
+    .gestalt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .gestalt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .gestalt-card svg { display: block; margin: 0 auto 6px; }
+  .gestalt-card strong { display: block; font-size: 0.81rem; }
+  .gestalt-card span { font-size: 0.75rem; color: var(--text-muted); }
+
+  .line-demo { display: grid; gap: 9px; }
+
+  .line-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.83rem;
+  }
+
+  .line-sample { width: 90px; flex-shrink: 0; }
+
+  /* Reference & Checklist */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .ref-table th, .ref-table td {
+    text-align: left;
+    padding: 11px 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .ref-table th {
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .ref-table tr:last-child td { border-bottom: none; }
+
+  .checklist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .progress-pill {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .check-list { display: grid; gap: 8px; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .check-item:hover { border-color: var(--border-strong); }
+  .check-item.done { opacity: 0.72; background: var(--surface); }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.8px solid var(--border-strong);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .check-item.done .check-box {
+    background: var(--good);
+    border-color: var(--good);
+  }
+
+  .check-text strong { display: block; font-size: 0.87rem; }
+  .check-item.done .check-text strong { text-decoration: line-through; }
+  .check-text span { display: block; font-size: 0.81rem; color: var(--text-muted); }
+
+  /* Build Examples Tab */
+  .tool-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tool-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tool-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+  .tool-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-top: 10px;
+  }
+
+  .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .copy-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  pre {
+    margin: 0;
+    padding: 13px 14px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .step-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.88rem;
+  }
+
+  .step-list li { margin-bottom: 8px; }
+  .step-list li:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Data Visualisation Study Guide</h1>
+      <p>Textbook Notes &middot; Goals &times; Principles &times; Build Examples</p>
+    </div>
+    <div class="controls">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="goals" type="button">1. Goal Tree</button>
+        <button class="tab-btn" data-tab="principles" type="button">2. Principles</button>
+        <button class="tab-btn" data-tab="reference" type="button">3. Checklist</button>
+        <button class="tab-btn" data-tab="examples" type="button">4. Build Examples</button>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button">Light Mode</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: GOAL TREE -->
+  <section id="view-goals" class="view active">
+    <div class="tree-card">
+      <div class="tree-wrap">
+        <svg class="tree-svg" viewBox="0 0 760 275" aria-label="Analytical goal decision tree">
+          <path id="path-0" class="branch-line" d="M380,68 L380,92 L135,92 L135,112" />
+          <path id="path-1" class="branch-line" d="M380,68 L380,112" />
+          <path id="path-2" class="branch-line" d="M380,68 L380,92 L625,92 L625,112" />
+          <path id="path-3" class="branch-line" d="M380,68 L380,92 L255,92 L255,198" />
+          <path id="path-4" class="branch-line" d="M380,68 L380,92 L505,92 L505,198" />
+
+          <g class="root-box">
+            <rect x="205" y="10" width="350" height="58" rx="29" />
+            <text x="380" y="35" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="650">What question are you trying to answer?</text>
+            <text x="380" y="53" text-anchor="middle" fill="var(--text-muted)" font-size="11.5" font-family="ui-monospace, monospace">click a branch to see charts, examples &amp; rules</text>
+          </g>
+
+          <g class="svg-node" data-goal="0" transform="translate(35, 114)">
+            <rect width="200" height="56" rx="28" />
+            <text class="node-title" x="100" y="25" text-anchor="middle">Comparison</text>
+            <text class="node-sub" x="100" y="42" text-anchor="middle">Which is bigger?</text>
+          </g>
+
+          <g class="svg-node" data-goal="1" transform="translate(280, 114)">
+            <rect width="200" height="56" rx="28" />
+            <text class="node-title" x="100" y="25" text-anchor="middle">Trend over Time</text>
+            <text class="node-sub" x="100" y="42" text-anchor="middle">How did it change?</text>
+          </g>
+
+          <g class="svg-node" data-goal="2" transform="translate(525, 114)">
+            <rect width="200" height="56" rx="28" />
+            <text class="node-title" x="100" y="25" text-anchor="middle">Distribution</text>
+            <text class="node-sub" x="100" y="42" text-anchor="middle">How are values spread?</text>
+          </g>
+
+          <g class="svg-node" data-goal="3" transform="translate(155, 200)">
+            <rect width="200" height="56" rx="28" />
+            <text class="node-title" x="100" y="25" text-anchor="middle">Relationship</text>
+            <text class="node-sub" x="100" y="42" text-anchor="middle">Are two things linked?</text>
+          </g>
+
+          <g class="svg-node" data-goal="4" transform="translate(405, 200)">
+            <rect width="200" height="56" rx="28" />
+            <text class="node-title" x="100" y="25" text-anchor="middle">Composition</text>
+            <text class="node-sub" x="100" y="42" text-anchor="middle">What makes up the whole?</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="detail-panel" id="goalDetail"></div>
+  </section>
+
+  <!-- VIEW 2: DESIGN PRINCIPLES -->
+  <section id="view-principles" class="view">
+    <div class="pillar-nav" id="pillarNav"></div>
+    <div class="detail-panel" id="pillarDetail"></div>
+  </section>
+
+  <!-- VIEW 3: REFERENCE & CHECKLIST -->
+  <section id="view-reference" class="view">
+    <div class="detail-panel" style="margin-bottom: 16px;">
+      <p class="eyebrow">Chapter Summary Table</p>
+      <h2 class="detail-title" style="margin-bottom: 14px;">Good Habits vs. Common Mistakes</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th style="width: 18%;">Topic</th>
+            <th style="width: 41%;">Good Practice</th>
+            <th style="width: 41%;">Common Mistake</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Color</strong></td>
+            <td>Keep most of the chart neutral gray. Use 1 or 2 bright colors only for the data you want to highlight.</td>
+            <td>Using a different bright color for every bar, or pairing red and green together.</td>
+          </tr>
+          <tr>
+            <td><strong>Lines &amp; Grids</strong></td>
+            <td>Use thin, light-gray gridlines. Make the main data line thicker, and use dashed lines for goals or averages.</td>
+            <td>Drawing thick black boxes around charts, dark gridlines, 3D bars, or heavy shadows.</td>
+          </tr>
+          <tr>
+            <td><strong>Text &amp; Titles</strong></td>
+            <td>Write titles that state the main finding. Put labels directly next to bars or line ends.</td>
+            <td>Using plain titles like "Sales Chart", tilting axis text sideways, or forcing readers to hunt for a legend.</td>
+          </tr>
+          <tr>
+            <td><strong>Layout</strong></td>
+            <td>Leave blank space between sections so the eye can rest. Keep each dashboard view to 3&ndash;5 charts.</td>
+            <td>Squeezing 10+ charts onto one screen with thick borders around every box.</td>
+          </tr>
+          <tr>
+            <td><strong>Honesty</strong></td>
+            <td>Start bar chart axes at zero. Sort bars from highest to lowest value.</td>
+            <td>Cutting off the bottom of a bar chart, using tricky dual axes, or making pie charts with 6+ slices.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="detail-panel">
+      <div class="checklist-header">
+        <div>
+          <p class="eyebrow">Before You Submit or Present</p>
+          <h2 class="detail-title">8-Point Chart &amp; Dashboard Checklist</h2>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="progress-pill" id="checkProgress">0 / 8 checked</span>
+          <button class="pager-btn" id="resetChecks" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="check-list" id="checklistContainer"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: BUILD EXAMPLES -->
+  <section id="view-examples" class="view">
+    <div class="tool-switch" id="exampleNav"></div>
+    <div class="detail-panel" id="exampleDetail"></div>
+  </section>
+</div>
+
+<script>
+  const GOALS = [
+    {
+      id: 0,
+      name: "Comparison",
+      definition: "Comparison charts show how different groups or categories measure up against each other so the reader can immediately see which is highest, lowest, or closest to a target.",
+      example: "Comparing total monthly sales across 5 retail store branches to see which branch performed best.",
+      charts: ["Horizontal Bar Chart", "Vertical Bar Chart", "Dot Plot", "Slope Chart"],
+      encoding: "Length and Position on a Shared Line",
+      encodingNote: "Our eyes are best at comparing lengths that start from the exact same baseline. This makes bar charts the most accurate choice for comparisons.",
+      guardrails: [
+        "Always start bar charts at zero. If you cut off the bottom of the axis, a small 5% gap can look twice as big as it really is.",
+        "Sort bars from highest to lowest (not A to Z) so the ranking is obvious at a glance.",
+        "Use horizontal bars when category names are long so readers do not have to tilt their heads to read rotated labels."
+      ],
+      principles: [
+        { id: 0, label: "Ch. 1: Visual Hierarchy" },
+        { id: 1, label: "Ch. 2: Color Rules" },
+        { id: 5, label: "Ch. 6: Honesty & Layout" }
+      ]
+    },
+    {
+      id: 1,
+      name: "Trend over Time",
+      definition: "Trend charts track how one or more numbers change across continuous time (days, months, or years), helping the reader spot growth, drops, or repeating seasonal patterns.",
+      example: "Tracking weekly website visitors from January to December to see if a marketing campaign caused a lasting jump.",
+      charts: ["Line Chart", "Area Chart", "Sparklines", "Small Multiples"],
+      encoding: "Position and Slope (Angle of Change)",
+      encodingNote: "Connecting points with a line helps the brain read the direction and speed of change immediately.",
+      guardrails: [
+        "Keep a single line chart to 4 lines or fewer. If you have more, highlight 1 main line in color and turn the rest light gray, or split them into separate mini-charts.",
+        "Put each line's name directly at the right end of the line instead of using a separate legend box.",
+        "Unlike bar charts, line charts do not always have to start at zero if small ups and downs matter—just make the y-axis scale clear."
+      ],
+      principles: [
+        { id: 2, label: "Ch. 3: Decluttering" },
+        { id: 3, label: "Ch. 4: Grouping (Gestalt)" },
+        { id: 4, label: "Ch. 5: Text & Lines" }
+      ]
+    },
+    {
+      id: 2,
+      name: "Distribution",
+      definition: "Distribution charts show how individual values are spread out across a range. They reveal clusters, gaps, and extreme outliers that a single average (mean) would hide.",
+      example: "Plotting hospital stay lengths for 500 patients to see if most stay 2–3 days while a few rare cases stay over 20 days.",
+      charts: ["Histogram", "Box Plot", "Strip / Beeswarm Plot", "Violin Plot"],
+      encoding: "Position and Density (Crowding)",
+      encodingNote: "Shows where most of the data piles up and whether the spread is balanced or lopsided (skewed).",
+      guardrails: [
+        "Try a few different bin widths in a histogram. Bars that are too wide hide details; bars that are too narrow look messy.",
+        "Mark the median or target value with a thin dashed vertical line so the reader has a clear reference point.",
+        "In dot/strip plots, make points slightly transparent so overlapping dots do not hide how dense a cluster is."
+      ],
+      principles: [
+        { id: 0, label: "Ch. 1: Visual Hierarchy" },
+        { id: 1, label: "Ch. 2: Color Rules" },
+        { id: 4, label: "Ch. 5: Text & Lines" }
+      ]
+    },
+    {
+      id: 3,
+      name: "Relationship",
+      definition: "Relationship charts plot two numeric variables at the same time to check whether they move together (correlation), form distinct groups, or contain unusual exceptions.",
+      example: "Plotting study hours (x-axis) against exam scores (y-axis) to see if more study time generally leads to higher marks.",
+      charts: ["Scatter Plot", "Bubble Chart", "Heatmap", "Connected Scatter Plot"],
+      encoding: "2D Position (X and Y) and Color Darkness",
+      encodingNote: "Each dot represents one item placed by two values at once, making patterns and outliers easy to spot.",
+      guardrails: [
+        "When lots of dots pile on top of each other, lower the dot opacity (transparency) so denser areas look darker.",
+        "Add a light trendline or dashed average lines (quadrants) to help the reader interpret what 'high' and 'low' mean.",
+        "In bubble charts, size each bubble by its area (not its width/radius), or big numbers will look far too huge."
+      ],
+      principles: [
+        { id: 1, label: "Ch. 2: Color Rules" },
+        { id: 2, label: "Ch. 3: Decluttering" },
+        { id: 3, label: "Ch. 4: Grouping (Gestalt)" }
+      ]
+    },
+    {
+      id: 4,
+      name: "Composition",
+      definition: "Composition charts break a single total (100%) into its parts so the reader can see each slice's share of the whole.",
+      example: "Showing how a company's annual budget is split across Salaries (55%), Operations (25%), Marketing (12%), and R&D (8%).",
+      charts: ["100% Stacked Bar", "Treemap", "Waffle Chart", "Waterfall Chart"],
+      encoding: "Area and Proportion",
+      encodingNote: "Humans are weaker at judging areas and pie angles than bar lengths, so keep part-to-whole charts simple with few categories.",
+      guardrails: [
+        "Avoid pie charts with more than 3 or 4 slices. If you use one, start the biggest slice at 12 o'clock and go clockwise.",
+        "In a stacked bar chart, place the most important category at the bottom (baseline) so it is easy to compare across bars.",
+        "Use a waterfall chart when you need to show how positive additions and negative subtractions lead to a final total."
+      ],
+      principles: [
+        { id: 0, label: "Ch. 1: Visual Hierarchy" },
+        { id: 1, label: "Ch. 2: Color Rules" },
+        { id: 5, label: "Ch. 6: Honesty & Layout" }
+      ]
+    }
+  ];
+
+  const PRINCIPLES = [
+    {
+      id: 0,
+      num: "Chapter 1",
+      name: "Visual Hierarchy & Instant Cues",
+      definition: "Visual hierarchy is the order in which a viewer's eyes notice things on a page. Before we even start reading words, our brain automatically spots differences in position, length, size, brightness, and color (called preattentive attributes).",
+      notes: [
+        {
+          title: "1. Accuracy of Visual Cues",
+          body: "Not all shapes are equally easy to read. People judge aligned lengths (bars) very accurately, but struggle to estimate exact differences in circle areas, pie angles, or shades of color.",
+          example: "Use a bar chart—not a bubble chart—when exact numbers matter."
+        },
+        {
+          title: "2. Natural Eye Path (Z / F Pattern)",
+          body: "Most readers scan a dashboard starting at the top-left, moving across to the top-right, and then working downward.",
+          example: "Place your most important summary number (like Total Revenue) in the top-left corner."
+        },
+        {
+          title: "3. Size and Contrast Show Importance",
+          body: "Larger charts and darker, higher-contrast elements naturally feel more important than smaller, lighter ones.",
+          example: "Make your main trend chart take up 60% of the row, and keep a supporting breakdown smaller beside it."
+        },
+        {
+          title: "4. Highlight One Thing at a Time",
+          body: "If every bar, number, and title is bold and bright, nothing stands out. Decide the single main takeaway first.",
+          example: "Bold only the winning category's label and value instead of bolding every single label."
+        }
+      ],
+      demoType: "precision",
+      doText: "Use bar length for accurate comparisons and anchor the biggest takeaway at the top-left.",
+      avoidText: "Making every chart the same size and brightness, or using pie angles for close comparisons.",
+      relatedGoals: [0, 2, 4]
+    },
+    {
+      id: 1,
+      num: "Chapter 2",
+      name: "Color Rules & Hierarchy",
+      definition: "In data visualisation, color is a highlighter—not wallpaper. Every color on a chart should have a clear job, such as pointing out a key category or showing low-to-high values.",
+      notes: [
+        {
+          title: "1. The Gray-First Rule",
+          body: "Start by making 80–90% of your chart neutral gray (axes, labels, and background bars). Then add 1 or 2 bright accent colors only to the data point you want people to notice.",
+          example: "In a 6-bar chart of store branches, color 5 bars light gray and only the underperforming branch dark blue."
+        },
+        {
+          title: "2. Categorical Palettes (Distinct Groups)",
+          body: "Use separate colors for unrelated groups, but stop at 5 or 6 colors max. Too many colors overwhelm memory.",
+          example: "Show the top 4 product categories in distinct colors and combine the remaining 7 into one gray 'Other' bar."
+        },
+        {
+          title: "3. Sequential vs. Diverging Palettes",
+          body: "Use one color going from light to dark (sequential) for numbers going from low to high. Use two colors meeting at a neutral middle (diverging) when there is a meaningful center like zero.",
+          example: "Sequential: 0% to 100% attendance (light blue to dark blue). Diverging: Profit vs. Loss (orange to gray to blue)."
+        },
+        {
+          title: "4. Design for Colorblindness",
+          body: "About 1 in 12 men have red-green colorblindness, making red and green look muddy and identical.",
+          example: "Use blue vs. orange (or teal vs. purple) instead of green vs. red, and add text labels like '+12%' or '-4%'."
+        }
+      ],
+      demoType: "color",
+      doText: "Make context gray, highlight one story in a strong color, and use blue/orange instead of red/green.",
+      avoidText: "Default rainbow bar charts or using different colors for the same category on different charts.",
+      relatedGoals: [0, 2, 3, 4]
+    },
+    {
+      id: 2,
+      num: "Chapter 3",
+      name: "Decluttering (Data-Ink Ratio)",
+      definition: "The data-ink ratio (introduced by Edward Tufte) is the share of ink on a chart that actually shows data, compared to extra decoration. Removing clutter lowers mental effort so the message is read faster.",
+      notes: [
+        {
+          title: "1. Remove Decoration ('Chartjunk')",
+          body: "Delete heavy outer borders, shaded plot backgrounds, 3D effects, and drop shadows. None of them add information.",
+          example: "Turning off the gray box border and 3D tilt on an Excel bar chart immediately makes bar heights easier to compare."
+        },
+        {
+          title: "2. Push Gridlines into the Background",
+          body: "Gridlines should quietly help the eye trace values without competing with the data. Make them thin and very light gray—or delete them if you label the bars directly.",
+          example: "If every bar already has '$42K' printed at its tip, you can remove both the y-axis and the gridlines."
+        },
+        {
+          title: "3. Label Directly Instead of Using Legends",
+          body: "Separate legends force the reader's eyes to jump back and forth between the chart and the key.",
+          example: "Write 'Online' and 'In-Store' right at the end of their two lines, in the same color as each line."
+        },
+        {
+          title: "4. Shorten Long Numbers",
+          body: "Extra zeros and decimals slow down reading without helping decisions.",
+          example: "Write '$1.4M' instead of '$1,420,000.00' on chart axes."
+        }
+      ],
+      demoType: "declutter",
+      doText: "Keep only what helps read the data: clean bars/lines, direct labels, and rounded numbers.",
+      avoidText: "Dark grid boxes, 3D charts, separate legends for 2–3 series, and overly precise decimal places.",
+      relatedGoals: [1, 3]
+    },
+    {
+      id: 3,
+      num: "Chapter 4",
+      name: "Grouping Rules (Gestalt Principles)",
+      definition: "Gestalt principles describe how the human brain naturally groups visual items together. Using them lets you organize a clean dashboard without drawing heavy boxes around everything.",
+      notes: [
+        {
+          title: "1. Proximity (Closeness)",
+          body: "Things placed close together look like they belong together; things spaced far apart look separate.",
+          example: "Place a chart title tightly above its chart (6px gap), and leave a wide blank gap (28px) before the next chart."
+        },
+        {
+          title: "2. Similarity (Matching Style)",
+          body: "Items that share the same color, shape, or font are automatically treated as the same group.",
+          example: "If 'Asia-Pacific' is blue in Chart 1, keep 'Asia-Pacific' blue in Charts 2 and 3 so readers link them instantly."
+        },
+        {
+          title: "3. Enclosure (Light Containers)",
+          body: "Putting a soft background tint or thin border around items signals that they form one unit.",
+          example: "Wrap top-row KPI cards or a sidebar filter panel in a subtle light card."
+        },
+        {
+          title: "4. Connection (Linking Lines)",
+          body: "Drawing a line between points creates the strongest possible link—even stronger than matching colors.",
+          example: "Use a line chart (not disconnected dots) when showing monthly progress so the path over time is unmistakable."
+        }
+      ],
+      demoType: "gestalt",
+      doText: "Use consistent spacing and matching colors across charts to organize your dashboard cleanly.",
+      avoidText: "Drawing heavy black borders around every widget or changing category colors from chart to chart.",
+      relatedGoals: [1, 3]
+    },
+    {
+      id: 4,
+      num: "Chapter 5",
+      name: "Typography, Lines & Whitespace",
+      definition: "Clear text, purposeful line styles, and breathing room turn a raw graph into an explanation. A good chart should still make sense even if you aren't in the room to present it.",
+      notes: [
+        {
+          title: "1. Write Takeaway Titles",
+          body: "Do not just name the columns in your dataset. State the main finding in the title, and put the neutral description in a smaller subtitle.",
+          example: "Title: 'Q3 revenue fell 18% after shipping delays' | Subtitle: 'Monthly revenue ($M), Jan–Dec 2025'."
+        },
+        {
+          title: "2. Simple Font Hierarchy",
+          body: "Use one clean sans-serif font (like Inter, Arial, or Segoe UI). Create levels using size, weight, and shade of gray—not different fonts.",
+          example: "Bold dark text for titles/KPIs, regular medium-gray for axis labels, small light-gray for data sources."
+        },
+        {
+          title: "3. Meaningful Line Weights",
+          body: "Line thickness and style tell the reader what is primary data and what is only reference context.",
+          example: "Thick solid line (2.5–3px) for this year, thin gray line for last year, dashed line for the target."
+        },
+        {
+          title: "4. Keep Text Horizontal & Leave Whitespace",
+          body: "Sideways or diagonal text slows down reading, and empty space keeps a dashboard from feeling cramped.",
+          example: "If x-axis labels overlap, switch to a horizontal bar chart instead of tilting text at 45°."
+        }
+      ],
+      demoType: "lines",
+      doText: "Lead with an insight title, keep all text horizontal, and use dashed lines for targets or averages.",
+      avoidText: "Generic titles like 'Chart 1', rotated 90° labels, or making target lines look identical to actual data.",
+      relatedGoals: [1, 2]
+    },
+    {
+      id: 5,
+      num: "Chapter 6",
+      name: "Chart Honesty & Dashboard Layout",
+      definition: "Good visualisations never trick the reader. Honest scales build trust, and a top-to-bottom dashboard flow lets busy readers grasp the headline first and inspect details only if needed.",
+      notes: [
+        {
+          title: "1. Zero Baselines for Bar Charts",
+          body: "Bars represent numbers by their full length from zero. Starting at 80 instead of 0 makes 85 look three times taller than 82.",
+          example: "If customer satisfaction moved from 88% to 92%, start bars at 0%—or switch to a line/dot chart if you want to zoom in."
+        },
+        {
+          title: "2. Sort Categories With Purpose",
+          body: "Unless readers are looking up a specific name (like a country directory), alphabetical order hides the real story.",
+          example: "Sort a bar chart of 'Top Expense Categories' from largest spend at the top to smallest at the bottom."
+        },
+        {
+          title: "3. The Inverted Pyramid Layout",
+          body: "Organize dashboards from big picture to fine detail: Top = KPIs ('What happened?'), Middle = Charts ('Why/Where?'), Bottom = Table ('Exact records').",
+          example: "Top: 3 KPI cards. Middle: Sales trend + Regional bar chart. Bottom: Top 10 orders table."
+        },
+        {
+          title: "4. Stick to 3–5 Visuals Per View",
+          body: "A screen packed with 12 charts overwhelms the reader. Group extra views into separate tabs or pages.",
+          example: "Split a company report into 'Executive Overview' (4 charts) and 'Product Deep-Dive' (4 charts)."
+        }
+      ],
+      demoType: "pyramid",
+      doText: "Start bar charts at 0, sort by value, and flow from KPIs at the top to detailed tables at the bottom.",
+      avoidText: "Cut-off bar axes, confusing dual-axis charts with two scales, or crowding 10+ charts onto one page.",
+      relatedGoals: [0, 4]
+    }
+  ];
+
+  const CHECKLIST = [
+    { title: "Takeaway title", desc: "Does the title state the key finding instead of just naming the data columns?" },
+    { title: "Gray-first color restraint", desc: "Is 80–90% of the chart neutral gray, with only 1–2 accent colors for focus?" },
+    { title: "Colorblind-safe palette", desc: "Did you avoid relying only on red vs. green and check text readability?" },
+    { title: "Zero baseline on bar charts", desc: "Do all bar and column charts start cleanly at 0?" },
+    { title: "Sorted categories", desc: "Are bars ordered from highest to lowest (or natural time order) instead of A–Z?" },
+    { title: "Clutter removed", desc: "Did you remove heavy outer boxes, 3D effects, dark gridlines, and unnecessary legends?" },
+    { title: "Horizontal text only", desc: "Is every label easy to read horizontally without tilting your head?" },
+    { title: "Top-to-bottom dashboard flow", desc: "Are KPIs at the top-left, trend/comparison charts in the middle, and tables at the bottom?" }
+  ];
+
+  const BUILD_EXAMPLES = [
+    {
+      id: "matplotlib",
+      label: "Python: Matplotlib / Seaborn",
+      eyebrow: "Python Build Reference",
+      title: "Clean, Gray-First Bar Chart Template",
+      intro: "Default Matplotlib charts come with heavy black box borders, rainbow colors, and generic titles. This textbook template applies the core design principles in about 25 lines: sorted horizontal bars, gray-first highlighting, direct labels, and a takeaway title.",
+      highlights: [
+        "Removes the top, right, and bottom spines (borders) to raise the data-ink ratio.",
+        "Sorts bars ascending so the largest value sits at the top of a horizontal bar chart.",
+        "Colors all context bars muted gray (#cbd5e1) and highlights only the focal bar in blue (#2563eb).",
+        "Prints values directly next to each bar and hides the redundant x-axis."
+      ],
+      codeTitle: "clean_bar_chart.py",
+      code: `import matplotlib.pyplot as plt
+import pandas as pd
+
+# 1. Sample data, sorted so the largest bar sits at the top
+df = pd.DataFrame({
+    "Branch": ["Tampines", "Jurong", "Orchard", "Woodlands", "Bugis"],
+    "Sales_K": [142, 98, 115, 84, 108]
+}).sort_values("Sales_K", ascending=True)
+
+# 2. Gray-first color rule: highlight only the top branch
+colors = ["#2563eb" if b == "Tampines" else "#cbd5e1" for b in df["Branch"]]
+
+fig, ax = plt.subplots(figsize=(7.5, 4.2))
+bars = ax.barh(df["Branch"], df["Sales_K"], color=colors, height=0.62)
+
+# 3. Direct data labels (no need for gridlines or x-axis)
+for bar in bars:
+    w = bar.get_width()
+    ax.text(w + 2.5, bar.get_y() + bar.get_height()/2,
+            f"\${w:.0f}K", va="center", fontsize=10, color="#334155")
+
+# 4. Declutter: remove chart borders and x-axis ticks
+for spine in ["top", "right", "bottom"]:
+    ax.spines[spine].set_visible(False)
+ax.spines["left"].set_color("#94a3b8")
+ax.xaxis.set_visible(False)
+ax.tick_params(axis="y", length=0, labelsize=10.5)
+
+# 5. Takeaway title + muted subtitle
+ax.set_title("Tampines led Q3 sales, beating the next branch by 23%",
+             loc="left", fontsize=12.5, fontweight="bold", pad=22)
+fig.text(0.125, 0.90, "Total branch revenue (\$ thousands), Q3 2026",
+         fontsize=9.5, color="#64748b")
+
+plt.tight_layout()
+plt.show()`
+    },
+    {
+      id: "linechart",
+      label: "Python: Highlighted Line Chart",
+      eyebrow: "Python Build Reference",
+      title: "Trend Chart with Direct End Labels & Target Line",
+      intro: "When comparing multiple time trends, a legend forces the reader to bounce back and forth. This example uses one thick accent line for the main series, thin gray lines for peers, a dashed target line, and direct labels at the right edge.",
+      highlights: [
+        "Thick solid blue line (2.8px) for the main product; thin gray lines (1.5px) for comparison.",
+        "Dashed horizontal reference line clearly marks the monthly goal.",
+        "Direct text labels placed at the final month eliminate the legend completely.",
+        "Subtle light-gray horizontal gridlines only—no vertical clutter."
+      ],
+      codeTitle: "clean_line_chart.py",
+      code: `import matplotlib.pyplot as plt
+
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+product_a = [42, 46, 51, 58, 63, 71]   # Focus series
+product_b = [48, 47, 49, 46, 48, 50]   # Context series
+target = 60
+
+fig, ax = plt.subplots(figsize=(7.5, 4.2))
+
+# 1. Line weight hierarchy: thick accent vs. thin muted gray
+ax.plot(months, product_b, color="#94a3b8", linewidth=1.6)
+ax.plot(months, product_a, color="#2563eb", linewidth=2.8, marker="o", markersize=4.5)
+
+# 2. Dashed benchmark / target line
+ax.axhline(target, color="#d97706", linestyle="--", linewidth=1.4)
+ax.text(0, target + 1.5, "Monthly Goal (60K)", color="#b45309", fontsize=9)
+
+# 3. Direct end-of-line labels instead of a legend
+ax.text(5.12, product_a[-1], "Product A (71K)", color="#2563eb",
+        fontweight="bold", va="center", fontsize=10)
+ax.text(5.12, product_b[-1], "Product B (50K)", color="#64748b",
+        va="center", fontsize=9.5)
+
+# 4. Clean axes and subtle horizontal gridlines
+ax.set_xlim(-0.2, 6.2)
+ax.set_ylim(0, 82)
+ax.grid(axis="y", color="#e2e8f0", linewidth=0.8)
+for spine in ["top", "right"]:
+    ax.spines[spine].set_visible(False)
+
+ax.set_title("Product A crossed the 60K monthly goal in May",
+             loc="left", fontsize=12.5, fontweight="bold", pad=14)
+plt.tight_layout()
+plt.show()`
+    },
+    {
+      id: "tableau",
+      label: "Tableau: Clean Dashboard Defaults",
+      eyebrow: "Tableau Build Reference",
+      title: "Step-by-Step Styling Defaults for Tableau",
+      intro: "Tableau's default settings include extra gridlines, row dividers, and loud color palettes. Running through these six formatting defaults before publishing makes any workbook look clean and executive-ready.",
+      highlights: [
+        "Set your workbook font once under Format > Workbook so every sheet matches.",
+        "Use a calculated field (e.g., IF [Category] = 'Focus' THEN 'Highlight' ELSE 'Other' END) to apply the Gray-First rule.",
+        "Turn off default Row/Column Dividers and Zero Lines when they add visual noise.",
+        "Keep tooltips short and conversational—write full sentences instead of raw field lists."
+      ],
+      tableauSteps: [
+        {
+          step: "1. Set One Global Font (Typography)",
+          detail: "Go to Format → Workbook. Set 'All' to a clean sans-serif font (e.g., Tableau Book, Arial, or Segoe UI) in dark charcoal (#1F2937) instead of pure black."
+        },
+        {
+          step: "2. Apply the Gray-First Rule (Color)",
+          detail: "Create a boolean calculated field such as [Branch] = 'Tampines'. Drag it to Color: assign True to your accent color (#2563EB) and False to soft gray (#CBD5E1)."
+        },
+        {
+          step: "3. Strip Unnecessary Lines (Decluttering)",
+          detail: "Right-click the view → Format → Lines & Borders. Set Grid Lines to very light gray (or None if using direct mark labels) and turn off Row/Column Dividers."
+        },
+        {
+          step: "4. Write Takeaway Sheet Titles",
+          detail: "Double-click the sheet title. Line 1 (Bold, 14pt): State the insight. Line 2 (Regular, 10pt, muted gray): State the metric, unit, and date range."
+        },
+        {
+          step: "5. Build an Inverted Pyramid Layout",
+          detail: "Use Horizontal and Vertical layout containers with 16–20px outer padding. Place KPI BANs (Big Ass Numbers) across the top, 2–3 diagnostic charts in the middle, and a compact detail table at the bottom."
+        },
+        {
+          step: "6. Clean Up Tooltips",
+          detail: "Click Tooltip on the Marks card and rewrite raw pairs into a clear sentence: '<Branch> generated <SUM(Sales)> in Q3 (<% of Total> of company revenue).'"
+        }
+      ]
+    }
+  ];
+
+  let activeGoal = 0;
+  let activePillar = 0;
+  let activeExample = 0;
+  const checkedState = new Array(CHECKLIST.length).fill(false);
+
+  // Tab switching
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const views = {
+    goals: document.getElementById("view-goals"),
+    principles: document.getElementById("view-principles"),
+    reference: document.getElementById("view-reference"),
+    examples: document.getElementById("view-examples")
+  };
+
+  function switchTab(tabName) {
+    tabBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabName));
+    Object.entries(views).forEach(([key, el]) => el.classList.toggle("active", key === tabName));
+  }
+
+  tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+
+  // Theme toggle
+  const themeBtn = document.getElementById("themeToggle");
+  themeBtn.addEventListener("click", () => {
+    const html = document.documentElement;
+    const isDark = html.getAttribute("data-theme") === "dark";
+    html.setAttribute("data-theme", isDark ? "light" : "dark");
+    themeBtn.textContent = isDark ? "Dark Mode" : "Light Mode";
+  });
+
+  // Render Goal Tree
+  function renderGoal(idx) {
+    activeGoal = (idx + GOALS.length) % GOALS.length;
+    const g = GOALS[activeGoal];
+
+    document.querySelectorAll(".svg-node").forEach(node => {
+      node.classList.toggle("active", Number(node.dataset.goal) === activeGoal);
+    });
+    for (let i = 0; i < GOALS.length; i++) {
+      document.getElementById(`path-${i}`).classList.toggle("active", i === activeGoal);
+    }
+
+    const container = document.getElementById("goalDetail");
+    container.innerHTML = `
+      <div class="detail-header">
+        <div>
+          <p class="eyebrow">Analytical Goal ${activeGoal + 1} of ${GOALS.length}</p>
+          <h2 class="detail-title">${g.name}</h2>
+        </div>
+        <div class="pager">
+          <button class="pager-btn" id="goalPrev" type="button">Prev</button>
+          <span class="pager-count">${activeGoal + 1} / ${GOALS.length}</span>
+          <button class="pager-btn" id="goalNext" type="button">Next</button>
+        </div>
+      </div>
+
+      <div class="def-box">
+        <strong>Definition</strong>
+        ${g.definition}
+        <div class="example-strip"><em>Example</em>${g.example}</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>Recommended Charts</h3>
+          <div class="pill-row">
+            ${g.charts.map(c => `<span class="pill">${c}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="subcard">
+          <h3>How the Eye Reads It (Visual Encoding)</h3>
+          <p class="encoding-val">${g.encoding}</p>
+          <p class="encoding-note">${g.encodingNote}</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>Key Rules to Remember</h3>
+          <ul class="bullet-list">
+            ${g.guardrails.map(rule => `<li>${rule}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="subcard">
+          <h3>Related Design Principles</h3>
+          <p class="encoding-note" style="margin-bottom:10px;">Click any chapter below to jump to its textbook notes:</p>
+          <div class="pill-row">
+            ${g.principles.map(p => `<button class="pill pill-link" data-jump-pillar="${p.id}" type="button">${p.label} &rarr;</button>`).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("goalPrev").addEventListener("click", () => renderGoal(activeGoal - 1));
+    document.getElementById("goalNext").addEventListener("click", () => renderGoal(activeGoal + 1));
+    container.querySelectorAll("[data-jump-pillar]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        renderPillar(Number(btn.dataset.jumpPillar));
+        switchTab("principles");
+      });
+    });
+  }
+
+  document.querySelectorAll(".svg-node").forEach(node => {
+    node.addEventListener("click", () => renderGoal(Number(node.dataset.goal)));
+  });
+
+  // Visual Demos for Principles
+  function buildPillarDemo(type) {
+    if (type === "precision") {
+      const ranks = [
+        { label: "Position (shared baseline)", pct: 96, tag: "Easiest" },
+        { label: "Length (bar charts)", pct: 84, tag: "Very Easy" },
+        { label: "Slope / Angle (lines)", pct: 60, tag: "Moderate" },
+        { label: "Area (bubbles, pies)", pct: 42, tag: "Harder" },
+        { label: "Color shade / Hue", pct: 26, tag: "Hardest" }
+      ];
+      return `
+        <div class="demo-box">
+          <h3>How Accurately Humans Read Different Visual Cues</h3>
+          ${ranks.map(r => `
+            <div class="rank-row">
+              <span class="rank-label">${r.label}</span>
+              <div class="rank-bar-bg"><div class="rank-bar" style="width:${r.pct}%"></div></div>
+              <span class="rank-tag">${r.tag}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+    if (type === "color") {
+      return `
+        <div class="demo-box">
+          <h3>Color Palette Guide</h3>
+          <div class="swatch-group">
+            <div class="swatch-label"><strong>Gray-First Focus</strong><span>Context in gray, 1 accent color for the main point</span></div>
+            <div class="swatches">
+              <div class="swatch" style="background:#cbd5e1"></div>
+              <div class="swatch" style="background:#cbd5e1"></div>
+              <div class="swatch" style="background:#cbd5e1"></div>
+              <div class="swatch" style="background:#2563eb"></div>
+              <div class="swatch" style="background:#cbd5e1"></div>
+            </div>
+          </div>
+          <div class="swatch-group">
+            <div class="swatch-label"><strong>Sequential Palette</strong><span>Low-to-high numbers (e.g., 0% to 100%)</span></div>
+            <div class="swatches">
+              <div class="swatch" style="background:#dbeafe"></div>
+              <div class="swatch" style="background:#93c5fd"></div>
+              <div class="swatch" style="background:#60a5fa"></div>
+              <div class="swatch" style="background:#2563eb"></div>
+              <div class="swatch" style="background:#1e3a8a"></div>
+            </div>
+          </div>
+          <div class="swatch-group">
+            <div class="swatch-label"><strong>Diverging Palette (Colorblind-Safe)</strong><span>Below vs. above a midpoint (e.g., Loss &larr; 0 &rarr; Profit)</span></div>
+            <div class="swatches">
+              <div class="swatch" style="background:#c2410c"></div>
+              <div class="swatch" style="background:#fb923c"></div>
+              <div class="swatch" style="background:#e2e8f0"></div>
+              <div class="swatch" style="background:#60a5fa"></div>
+              <div class="swatch" style="background:#1d4ed8"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    if (type === "declutter") {
+      return `
+        <div class="demo-box">
+          <h3>Before vs. After Decluttering</h3>
+          <div class="compare-split">
+            <div class="avoid-box">
+              <span class="badge-bad">Before (Cluttered)</span>
+              Title: "Monthly Sales Data"<br/>
+              Thick black border, dark gridlines, separate legend box at the bottom, and "$1,420,000.00" on the axis.
+            </div>
+            <div class="do-box">
+              <span class="badge-good">After (Clean)</span>
+              Title: "Q3 sales rose 18% after product launch"<br/>
+              No outer border, light-gray gridlines, labels placed right next to the lines, and short "$1.4M" numbers.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    if (type === "gestalt") {
+      return `
+        <div class="demo-box">
+          <h3>Four Simple Grouping Rules (Gestalt)</h3>
+          <div class="gestalt-grid">
+            <div class="gestalt-card">
+              <svg width="74" height="44" viewBox="0 0 74 44">
+                <circle cx="14" cy="14" r="5" fill="var(--accent)"/>
+                <circle cx="26" cy="14" r="5" fill="var(--accent)"/>
+                <circle cx="14" cy="28" r="5" fill="var(--accent)"/>
+                <circle cx="26" cy="28" r="5" fill="var(--accent)"/>
+                <circle cx="52" cy="14" r="5" fill="var(--text-subtle)"/>
+                <circle cx="64" cy="14" r="5" fill="var(--text-subtle)"/>
+                <circle cx="52" cy="28" r="5" fill="var(--text-subtle)"/>
+                <circle cx="64" cy="28" r="5" fill="var(--text-subtle)"/>
+              </svg>
+              <strong>Proximity</strong>
+              <span>Close = related</span>
+            </div>
+            <div class="gestalt-card">
+              <svg width="74" height="44" viewBox="0 0 74 44">
+                <circle cx="14" cy="22" r="5" fill="var(--accent)"/>
+                <circle cx="30" cy="22" r="5" fill="var(--text-subtle)"/>
+                <circle cx="46" cy="22" r="5" fill="var(--accent)"/>
+                <circle cx="62" cy="22" r="5" fill="var(--text-subtle)"/>
+              </svg>
+              <strong>Similarity</strong>
+              <span>Same color = group</span>
+            </div>
+            <div class="gestalt-card">
+              <svg width="74" height="44" viewBox="0 0 74 44">
+                <rect x="6" y="8" width="32" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
+                <circle cx="16" cy="22" r="4.5" fill="var(--accent)"/>
+                <circle cx="28" cy="22" r="4.5" fill="var(--accent)"/>
+                <circle cx="50" cy="22" r="4.5" fill="var(--text-subtle)"/>
+                <circle cx="62" cy="22" r="4.5" fill="var(--text-subtle)"/>
+              </svg>
+              <strong>Enclosure</strong>
+              <span>Light box = section</span>
+            </div>
+            <div class="gestalt-card">
+              <svg width="74" height="44" viewBox="0 0 74 44">
+                <polyline points="10,32 28,22 46,26 64,11" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+                <circle cx="10" cy="32" r="3.5" fill="var(--accent)"/>
+                <circle cx="28" cy="22" r="3.5" fill="var(--accent)"/>
+                <circle cx="46" cy="26" r="3.5" fill="var(--accent)"/>
+                <circle cx="64" cy="11" r="3.5" fill="var(--accent)"/>
+              </svg>
+              <strong>Connection</strong>
+              <span>Lines link trends</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    if (type === "lines") {
+      return `
+        <div class="demo-box">
+          <h3>Line Style Conventions</h3>
+          <div class="line-demo">
+            <div class="line-row">
+              <svg class="line-sample" height="12" viewBox="0 0 90 12"><line x1="2" y1="6" x2="88" y2="6" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>
+              <span><strong>Thick solid line (2.5&ndash;3px):</strong> Your main metric or focus trend.</span>
+            </div>
+            <div class="line-row">
+              <svg class="line-sample" height="12" viewBox="0 0 90 12"><line x1="2" y1="6" x2="88" y2="6" stroke="var(--text-subtle)" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span><strong>Thin muted line (1.5px):</strong> Background comparison (e.g., last year).</span>
+            </div>
+            <div class="line-row">
+              <svg class="line-sample" height="12" viewBox="0 0 90 12"><line x1="2" y1="6" x2="88" y2="6" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="5 4"/></svg>
+              <span><strong>Dashed line:</strong> Targets, goals, averages, or future forecasts.</span>
+            </div>
+            <div class="line-row">
+              <svg class="line-sample" height="12" viewBox="0 0 90 12"><line x1="2" y1="6" x2="88" y2="6" stroke="var(--line)" stroke-width="1"/></svg>
+              <span><strong>Thin light-gray line (1px):</strong> Quiet gridlines and axis lines.</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    if (type === "pyramid") {
+      return `
+        <div class="demo-box">
+          <h3>Inverted Pyramid Dashboard Structure</h3>
+          <div class="pyramid">
+            <div class="pyr-tier" style="width:100%; border-color:var(--accent-border); background:var(--accent-soft);">
+              <strong>1. Top &mdash; Summary KPIs ("What happened?")</strong>
+              <span>3&ndash;4 big headline numbers with % change compared to target or last period</span>
+            </div>
+            <div class="pyr-tier" style="width:86%;">
+              <strong>2. Middle &mdash; Trends &amp; Comparisons ("Why &amp; Where?")</strong>
+              <span>2&ndash;3 focused charts showing change over time and category breakdowns</span>
+            </div>
+            <div class="pyr-tier" style="width:70%;">
+              <strong>3. Bottom &mdash; Detailed Table ("What next?")</strong>
+              <span>A clean, sorted table of individual items for follow-up action</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    return "";
+  }
+
+  // Render Principles
+  function renderPillarNav() {
+    const nav = document.getElementById("pillarNav");
+    nav.innerHTML = PRINCIPLES.map(p => `
+      <button class="pillar-btn ${p.id === activePillar ? "active" : ""}" data-pillar="${p.id}" type="button">
+        <span class="pillar-num">${p.num}</span>
+        <span class="pillar-name">${p.name}</span>
+      </button>
+    `).join("");
+
+    nav.querySelectorAll(".pillar-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderPillar(Number(btn.dataset.pillar)));
+    });
+  }
+
+  function renderPillar(idx) {
+    activePillar = (idx + PRINCIPLES.length) % PRINCIPLES.length;
+    const p = PRINCIPLES[activePillar];
+    renderPillarNav();
+
+    const container = document.getElementById("pillarDetail");
+    container.innerHTML = `
+      <div class="detail-header">
+        <div>
+          <p class="eyebrow">${p.num} of 6</p>
+          <h2 class="detail-title">${p.name}</h2>
+        </div>
+        <div class="pager">
+          <button class="pager-btn" id="pilPrev" type="button">Prev</button>
+          <span class="pager-count">${activePillar + 1} / ${PRINCIPLES.length}</span>
+          <button class="pager-btn" id="pilNext" type="button">Next</button>
+        </div>
+      </div>
+
+      <div class="def-box">
+        <strong>Core Idea</strong>
+        ${p.definition}
+      </div>
+
+      <div class="note-grid">
+        ${p.notes.map(n => `
+          <div class="note-item">
+            <h4>${n.title}</h4>
+            <p>${n.body}</p>
+            <div class="example-strip"><em>Example</em>${n.example}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      ${buildPillarDemo(p.demoType)}
+
+      <div class="compare-split" style="margin-bottom:14px;">
+        <div class="do-box"><span class="badge-good">Good Practice</span>${p.doText}</div>
+        <div class="avoid-box"><span class="badge-bad">Common Mistake</span>${p.avoidText}</div>
+      </div>
+
+      <div class="subcard">
+        <h3>Where This Chapter Matters Most</h3>
+        <div class="pill-row">
+          ${p.relatedGoals.map(gid => {
+            const goal = GOALS[gid];
+            return `<button class="pill pill-link" data-jump-goal="${gid}" type="button">${goal.name} &rarr;</button>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+
+    document.getElementById("pilPrev").addEventListener("click", () => renderPillar(activePillar - 1));
+    document.getElementById("pilNext").addEventListener("click", () => renderPillar(activePillar + 1));
+    container.querySelectorAll("[data-jump-goal]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        renderGoal(Number(btn.dataset.jumpGoal));
+        switchTab("goals");
+      });
+    });
+  }
+
+  // Render Checklist
+  function renderChecklist() {
+    const container = document.getElementById("checklistContainer");
+    const doneCount = checkedState.filter(Boolean).length;
+    document.getElementById("checkProgress").textContent = `${doneCount} / ${CHECKLIST.length} checked`;
+
+    container.innerHTML = CHECKLIST.map((item, i) => `
+      <div class="check-item ${checkedState[i] ? "done" : ""}" data-check="${i}" role="checkbox" aria-checked="${checkedState[i]}">
+        <div class="check-box">${checkedState[i] ? "&#10003;" : ""}</div>
+        <div class="check-text">
+          <strong>${item.title}</strong>
+          <span>${item.desc}</span>
+        </div>
+      </div>
+    `).join("");
+
+    container.querySelectorAll(".check-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const i = Number(el.dataset.check);
+        checkedState[i] = !checkedState[i];
+        renderChecklist();
+      });
+    });
+  }
+
+  document.getElementById("resetChecks").addEventListener("click", () => {
+    checkedState.fill(false);
+    renderChecklist();
+  });
+
+  // Render Build Examples
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderExamples(idx) {
+    activeExample = idx;
+    const ex = BUILD_EXAMPLES[activeExample];
+
+    const nav = document.getElementById("exampleNav");
+    nav.innerHTML = BUILD_EXAMPLES.map((item, i) => `
+      <button class="tool-btn ${i === activeExample ? "active" : ""}" data-ex="${i}" type="button">${item.label}</button>
+    `).join("");
+
+    nav.querySelectorAll(".tool-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderExamples(Number(btn.dataset.ex)));
+    });
+
+    const detail = document.getElementById("exampleDetail");
+    let bodyHtml = "";
+
+    if (ex.code) {
+      bodyHtml = `
+        <div class="subcard" style="margin-bottom:12px;">
+          <h3>Design Principles Applied in This Code</h3>
+          <ul class="bullet-list">
+            ${ex.highlights.map(h => `<li>${h}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="code-block">
+          <div class="code-head">
+            <span>${ex.codeTitle}</span>
+            <button class="copy-btn" id="copyCodeBtn" type="button">Copy Code</button>
+          </div>
+          <pre><code id="codeContent">${escapeHtml(ex.code)}</code></pre>
+        </div>
+      `;
+    } else if (ex.tableauSteps) {
+      bodyHtml = `
+        <div class="subcard" style="margin-bottom:12px;">
+          <h3>Why These Defaults Matter</h3>
+          <ul class="bullet-list">
+            ${ex.highlights.map(h => `<li>${h}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="note-grid">
+          ${ex.tableauSteps.map(s => `
+            <div class="note-item">
+              <h4>${s.step}</h4>
+              <p>${s.detail}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    detail.innerHTML = `
+      <p class="eyebrow">${ex.eyebrow}</p>
+      <h2 class="detail-title" style="margin-bottom:12px;">${ex.title}</h2>
+      <div class="def-box">
+        <strong>Overview</strong>
+        ${ex.intro}
+      </div>
+      ${bodyHtml}
+    `;
+
+    const copyBtn = document.getElementById("copyCodeBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const text = ex.code;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1400);
+          }).catch(() => {
+            copyBtn.textContent = "Select & Ctrl+C";
+            setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1800);
+          });
+        } else {
+          copyBtn.textContent = "Select & Ctrl+C";
+          setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1800);
+        }
+      });
+    }
+  }
+
+  // Initialize
+  renderGoal(0);
+  renderPillar(0);
+  renderChecklist();
+  renderExamples(0);
+</script>
+</body>
+</html>

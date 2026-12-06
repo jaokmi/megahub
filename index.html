@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Megahub — Study Board &amp; Notes Index</title>
+  <meta name="description" content="Auto-indexed interactive whiteboard hub for standalone HTML study guides, textbooks, and reference notes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('megahub-board-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#catalogue">Skip to study board</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <div class="brand">
+        <span class="brand__dots" aria-hidden="true">
+          <span class="brand__dot brand__dot--blue"></span>
+          <span class="brand__dot brand__dot--coral"></span>
+          <span class="brand__dot brand__dot--mint"></span>
+          <span class="brand__dot brand__dot--amber"></span>
+        </span>
+        <span class="brand__name">Megahub</span>
+        <span class="brand__sep" aria-hidden="true">/</span>
+        <span class="brand__path">notes</span>
+      </div>
+      <div class="topbar__actions">
+        <span class="topbar__sync" id="syncStamp" aria-live="polite"></span>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch board theme" aria-pressed="false">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__label" id="themeLabel">Slate Board</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="shell hero__grid">
+        <div class="hero__lead">
+          <h1 class="hero__title" id="heroHeading">
+            <span class="shutter"><span class="shutter__line">Your Study Board,</span></span>
+            <span class="shutter">
+              <span class="shutter__line hero__title-sub">
+                pinned from
+                <span class="marker-word">
+                  <code>notes/</code>
+                  <svg class="marker-stroke" viewBox="0 0 180 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M3 10.5C44 4.2 126 3.5 177 8.8" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </span>
+            </span>
+          </h1>
+          <p class="hero__copy">
+            Drop any standalone HTML cheatsheet, textbook, or interactive guide into <code>notes/</code> and it lands right here—sorted by subject with quick chapter peeks.
+          </p>
+        </div>
+
+        <aside class="board-card" aria-label="Board summary">
+          <span class="board-card__pin board-card__pin--left" aria-hidden="true"></span>
+          <span class="board-card__pin board-card__pin--right" aria-hidden="true"></span>
+          <div class="board-card__head">
+            <span class="board-card__scribble">on the board</span>
+            <span class="board-card__status" id="ledgerStatus">Auto-synced</span>
+          </div>
+          <dl class="board-card__stats">
+            <div class="board-card__stat">
+              <dt>Guides</dt>
+              <dd id="statGuides" class="stat-val stat-val--blue">—</dd>
+            </div>
+            <div class="board-card__stat">
+              <dt>Subjects</dt>
+              <dd id="statDomains" class="stat-val stat-val--coral">—</dd>
+            </div>
+            <div class="board-card__stat">
+              <dt>Chapters</dt>
+              <dd id="statSections" class="stat-val stat-val--mint">—</dd>
+            </div>
+            <div class="board-card__stat">
+              <dt>Latest</dt>
+              <dd id="statUpdated" class="stat-val stat-val--date">—</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <div class="sentinel" id="deskSentinel" aria-hidden="true"></div>
+
+    <section class="command-desk" id="commandDesk" aria-label="Search and filter study guides">
+      <div class="shell command-desk__inner">
+        <div class="search-wrap">
+          <svg class="search-wrap__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <label class="sr-only" for="searchInput">Search study guides by title, course code, or chapter topic</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-wrap__input"
+            placeholder="Find a guide, course code, or topic…"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <kbd class="search-wrap__kbd" id="searchKbd" aria-hidden="true">/</kbd>
+          <button type="button" class="search-wrap__clear" id="searchClear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <div class="command-desk__controls">
+          <div class="filter-rail" id="domainFilters" role="tablist" aria-label="Filter by subject domain"></div>
+
+          <div class="sort-group" id="sortGroup" role="group" aria-label="Sort study guides">
+            <button type="button" class="sort-btn" data-sort="recent" aria-pressed="true">Recent</button>
+            <button type="button" class="sort-btn" data-sort="title" aria-pressed="false">A–Z</button>
+            <button type="button" class="sort-btn" data-sort="sections" aria-pressed="false">Chapters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalogue" id="catalogue" aria-label="Pinned study guides">
+      <div class="shell">
+        <div class="catalogue__bar">
+          <p class="catalogue__count" id="resultsCount" aria-live="polite">Loading board…</p>
+          <button type="button" class="text-reset" id="resetFiltersBtn" hidden>Clear filters</button>
+        </div>
+
+        <div class="notes-grid" id="notesGrid"></div>
+
+        <div class="state-panel" id="emptyState" hidden>
+          <h2 class="state-panel__title">Nothing pinned for that search</h2>
+          <p class="state-panel__copy" id="emptyStateCopy">Try another keyword or switch back to all subjects.</p>
+          <button type="button" class="btn-primary" id="emptyResetBtn">Show all guides</button>
+        </div>
+
+        <div class="state-panel state-panel--error" id="missingManifestState" hidden>
+          <h2 class="state-panel__title">Board index not generated yet</h2>
+          <p class="state-panel__copy">
+            Run <code>node scripts/build-index.mjs</code> to scan <code>notes/</code> into <code>notes-manifest.js</code>, or start the live server with <code>npm run serve</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer__inner">
+      <p class="footer__note">
+        Auto-scanned from <code>notes/*.html</code> &middot; Run <code>npm run serve</code> for live refresh or <code>npm run index</code> for static files.
+      </p>
+      <p class="footer__keys" aria-hidden="true">
+        <span><kbd>/</kbd> Search</span>
+        <span><kbd>Esc</kbd> Clear / Close</span>
+      </p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside
+    class="drawer"
+    id="outlineDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="drawer__header">
+      <div class="drawer__meta">
+        <span class="drawer__dot" id="drawerDot" aria-hidden="true"></span>
+        <span class="drawer__folio" id="drawerFolio"></span>
+        <span class="drawer__code" id="drawerCode" hidden></span>
+        <span class="drawer__domain" id="drawerDomain"></span>
+      </div>
+      <button type="button" class="drawer__close" id="drawerClose" aria-label="Close chapter outline">&times;</button>
+    </div>
+
+    <div class="drawer__body">
+      <h2 class="drawer__title" id="drawerTitle"></h2>
+      <p class="drawer__summary" id="drawerSummary"></p>
+      <p class="drawer__file" id="drawerFile"></p>
+
+      <div class="drawer__section-head">
+        <span>Chapter Outline</span>
+        <span id="drawerSectionCount"></span>
+      </div>
+      <ol class="drawer__list" id="drawerList"></ol>
+
+      <div class="drawer__graph" id="drawerGraph" hidden>
+        <div class="drawer__section-head drawer__section-head--spaced">
+          <span>Related &amp; Backlinks</span>
+          <span id="drawerLinkCount"></span>
+        </div>
+        <div class="drawer__links-wrap" id="drawerLinksWrap"></div>
+      </div>
+    </div>
+
+    <div class="drawer__footer">
+      <a class="btn-primary drawer__open" id="drawerOpenLink" href="#">
+        <span>Open Full Study Guide</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </aside>
+
+  <script src="notes-manifest.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
